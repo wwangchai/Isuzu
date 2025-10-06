@@ -1,0 +1,135 @@
+/* Responsive Navigation Path Styles */
+
+/* Base styles */
+.slds-path {
+    background-color: #ffffff;
+    border-radius: 0.25rem;
+    border: 1px solid #dddbda;
+}
+
+/* Mobile styles (default) */
+.slds-path__scroller {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.slds-path__nav {
+    min-width: max-content;
+    display: flex;
+}
+
+.slds-path__item {
+    min-width: 150px;
+    flex: 0 0 auto;
+}
+
+.slds-path__title {
+    font-size: 0.75rem;
+    white-space: normal;
+    word-wrap: break-word;
+    line-height: 1.2;
+    text-align: center;
+    padding: 0.25rem;
+    max-width: 140px;
+}
+
+/* Ensure titles remain visible on completed steps */
+.slds-path__item.slds-is-complete .slds-path__link .slds-path__title {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #ffffff; /* keep readable on green */
+}
+
+/* Force text color/visibility on completed pills even without hover */
+.slds-path__item.slds-is-complete .slds-path__link {
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+.slds-path__item.slds-is-complete .slds-path__stage svg { display: none !important; }
+
+/* Overlay titles centered across all states (ensures visibility even if SLDS hides by default) */
+.slds-path__item .slds-path__link { position: relative; }
+.slds-path__item .slds-path__title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 55%; /* nudge down a bit so Thai tone marks aren't clipped */
+    transform: translateY(-55%);
+    text-align: center;
+    line-height: 1.6; /* give more room for Thai diacritics */
+    color: inherit !important; /* default text color for incomplete/current */
+    pointer-events: none; /* keep link clickable */
+    padding: 0 0.5rem;
+    transition: transform .05s linear; /* minimize visual jump on hover */
+}
+
+/* set specific colors by state */
+.slds-path__item.slds-is-incomplete .slds-path__title { color: #16325c !important; } /* dark text on gray */
+.slds-path__item.slds-is-current .slds-path__title { color: #ffffff !important; } /* white on blue */
+.slds-path__item.slds-is-complete .slds-path__title { color: #ffffff !important; } /* white on green */
+
+/* Reduce hover movement by locking font weight & transform */
+.slds-path__item .slds-path__link,
+.slds-path__item .slds-path__link:hover,
+.slds-path__item .slds-path__link:focus {
+    font-weight: 700;
+}
+
+.slds-path__item .slds-path__link:hover .slds-path__title,
+.slds-path__item .slds-path__link:focus .slds-path__title {
+    transform: translateY(-55%) !important;
+    line-height: 1.6 !important;
+}
+
+/* Tablet styles */
+@media (min-width: 768px) {
+    .slds-path__title {
+        font-size:  0.75rem;
+        max-width: 170px;
+    }
+    
+    .slds-path__item {
+        min-width: 180px;
+    } 
+}
+
+/* Desktop styles */
+@media (min-width: 1024px) {
+    .slds-path {
+        height: auto;
+        min-height: 4rem;
+    }
+    
+    .slds-path__title {
+        font-size:  0.75rem;
+        max-width: 100%; /* allow title to shrink within item */
+    }
+    
+    .slds-path__item {
+        min-width: 0; /* allow items to shrink to fit */
+        flex: 1 1 0%; /* distribute items evenly within viewport */
+    }
+    
+    .slds-path__scroller {
+        overflow-x: hidden; /* no bottom scrollbar on desktop */
+        overflow-y: hidden;
+    }
+
+    .slds-path__nav {
+        min-width: 0; /* override mobile rule */
+        width: 100%;
+        justify-content: space-between; /* spread items across width */
+    }
+}
+
+/* Touch-friendly styles */
+@media (pointer: coarse) {
+    .slds-path__link {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        padding: 0.5rem;
+    }
+}

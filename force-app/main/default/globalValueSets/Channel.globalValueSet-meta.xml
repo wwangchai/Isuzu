@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Call Center</fullName>
+        <default>false</default>
+        <label>Call Center</label>
+    </customValue>
+    <customValue>
+        <fullName>Campaign Links</fullName>
+        <default>false</default>
+        <label>Campaign Links</label>
+    </customValue>
+    <customValue>
+        <fullName>Isuzu Dealer</fullName>
+        <default>false</default>
+        <label>Isuzu Dealer</label>
+    </customValue>
+    <customValue>
+        <fullName>Manual / Offline</fullName>
+        <default>false</default>
+        <label>Manual / Offline</label>
+    </customValue>
+    <customValue>
+        <fullName>Mobile App (ILC)</fullName>
+        <default>false</default>
+        <label>Mobile App (ILC)</label>
+    </customValue>
+    <customValue>
+        <fullName>Mobile App (My-Isuzu)</fullName>
+        <default>false</default>
+        <label>Mobile App (My-Isuzu)</label>
+    </customValue>
+    <customValue>
+        <fullName>Website (TIL)</fullName>
+        <default>false</default>
+        <label>Website (TIL)</label>
+    </customValue>
+    <customValue>
+        <fullName>Website (TPIS)</fullName>
+        <default>false</default>
+        <label>Website (TPIS)</label>
+    </customValue>
+    <masterLabel>Channel</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

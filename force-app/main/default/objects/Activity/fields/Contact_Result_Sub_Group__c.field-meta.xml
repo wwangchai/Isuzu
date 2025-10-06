@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_Result_Sub_Group__c</fullName>
+    <label>Contact Result Sub Group</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Contact_Result__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetName>Contact_Sub_Result</valueSetName>
+        <valueSettings>
+            <controllingFieldValue>Cannot Contact</controllingFieldValue>
+            <valueName>Cannot contact</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cannot Contact</controllingFieldValue>
+            <valueName>Incorrect number</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cannot Contact</controllingFieldValue>
+            <valueName>Pick up the call but not able to talk</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cannot Contact</controllingFieldValue>
+            <valueName>Another person answers the call</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cannot Contact</controllingFieldValue>
+            <controllingFieldValue>Not Interested in Personal Loan</controllingFieldValue>
+            <controllingFieldValue>Not Interested in Refinance</controllingFieldValue>
+            <controllingFieldValue>Interested in Personal Loan</controllingFieldValue>
+            <controllingFieldValue>Interested in Refinance</controllingFieldValue>
+            <valueName>Others (please specify)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Interested in Personal Loan</controllingFieldValue>
+            <controllingFieldValue>Not Interested in Refinance</controllingFieldValue>
+            <valueName>Don&apos;t want to use money anymore</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Interested in Personal Loan</controllingFieldValue>
+            <controllingFieldValue>Not Interested in Refinance</controllingFieldValue>
+            <valueName>Get money from another place (specify)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Interested in Personal Loan</controllingFieldValue>
+            <controllingFieldValue>Not Interested in Refinance</controllingFieldValue>
+            <valueName>High interest rate</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Interested in Personal Loan</controllingFieldValue>
+            <controllingFieldValue>Not Interested in Refinance</controllingFieldValue>
+            <valueName>Not receive money in time</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Interested in Personal Loan</controllingFieldValue>
+            <valueName>Credit line received is lower than desired</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Interested in Refinance</controllingFieldValue>
+            <valueName>Low amount of money return back to customer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Interested in Refinance</controllingFieldValue>
+            <valueName>Not satisfy with Installment amount</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Interested in Refinance</controllingFieldValue>
+            <valueName>Don&apos;t want to transfer ownership</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Interested in Personal Loan</controllingFieldValue>
+            <controllingFieldValue>Interested in Refinance</controllingFieldValue>
+            <valueName>Just want to get information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Interested in Personal Loan</controllingFieldValue>
+            <controllingFieldValue>Interested in Refinance</controllingFieldValue>
+            <valueName>Will have further information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Interested in Personal Loan</controllingFieldValue>
+            <controllingFieldValue>Interested in Refinance</controllingFieldValue>
+            <valueName>Want to sign contract</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Interested in Personal Loan</controllingFieldValue>
+            <controllingFieldValue>Interested in Refinance</controllingFieldValue>
+            <valueName>Canceled after sign contract</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Interested in Personal Loan</controllingFieldValue>
+            <valueName>Not meet Personal Loan criteria</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Interested in Refinance</controllingFieldValue>
+            <valueName>Not meet TIL criteria</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Already Processed</controllingFieldValue>
+            <valueName>During working process</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Already Processed</controllingFieldValue>
+            <valueName>Signed contract already</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

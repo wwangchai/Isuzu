@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR02_Specific_Contact_Result</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF( RecordTypeId = &apos;012In000000TVtPIAW&apos;, FALSE,
+ISPICKVAL(Contact_Result__c, &quot;Others&quot;) &amp;&amp;
+ISBLANK(Specify_Contact_Result__c)
+)</errorConditionFormula>
+    <errorDisplayField>Specify_Contact_Result__c</errorDisplayField>
+    <errorMessage>Please provide specific details regarding the alternate result. [VR02]</errorMessage>
+</ValidationRule>

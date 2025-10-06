@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>WorkOrder</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Work Order Read Only</masterLabel>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;กรุณากด &amp;quot;เริ่มงาน&amp;quot; ก่อนออกเดินทาง&lt;/span&gt;&lt;/p&gt;</info>
+        <picklistValueName>Pending</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>Read_Only_Record_Type</recordTypeName>
+</PathAssistant>

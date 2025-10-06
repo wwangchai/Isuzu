@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Address_Type__c</fullName>
+    <label>Address Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Current /Present</fullName>
+                <default>false</default>
+                <label>Current /Present</label>
+            </value>
+            <value>
+                <fullName>Home (Registered)</fullName>
+                <default>false</default>
+                <label>Home (Registered)</label>
+            </value>
+            <value>
+                <fullName>Office</fullName>
+                <default>false</default>
+                <label>Office</label>
+            </value>
+            <value>
+                <fullName>Mailing</fullName>
+                <default>false</default>
+                <label>Mailing</label>
+            </value>
+            <value>
+                <fullName>VR Address</fullName>
+                <default>false</default>
+                <label>VR Address</label>
+            </value>
+            <value>
+                <fullName>Insurance Address</fullName>
+                <default>false</default>
+                <label>Insurance Address</label>
+            </value>
+            <value>
+                <fullName>Tax Address</fullName>
+                <default>false</default>
+                <label>Tax Address</label>
+            </value>
+            <value>
+                <fullName>Extra Career Office (Borrower)</fullName>
+                <default>false</default>
+                <label>Extra Career Office (Borrower)</label>
+            </value>
+            <value>
+                <fullName>Extra Career Office (Guarantor)</fullName>
+                <default>false</default>
+                <label>Extra Career Office (Guarantor)</label>
+            </value>
+            <value>
+                <fullName>Office (Real User)</fullName>
+                <default>false</default>
+                <label>Office (Real User)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

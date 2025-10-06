@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Workload__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+  ServiceTerritory.Name = Owner:User.FirstName &amp; &quot; &quot; &amp; Owner:User.LastName,
+  &quot;Check &quot; &amp; TEXT(Applicant_Type__c) &amp; &quot; Own Area&quot;,
+  &quot;Check &quot; &amp; TEXT(Applicant_Type__c) &amp; &quot; Other Area&quot;
+)</formula>
+    <label>Workload</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

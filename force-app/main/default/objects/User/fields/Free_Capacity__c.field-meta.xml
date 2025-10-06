@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Free_Capacity__c</fullName>
+    <formula>Lead_Current_Capacity__c &lt; Lead_Max_Capacity__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Free Capacity</label>
+    <type>Checkbox</type>
+</CustomField>

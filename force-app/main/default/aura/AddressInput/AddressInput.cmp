@@ -1,0 +1,71 @@
+<!-- 
+  AddressInput.cmp
+  Component นี้ใช้สำหรับสร้างฟอร์มเพื่อรับข้อมูลที่อยู่ 
+  และมีปุ่มสำหรับส่งข้อมูลไปยัง Visualforce Page
+-->
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes" access="global" >
+    
+    <!-- Attributes สำหรับเก็บค่าจาก Input แต่ละช่อง -->
+    <aura:attribute name="street" type="String" default="123/45"/>
+    <aura:attribute name="moo" type="String" default="6"/>
+    <aura:attribute name="village" type="String" default="หมู่บ้านใจดี"/>
+    <aura:attribute name="building" type="String" default="อาคาร A"/>
+    <aura:attribute name="soi" type="String" default="สุขุมวิท 101"/>
+    <aura:attribute name="road" type="String" default="สุขุมวิท"/>
+    <aura:attribute name="subdistrict" type="String" default="บางจาก"/>
+    <aura:attribute name="district" type="String" default="พระโขนง"/>
+    <aura:attribute name="province" type="String" default="กรุงเทพมหานคร"/>
+    <aura:attribute name="zipcode" type="String" default="10260"/>
+    <aura:attribute name="addressType" type="String" default="Office"/>
+
+    <!-- ส่วนแสดงผล UI -->
+    <div class="slds-box slds-theme_default">
+        <h2 class="slds-text-heading_large slds-m-bottom_medium">กรอกข้อมูลเพื่อส่งไป Pin Map</h2>
+
+        <lightning:layout multipleRows="true">
+            <lightning:layoutItem padding="around-small" size="6">
+                <lightning:input name="street" label="บ้านเลขที่" value="{!v.street}" />
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-small" size="6">
+                <lightning:input name="moo" label="หมู่" value="{!v.moo}" />
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-small" size="6">
+                <lightning:input name="village" label="หมู่บ้าน" value="{!v.village}" />
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-small" size="6">
+                <lightning:input name="building" label="อาคาร" value="{!v.building}" />
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-small" size="6">
+                <lightning:input name="soi" label="ซอย" value="{!v.soi}" />
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-small" size="6">
+                <lightning:input name="road" label="ถนน" value="{!v.road}" />
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-small" size="6">
+                <lightning:input name="subdistrict" label="ตำบล/แขวง" value="{!v.subdistrict}" />
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-small" size="6">
+                <lightning:input name="district" label="อำเภอ/เขต" value="{!v.district}" />
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-small" size="6">
+                <lightning:input name="province" label="จังหวัด" value="{!v.province}" />
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-small" size="6">
+                <lightning:input name="zipcode" label="รหัสไปรษณีย์" value="{!v.zipcode}" />
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-small" size="12">
+                 <lightning:select name="addressType" label="ประเภทที่อยู่" value="{!v.addressType}">
+                    <option value="">--None--</option>
+                    <option value="Current /Present">Current /Present</option>
+                    <option value="Home (Registered)">Home (Registered)</option>
+                    <option value="Office">Office</option>
+                    <option value="Mailing Address">Mailing Address</option>
+                </lightning:select>
+            </lightning:layoutItem>
+        </lightning:layout>
+        
+        <div class="slds-m-top_medium slds-align_absolute-center">
+            <lightning:button variant="brand" label="เปิดหน้า Pin Map" title="Open VF Page" onclick="{! c.openVfPage }" />
+        </div>
+    </div>
+</aura:component>

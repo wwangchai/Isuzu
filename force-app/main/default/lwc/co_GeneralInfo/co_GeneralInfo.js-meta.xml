@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets> 
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="recordId" type="String" label="WorkOrder Id" description="Pass WorkOrder Id from Flow" />
+            <!-- Header Information -->
+            <property name="applicationNumber" type="String" label="Application Number" description="หมายเลขใบสมัคร"/>
+            <property name="applicantType" type="String" label="Applicant Type" description="ประเภทลูกค้า"/>
+            
+            <!-- Investigation Result -->
+            <property name="isCustomerFound" type="Boolean" label="ผลการตรวจสอบ" description="พบลูกค้าหรือไม่ (Found/Not Found)"/>
+            <property name="isCustomerFoundString" type="String" label="ผลการตรวจสอบ (ข้อความ)" description="พบลูกค้าหรือไม่ (พบ/ไม่พบ)"/>
+            <property name="reasonNotFound" type="String" label="เหตุผลที่ไม่พบลูกค้า" description="เหตุผลที่ไม่สามารถพบลูกค้าได้"/>
+            <property name="informationSource" type="String" label="แหล่งข้อมูล" description="หากไม่พบลูกค้า ได้รับข้อมูลจากใคร"/>
+            
+            <!-- AMLO Information -->
+            <property name="amloRisk" type="String" label="ความเสี่ยง AMLO" description="ระดับความเสี่ยง AMLO Risk"/>
+            <property name="amloReason" type="String" label="เหตุผล AMLO" description="เหตุผลประกอบความเสี่ยง AMLO"/>
+            
+            <!-- Officer Information -->
+            <property name="officerName" type="String" label="ชื่อเจ้าหน้าที่" description="ชื่อเจ้าหน้าที่ที่ทำการตรวจสอบ"/>
+            
+            <!-- Customer Information -->
+            <property name="customerName" type="String" label="ชื่อลูกค้า" description="ชื่อ-นามสกุล ลูกค้า"/>
+            <property name="customerNickname" type="String" label="ชื่อเล่นลูกค้า" description="ชื่อเล่นของลูกค้า"/>
+            <property name="mobilePhone" type="String" label="เบอร์มือถือ" description="หมายเลขโทรศัพท์มือถือของลูกค้า"/>
+            <property name="backupPhone" type="String" label="เบอร์สำรอง" description="หมายเลขโทรศัพท์สำรองของลูกค้า"/>
+            
+            <!-- Inspection Details -->
+            <property name="inspectionAddress" type="String" label="ที่อยู่ในการตรวจสอบ" description="ที่อยู่ที่ใช้ในการตรวจสอบ"/>
+            <property name="inspectionLocationType" type="String" label="ประเภทสถานที่ตรวจสอบ" description="ประเภทของสถานที่ที่ทำการตรวจสอบ"/>
+            
+            <!-- Vehicle & Financial Information -->
+            <property name="carModel" type="String" label="รุ่นรถยนต์" description="ข้อมูลรุ่นรถยนต์ที่สมัคร"/>
+            <property name="downPaymentAmount" type="String" label="จำนวนเงินดาวน์" description="จำนวนเงินดาวน์เป็นตัวเลข"/>
+            <property name="downPaymentPercent" type="String" label="เปอร์เซ็นต์เงินดาวน์" description="เปอร์เซ็นต์เงินดาวน์"/>
+            <property name="installmentAmount" type="String" label="จำนวนเงินผ่อน" description="จำนวนเงินผ่อนรายเดือน"/>
+            
+            <!-- Documentation -->
+            <property name="googleDriveUrl" type="String" label="ลิงก์ Google Drive" description="URL ลิงก์ไปยัง Google Drive สำหรับเอกสาร"/>
+            <property name="googleMapUrl" type="String" label="ลิงก์ Google Map" description="URL ลิงก์ไปยัง Google Maps สำหรับตำแหน่งที่ตรวจสอบ"/>
+            <property name="drawMapFileUrl" type="String" label="Draw Map File Link" description="URL ลิงก์ไฟล์แผนที่ที่วาด"/>
+            <property name="customerImageUrl" type="String" label="รูปภาพลูกค้า" description="URL ลิงก์รูปภาพของลูกค้า"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,60 @@
+<!--
+  @description       : 
+  @author            : wara.wangchai
+  @group             : 
+  @last modified on  : 09-29-2025
+  @last modified by  : wara.wangchai
+-->
+<template>
+  <article class="slds-card">
+    <div class="slds-card__body slds-card__body_inner slds-p-around_small">
+      <div class="slds-page-header slds-m-bottom_medium">
+        <div class="slds-page-header__row">
+          <div class="slds-page-header__col-title">
+            <div class="slds-media">
+              <div class="slds-media__figure">
+                <span class="slds-icon_container slds-icon-standard-opportunity" title="co-comment">
+                  <lightning-icon icon-name="standard:edit_form" alternative-text="Approved" title="Approved"></lightning-icon>
+                  <span class="slds-assistive-text">co-comment</span>
+                </span>
+              </div>
+              <div class="slds-media__body">
+                <div class="slds-page-header__name">
+                  <div class="slds-page-header__name-title">
+                    <h1>
+                      <span class="slds-page-header__title" title="ข้อสรุปของ">ข้อสรุปของ</span>
+                    </h1>
+                  </div>
+                </div>
+                <p class="slds-page-header__name-meta">{label.applicationNumber} :
+                  <span class="slds-badge_inverse slds-m-left_x-small">{applicationNumber}</span>
+                </p>
+                <p class="slds-page-header__name-meta slds-grid slds-grid_vertical-align-center slds-wrap slds-m-top_xx-small">
+                  <span>{label.applicationType} <strong>{applicantType}</strong></span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+           
+      <lightning-accordion allow-multiple-sections-open active-section-name="a" class="slds-m-top_medium">
+        <lightning-accordion-section name="a" label="ความคิดเห็น">
+          <div class="slds-form slds-form_stacked">
+            <lightning-combobox class="slds-m-bottom_medium" label="ผลการประเมินของ Checker" value={checkerResult} options={checkerOptions} placeholder="Please Select..." onchange={handleSelectChange} data-id="checkerResult" data-api="Checker_s_evaluation_results__c"></lightning-combobox>
+    
+            <lightning-textarea class="slds-m-bottom_medium" label="ความเห็นของ CO" value={coComment} onchange={handleTextChange} data-id="coComment" data-api="CO_Comment__c"></lightning-textarea>
+    
+            <lightning-textarea class="slds-m-bottom_medium" label="Comment การประเมินรายได้" value={incomeAssessmentComment} onchange={handleTextChange} data-id="incomeAssessmentComment" data-api="Comment_income_assessment__c"></lightning-textarea>
+    
+            <lightning-combobox class="slds-m-bottom_medium" label="ตรวจพบสิ่งผิดปกติ" value={doubtPoint} options={doubtPointOptions} placeholder="Please Select..." onchange={handleSelectChange} data-id="doubtPoint" data-api="Doubt_point__c"></lightning-combobox>
+    
+            <template if:true={showDoubtDetail}>
+              <lightning-textarea class="slds-m-bottom_medium" label="สิ่งผิดปกติที่พบ (ถ้ามี)" value={doubtDetail} onchange={handleTextChange} data-id="doubtDetail" data-api="Doubtful_Point_Detail__c"></lightning-textarea>
+            </template>
+          </div>
+        </lightning-accordion-section>
+      </lightning-accordion>
+    </div>
+  </article>
+</template>

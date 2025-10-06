@@ -1,0 +1,727 @@
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false" docType="html-5.0" controller="COWOUpdateLatLong">
+    <apex:slds />
+
+    <style>
+        body { background-color: #f3f3f3; }
+        .form-container { padding: 1.5rem; background-color: white; border-radius: 0.25rem; }
+        
+        #map {
+            height: 550px; 
+            border-radius: 0.25rem;
+        }
+        
+        #street-view {
+            height: 550px;
+            border-radius: 0.25rem;
+            display: none;
+        }
+        
+        .view-toggle-container {
+            position: absolute;
+            top: 60px;
+            left: 15%;
+            z-index: 10;
+        }
+        
+        .view-toggle-btn {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 0.25rem;
+            padding: 8px 12px;
+            margin-right: 5px;
+            cursor: pointer;
+            font-family: 'Salesforce Sans', Arial, sans-serif;
+            font-size: 14px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .view-toggle-btn.active {
+            background-color: #0176d3;
+            color: white;
+        }
+        
+        .view-toggle-btn:hover {
+            background-color: #f3f3f3;
+        }
+        
+        .view-toggle-btn.active:hover {
+            background-color: #014486;
+        }
+
+        .pac-container {
+            z-index: 1051 !important;
+        }
+        
+        #pac-input {
+            background-color: #fff;
+            font-family: 'Salesforce Sans', Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 300;
+            margin: 10px;
+            padding: 0 11px 0 13px;
+            text-overflow: ellipsis;
+            width: 70%;
+            height: 2.25rem;
+            border: 1px solid #ccc;
+            border-radius: 0.25rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            position: absolute;
+            top: 0;
+            left: 15%;
+            z-index: 5;
+        }
+
+        /* Hide close button on mobile, show on desktop */
+        .close-button-container {
+            display: none; /* Hide by default (mobile) */
+        }
+
+        @media (min-width: 768px) {
+            .close-button-container {
+                display: block; /* Show on tablet and up */
+            }
+        }
+    </style>
+
+    <div id="page-container" class="slds-scope">
+        <div class="slds-grid slds-wrap slds-p-around_medium slds-gutters_medium">
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <div class="slds-box" style="position: relative;">
+                    <input id="pac-input" type="text" placeholder="ค้นหาสถานที่..." class="controls"/>
+                    <div class="view-toggle-container">
+                        <button type="button" class="view-toggle-btn active" onclick="showMapView()">แผนที่</button>
+                        <button type="button" class="view-toggle-btn" onclick="showStreetView()">Street View</button>
+                    </div>
+                    <div id="map"></div>
+                    <div id="street-view"></div>
+                </div>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <div class="form-container">
+                    <apex:form id="addressForm">
+                        <h2 class="slds-text-heading_large slds-m-bottom_medium">Pin Map</h2>
+                        
+
+                        
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small" style="/*padding-right:0rem;*/ padding-left:0.7rem;"> <!--slds-medium-size_1-of-2-->
+                                <div class="slds-form-element">
+                                    <label class="slds-form-element__label" for="address2">ที่อยู่</label>
+                                    <div class="slds-form-element__control">
+                                        <input id="address2" type="text" class="slds-input" disabled="disabled"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="addressTypeInput">ประเภทที่อยู่</label>
+                            <div class="slds-form-element__control">
+                                <input id="addressTypeInput" type="text" class="slds-input" disabled="disabled"/>
+                            </div>
+                        </div>
+
+                        <div id="reasonSelectPanel" class="slds-form-element slds-m-top_small" style="display: none;">
+                            <label class="slds-form-element__label" for="reasonSelect">โปรดระบุสาเหตุ</label>
+                            <div class="slds-form-element__control">
+                                <div class="slds-select_container">
+                                    <select id="reasonSelect" class="slds-select" onchange="handleReasonSelectChange()">
+                                        <option value="">--กรุณาเลือก--</option>
+                                        <option value="พื้นที่ดังกล่าวไม่มีสัญญาณ">พื้นที่ดังกล่าวไม่มีสัญญาณ</option>
+                                        <option value="อื่นๆ">อื่นๆ โปรดระบุ</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="reasonPanel" class="slds-form-element slds-m-top_small" style="display: none;">
+                            <label class="slds-form-element__label" for="reasonInput">(เลือกอื่นๆ) โปรดระบุสาเหตุ</label>
+                            <div class="slds-form-element__control">
+                                <input id="reasonInput" type="text" class="slds-input" placeholder="กรุณาระบุเหตุผล..."/>
+                            </div>
+                        </div>
+                        
+                        <div class="slds-m-top_large slds-grid slds-gutters">
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <button type="button" class="slds-button slds-button_success slds-button_stretch" onclick="saveLocation();">
+                                    บันทึกตำแหน่ง
+                                </button>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 close-button-container">
+                                <button type="button" class="slds-button slds-button_neutral slds-button_stretch" onclick="closeMapWindow();">
+                                    ปิดหน้าต่าง
+                                </button>
+                            </div>
+                        </div>
+
+                    </apex:form>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        // --- Global Variables ---
+        var map, addressMarker, userLocationMarker, userLatLng, streetViewPanorama;
+        var originalAddressLatLng; // เก็บตำแหน่งหมุดแดงเริ่มต้น
+        var isStreetViewActive = false;
+
+        // --- Initialization ---
+        function gm_authFailure() {
+            console.error("Google Maps Authentication Failed!");
+            alert('ไม่สามารถโหลดแผนที่ได้ โปรดตรวจสอบ Console (กด F12) สำหรับรายละเอียดเพิ่มเติม');
+        }
+
+        /*
+         * Entry point function called by Google Maps API script.
+         */
+        function initMap() {
+            populateFormFromUrl();
+
+            // Init address information and address type
+            const params = new URLSearchParams(window.location.search);
+            document.getElementById('address2').value = params.get("addressInfo");
+            
+            // Debug: Log address type parameters
+            console.log('addresstype parameter:', params.get("addresstype"));
+            console.log('addresstype2 parameter:', params.get("addresstype2"));
+            
+            // Set address type - prioritize addresstype2, fallback to addresstype
+            const addressTypeText = params.get("addresstype2") || params.get("addresstype") || '';
+            document.getElementById('addressTypeInput').value = addressTypeText;
+            console.log('Setting addressTypeInput to:', addressTypeText);
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        userLatLng = new google.maps.LatLng(position.coords.latitude, position.coords.longitude);
+                        geocodeAddressAndInitializeMap(userLatLng, position.coords.accuracy);
+                    },
+                    (error) => {
+                        handleLocationError(error);
+                        userLatLng = new google.maps.LatLng(13.7563, 100.5018);
+                        geocodeAddressAndInitializeMap(userLatLng, null); 
+                    }
+                );
+            } else {
+                alert("เบราว์เซอร์ของคุณไม่รองรับ Geolocation");
+                userLatLng = new google.maps.LatLng(13.7563, 100.5018);
+                geocodeAddressAndInitializeMap(userLatLng, null);
+            }
+        }
+        
+        function geocodeAddressAndInitializeMap(currentUserLatLng, accuracy) {
+            // Check if coordinates are provided in URL first
+            const coordinatesFromUrl = getCoordinatesFromUrl();
+            
+            if (coordinatesFromUrl) {
+                console.log('Using coordinates from URL:', coordinatesFromUrl.lat(), coordinatesFromUrl.lng());
+                initializeMapWithBothLocations(currentUserLatLng, coordinatesFromUrl, accuracy);
+                return;
+            }
+
+            // Fallback to geocoding address string
+            const geocoder = new google.maps.Geocoder();
+            const addressString = buildAddressStringFromUrl();
+
+            if (!addressString) {
+                console.warn('No address string found. Defaulting red marker to user location.');
+                initializeMapWithBothLocations(currentUserLatLng, currentUserLatLng, accuracy);
+                return;
+            }
+
+            geocoder.geocode({ 'address': addressString }, (results, status) => {
+                if (status === 'OK') {
+                    const addressLatLng = results[0].geometry.location;
+                    initializeMapWithBothLocations(currentUserLatLng, addressLatLng, accuracy);
+                } else {
+                    alert('ไม่สามารถค้นหาพิกัดจากที่อยู่ที่ระบุได้: ' + status + '\nหมุดสีแดงจะถูกปักที่ตำแหน่งปัจจุบันของคุณแทน');
+                    initializeMapWithBothLocations(currentUserLatLng, currentUserLatLng, accuracy);
+                }
+            });
+        }
+
+        function initializeMapWithBothLocations(currentUserLatLng, addressLatLng, accuracy) {
+            map = new google.maps.Map(document.getElementById('map'), {
+                zoom: 15,
+                center: addressLatLng
+            });
+
+            // --- Create Blue Marker (User's Device Location) ---
+            const blueDotIcon = {
+                path: google.maps.SymbolPath.CIRCLE,
+                fillColor: '#4285F4',
+                fillOpacity: 1,
+                strokeColor: 'white',
+                strokeWeight: 2,
+                scale: 8
+            };
+
+            userLocationMarker = new google.maps.Marker({
+                position: currentUserLatLng,
+                map: map,
+                draggable: false,
+                title: "ตำแหน่งปัจจุบันของคุณ",
+                icon: blueDotIcon
+            });
+
+            // --- Create Accuracy Circle ---
+            if (accuracy && !isNaN(accuracy)) {
+                new google.maps.Circle({
+                    strokeColor: '#8AB4F8',
+                    strokeOpacity: 0.4,
+                    strokeWeight: 1,
+                    fillColor: '#8AB4F8',
+                    fillOpacity: 0.2,
+                    map: map,
+                    center: currentUserLatLng,
+                    radius: accuracy,
+                    clickable: false  // ให้คลิกผ่านวงกลมได้
+                });
+            }
+
+            // --- Create Red Marker (Address Location, NOT Draggable) ---
+            addressMarker = new google.maps.Marker({
+                position: addressLatLng,
+                map: map,
+                draggable: false, //  เปลี่ยนเป็น false เพื่อปิดการลาก
+                title: "ตำแหน่งที่อยู่ (คลิกบนแผนที่เพื่อย้าย)" // อัปเดตข้อความ
+            });
+            
+            // เก็บตำแหน่งหมุดแดงเริ่มต้น
+            originalAddressLatLng = new google.maps.LatLng(addressLatLng.lat(), addressLatLng.lng());
+
+            // --- Fit map to show both markers ---
+            const bounds = new google.maps.LatLngBounds();
+            bounds.extend(userLocationMarker.getPosition());
+            bounds.extend(addressMarker.getPosition());
+            map.fitBounds(bounds);
+            
+            // --- NEW: Add map click listener to move the red marker ---
+            map.addListener('click', (mapsMouseEvent) => {
+                // Get the coordinates from the click event
+                const clickedLatLng = mapsMouseEvent.latLng;
+                
+                // Move the red marker to the new position
+                addressMarker.setPosition(clickedLatLng);
+                
+                // Update Street View if active
+                if (isStreetViewActive && streetViewPanorama) {
+                    updateStreetView(clickedLatLng);
+                }
+                
+                // Send coordinates back to parent LWC
+                sendCoordinatesToParent(clickedLatLng.lat(), clickedLatLng.lng());
+            });
+
+
+            // --- Setup Autocomplete Search ---
+            const input = document.getElementById("pac-input");
+            const autocomplete = new google.maps.places.Autocomplete(input, { fields: ["geometry", "name"] });
+            autocomplete.bindTo("bounds", map);
+
+            autocomplete.addListener("place_changed", () => {
+                const place = autocomplete.getPlace();
+                if (!place.geometry || !place.geometry.location) {
+                    window.alert("ไม่พบรายละเอียดสำหรับ: '" + place.name + "'");
+                    return;
+                }
+                if (place.geometry.viewport) {
+                    map.fitBounds(place.geometry.viewport);
+                } else {
+                    map.setCenter(place.geometry.location);
+                    map.setZoom(17);
+                }
+                addressMarker.setPosition(place.geometry.location);
+                
+                // Update Street View if active
+                if (isStreetViewActive && streetViewPanorama) {
+                    updateStreetView(place.geometry.location);
+                }
+                
+                // Send coordinates back to parent LWC when place is selected
+                sendCoordinatesToParent(place.geometry.location.lat(), place.geometry.location.lng());
+            });
+            
+            // --- Initialize Street View ---
+            initializeStreetView();
+        }
+        
+        // --- Street View Functions ---
+        function initializeStreetView() {
+            streetViewPanorama = new google.maps.StreetViewPanorama(
+                document.getElementById('street-view'),
+                {
+                    position: map.getCenter(),
+                    pov: { heading: 165, pitch: 0 },
+                    zoom: 1,
+                    addressControl: true,
+                    linksControl: true,
+                    panControl: true,
+                    zoomControl: true,
+                    enableCloseButton: false
+                }
+            );
+        }
+        
+        function showMapView() {
+            document.getElementById('map').style.display = 'block';
+            document.getElementById('street-view').style.display = 'none';
+            
+            // Update button states
+            const buttons = document.querySelectorAll('.view-toggle-btn');
+            buttons[0].classList.add('active');
+            buttons[1].classList.remove('active');
+            
+            isStreetViewActive = false;
+        }
+        
+        function showStreetView() {
+            document.getElementById('map').style.display = 'none';
+            document.getElementById('street-view').style.display = 'block';
+            
+            // Update button states
+            const buttons = document.querySelectorAll('.view-toggle-btn');
+            buttons[0].classList.remove('active');
+            buttons[1].classList.add('active');
+            
+            // Update Street View position to current marker position
+            if (addressMarker) {
+                updateStreetView(addressMarker.getPosition());
+            }
+            
+            isStreetViewActive = true;
+        }
+        
+        function updateStreetView(position) {
+            if (!streetViewPanorama) return;
+            
+            const streetViewService = new google.maps.StreetViewService();
+            streetViewService.getPanorama({
+                location: position,
+                radius: 50
+            }, (data, status) => {
+                if (status === 'OK') {
+                    streetViewPanorama.setPano(data.location.pano);
+                    streetViewPanorama.setPov({
+                        heading: google.maps.geometry.spherical.computeHeading(data.location.latLng, position),
+                        pitch: 0
+                    });
+                } else {
+                    alert('ไม่พบ Street View สำหรับตำแหน่งนี้');
+                }
+            });
+        }
+
+        // --- Send coordinates to parent LWC ---
+        function sendCoordinatesToParent(latitude, longitude, reason = null) {
+            const coordinateData = {
+                type: 'mapCoordinates',
+                latitude: latitude,
+                longitude: longitude,
+                reason: reason,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Send message to opener window (LWC) - changed from window.parent to window.opener
+            if (window.opener && window.opener.postMessage) {
+                window.opener.postMessage(coordinateData, '*');
+                console.log('Data sent to opener:', coordinateData);
+            }
+        }
+
+        // --- Handle reason select change ---
+        function handleReasonSelectChange() {
+            const reasonSelect = document.getElementById('reasonSelect');
+            const reasonPanel = document.getElementById('reasonPanel');
+            
+            if (reasonSelect.value === 'อื่นๆ') {
+                reasonPanel.style.display = 'block';
+                document.getElementById('reasonInput').focus();
+            } else {
+                reasonPanel.style.display = 'none';
+                document.getElementById('reasonInput').value = '';
+            }
+        }
+
+        // --- Core Logic ---
+
+        // Function to save location using Apex
+        function saveLocation() {
+            if (!addressMarker) {
+                alert('ไม่พบตำแหน่งหมุด กรุณาเลือกตำแหน่งบนแผนที่');
+                return;
+            }
+
+            if (!userLatLng) {
+                alert('ไม่สามารถระบุตำแหน่งของคุณได้ กรุณาอนุญาตการเข้าถึงตำแหน่งและโหลดหน้าใหม่');
+                return;
+            }
+
+            const markerLocation = addressMarker.getPosition();
+            const latitude = markerLocation.lat();
+            const longitude = markerLocation.lng();
+            
+            // Validate coordinates
+            if (!isFinite(latitude) || !isFinite(longitude)) {
+                alert('🚫 พิกัดไม่ถูกต้อง!\n\nLatitude: ' + latitude + '\nLongitude: ' + longitude + '\n\nกรุณาปักหมุดใหม่');
+                return;
+            }
+            
+            if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
+                alert('🚫 พิกัดอยู่นอกขอบเขต!\n\nLatitude: ' + latitude + ' (ต้องอยู่ระหว่าง -90 ถึง 90)\nLongitude: ' + longitude + ' (ต้องอยู่ระหว่าง -180 ถึง 180)');
+                return;
+            }
+            
+            // Get parameters from URL
+            const params = new URLSearchParams(window.location.search);
+            const workId = params.get('workID') || '';
+            const pageNumStr = params.get('pageNum') || '3';
+            const pageNum = parseInt(pageNumStr, 10); // Convert to integer
+            
+            // Check distance and get reason if needed
+            let reason = '';
+            const distance = google.maps.geometry.spherical.computeDistanceBetween(userLatLng, markerLocation);
+            
+            if (distance > 500) {
+                const reasonSelect = document.getElementById('reasonSelect');
+                
+                // Always show the dropdown first when distance > 500m
+                document.getElementById('reasonPanel').style.display = 'none';
+                document.getElementById('reasonSelectPanel').style.display = 'block';
+                
+                // STRICT CHECK: Must have a reason selected
+                if (!reasonSelect || !reasonSelect.value || reasonSelect.value === '' || reasonSelect.value === '--กรุณาเลือก--') {
+                    alert('🚫 ไม่สามารถบันทึกได้!\n\nระยะห่างเกิน 500 เมตร (' + Math.round(distance) + ' เมตร)\n\nกรุณาเลือกเหตุผลจาก dropdown ด้านล่าง แล้วกดปุ่ม "บันทึกตำแหน่ง" อีกครั้ง');
+                    if (reasonSelect) reasonSelect.focus();
+                    return; // STOP EXECUTION COMPLETELY
+                }
+                
+                if (reasonSelect.value === 'อื่นๆ') {
+                    const reasonInput = document.getElementById('reasonInput');
+                    document.getElementById('reasonPanel').style.display = 'block';
+                    
+                    if (!reasonInput || !reasonInput.value || !reasonInput.value.trim()) {
+                        alert('🚫 ไม่สามารถบันทึกได้!\n\nกรุณาระบุเหตุผลอื่นๆ ในช่องข้อความด้านล่าง');
+                        if (reasonInput) reasonInput.focus();
+                        return; // STOP EXECUTION COMPLETELY
+                    }
+                    reason = reasonInput.value.trim();
+                } else {
+                    reason = reasonSelect.value;
+                }
+                
+                // Confirm save for distance > 500m
+                const confirmSave = confirm('⚠️ ระยะห่างเกิน 500 เมตร (' + Math.round(distance) + ' เมตร)\nเหตุผล: ' + reason + '\n\nต้องการบันทึกตำแหน่งนี้หรือไม่?');
+                if (!confirmSave) {
+                    return;
+                }
+            } else {
+                // Distance is within 500m - show success message
+                const confirmSave = confirm('✅ ตำแหน่งถูกต้อง!\nหมุดปักอยู่ห่างจากตำแหน่งปัจจุบัน ' + Math.round(distance) + ' เมตร ซึ่งอยู่ในเกณฑ์ที่กำหนด\n\nต้องการบันทึกตำแหน่งนี้หรือไม่?');
+                if (!confirmSave) {
+                    return;
+                }
+            }
+
+            // Validate required parameters
+            if (!workId || workId.trim() === '') {
+                alert('ไม่พบ Work ID กรุณาตรวจสอบการเชื่อมต่อ');
+                return;
+            }
+            
+            if (isNaN(pageNum) || pageNum < 1) {
+                alert('หมายเลขหน้าไม่ถูกต้อง');
+                return;
+            }
+
+            // Validate all parameters before sending
+            const parametersToSend = [
+                pageNum,
+                workId,
+                latitude,
+                longitude,
+                reason || '', // Ensure reason is never null/undefined
+                Math.round(distance)
+            ];
+            
+            // Log parameters for debugging
+            console.log('🔍 Parameters validation:');
+            console.log('pageNum:', pageNum, '(type:', typeof pageNum, ')');
+            console.log('workId:', workId, '(type:', typeof workId, ')');
+            console.log('latitude:', parseFloat(latitude.toFixed(10)), '(type:', typeof parseFloat(latitude.toFixed(10)), ')');
+            console.log('longitude:', parseFloat(longitude.toFixed(10)), '(type:', typeof parseFloat(longitude.toFixed(10)), ')');
+            console.log('reason:', reason || '', '(type:', typeof (reason || ''), ')');
+            console.log('distance:', parseFloat(distance.toFixed(2)), '(type:', typeof parseFloat(distance.toFixed(2)), ')');
+
+            // Show loading
+            const saveButton = event.target;
+            const originalText = saveButton.textContent;
+            saveButton.textContent = 'กำลังบันทึก...';
+            saveButton.disabled = true;
+
+            // Call Apex method using JavaScript Remoting
+            Visualforce.remoting.Manager.invokeAction(
+                '{!$RemoteAction.COWOUpdateLatLong.updateLatLong}',
+                pageNum,
+                workId,
+                parseFloat(latitude.toFixed(10)), // Ensure Double type
+                parseFloat(longitude.toFixed(10)), // Ensure Double type
+                reason || '', // Ensure reason is never null/undefined
+                parseFloat(distance.toFixed(2)), // Send as Double, not Integer
+                function(result, event) {
+                    // Reset button
+                    saveButton.textContent = originalText;
+                    saveButton.disabled = false;
+
+                    console.log('Apex response:', {
+                        status: event.status,
+                        result: result,
+                        message: event.message,
+                        type: event.type
+                    });
+
+                    if (event.status) {
+                        alert('บันทึกตำแหน่งเรียบร้อยแล้ว');
+                        // Send coordinates to parent LWC after successful save
+                        sendCoordinatesToParent(latitude, longitude, reason);
+                        
+                        // Close window after successful save
+                        setTimeout(() => {
+                            closeMapWindow();
+                        }, 1000);
+                    } else {
+                        console.error('Apex Error Details:', {
+                            message: event.message,
+                            type: event.type,
+                            statusCode: event.statusCode,
+                            stack: event.stack,
+                            where: event.where
+                        });
+                        
+                        let errorMessage = 'เกิดข้อผิดพลาดในการบันทึก:\n\n';
+                        errorMessage += 'Error: ' + (event.message || 'Unknown error') + '\n';
+                        errorMessage += 'Type: ' + (event.type || 'Unknown') + '\n';
+                        
+                        if (event.statusCode) {
+                            errorMessage += 'Status Code: ' + event.statusCode + '\n';
+                        }
+                        
+                        alert(errorMessage);
+                    }
+                },
+                { 
+                    escape: true,
+                    timeout: 30000, // 30 seconds timeout
+                    buffer: false   // Don't buffer the request
+                }
+            );
+            
+            console.log('Save data prepared:', {
+                pageNum: pageNum,
+                pageNumType: typeof pageNum,
+                workId: workId,
+                workIdType: typeof workId,
+                latitude: parseFloat(latitude.toFixed(10)),
+                longitude: parseFloat(longitude.toFixed(10)),
+                reason: reason || '',
+                distance: parseFloat(distance.toFixed(2))
+            });
+            
+            console.log('Parameters being sent to Apex:', [
+                pageNum, 
+                workId, 
+                parseFloat(latitude.toFixed(10)), 
+                parseFloat(longitude.toFixed(10)), 
+                reason || '', 
+                parseFloat(distance.toFixed(2))
+            ]);
+            console.log('Parameter count:', 6);
+        }
+
+        // Function to close the map window
+        function closeMapWindow() {
+            // Send close message to parent window
+            if (window.opener && window.opener.postMessage) {
+                window.opener.postMessage({
+                    type: 'closeMapWindow'
+                }, '*');
+            }
+            
+            // Close this window
+            window.close();
+        }
+        
+        // --- Helper Functions ---
+        function handleLocationError(error) {
+            let errorMessage = 'เกิดข้อผิดพลาดในการระบุตำแหน่ง: ';
+            switch(error.code) {
+                case error.PERMISSION_DENIED:
+                    errorMessage += "คุณปฏิเสธคำขอเข้าถึงตำแหน่ง";
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    errorMessage += "ข้อมูลตำแหน่งไม่พร้อมใช้งาน";
+                    break;
+                case error.TIMEOUT:
+                    errorMessage += "หมดเวลาในการร้องขอตำแหน่ง";
+                    break;
+                case error.UNKNOWN_ERROR:
+                    errorMessage += "เกิดข้อผิดพลาดที่ไม่รู้จัก";
+                    break;
+            }
+            alert(errorMessage);
+        }
+        
+        function populateFormFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const fieldMapping = {
+                'street': 'address2', 'moo': 'address4', 'village': 'address3', 'building': 'zoneName',
+                'soi': 'soi', 'road': 'road', 'subdistrict': 'tambon', 'district': 'amphur',
+                'province': 'province', 'zipcode': 'postalCode'
+                // Removed 'addresstype': 'addressTypeSelect' to avoid overwriting the value set in initMap()
+            };
+
+            for (const [paramName, fieldId] of Object.entries(fieldMapping)) {
+                if (params.has(paramName)) {
+                    const element = document.getElementById(fieldId);
+                    if (element) {
+                        element.value = params.get(paramName);
+                    }
+                }
+            }
+        }
+
+        // Get coordinates from URL parameters
+        function getCoordinatesFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const lat = params.get('latitude');
+            const lng = params.get('longitude');
+            
+            if (lat && lng && !isNaN(lat) && !isNaN(lng)) {
+                return new google.maps.LatLng(parseFloat(lat), parseFloat(lng));
+            }
+            return null;
+        }
+
+        function buildAddressStringFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const addressParts = [
+                params.get('street'),
+                params.get('soi'),
+                params.get('road'),
+                params.get('subdistrict'),
+                params.get('district'),
+                params.get('province'),
+                params.get('zipcode')
+            ];
+            return addressParts.filter(part => part).join(' ');
+        }
+
+    </script>
+    
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBJqJ3GqvoXfsMfqnHHQ1ZIOvZuKD5c79Y&libraries=geometry,places&callback=initMap" async="async" defer="defer"></script>
+</apex:page>

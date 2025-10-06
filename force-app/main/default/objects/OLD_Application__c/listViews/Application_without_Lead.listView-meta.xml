@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Application_without_Lead</fullName>
+    <columns>NAME</columns>
+    <columns>Lead__c</columns>
+    <columns>Product_Type__c</columns>
+    <columns>Application_Number__c</columns>
+    <columns>Application_Status__c</columns>
+    <columns>Contract_No__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Lead__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>Application without Lead</label>
+    <sharedTo>
+        <role>System_Administrator</role>
+    </sharedTo>
+</ListView>

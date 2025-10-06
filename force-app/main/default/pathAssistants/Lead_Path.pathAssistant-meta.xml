@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Lead</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Lead Path</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>MobilePhone</fieldNames>
+        <fieldNames>Callback_Date_Time__c</fieldNames>
+        <info>&lt;p&gt;&lt;strong&gt;กรุณาติดต่อ Lead ตามวันและเวลาที่ Lead สะดวกให้ติดต่อกลับ&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;คุณจะได้รับการแจ้งเตือนก่อนที่จะถึงเวลาที่ Lead ให้ติดต่อกลับก่อน 30 นาที&lt;/li&gt;&lt;li&gt;หลังจากติดต่อกลับแล้ว กรุณาบันทึกผลการติดต่อในแถบ &amp;quot;Contact Result&amp;quot; และ &amp;quot;Contact Result Sub Group&amp;quot;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;ol&gt;&lt;li&gt;ถ้า Contact Result เป็น &amp;quot;สนใจ&amp;quot; และ Contact Result Sub Group เป็น &amp;quot;ต้องการเซ็นสัญญา&amp;quot; ให้เปลี่ยนสถานะเป็น Waiting For Application&lt;/li&gt;&lt;li&gt;ถ้า Contact Result เป็น &amp;quot;ดำเนินการแล้ว&amp;quot; และ Contact Result Sub Group เป็น &amp;quot;อยู่ระหว่างขั้นตอน/ทำสัญญาไปแล้ว&amp;quot; ให้เปลี่ยนสถานะเป็น Waiting For Application&lt;/li&gt;&lt;/ol&gt;&lt;ul&gt;&lt;li&gt;นอกเหนือจากข้อ 1และ 2 ให้กด Nurtured และกด Mark as current status เพื่อปิดเคส Lead รายนี้&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Callback Required</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Contact_Result__c</fieldNames>
+        <fieldNames>Contact_Result_Sub_Group__c</fieldNames>
+        <fieldNames>Comment__c</fieldNames>
+        <info>&lt;p&gt;&lt;strong&gt;Lead ที่มีหมายเลข Application No. เรียบร้อยแล้ว&lt;/strong&gt;&lt;/p&gt;</info>
+        <picklistValueName>Completed</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Channel__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;font-family: Arial; font-size: 13px;&quot;&gt;Lead รวบรวมอยู่ที่ Central Queue ก่อน Assign ไปยัง MO&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>In Queue</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Contact_Result__c</fieldNames>
+        <fieldNames>Contact_Result_Sub_Group__c</fieldNames>
+        <fieldNames>Comment__c</fieldNames>
+        <info>&lt;p&gt;&lt;strong&gt;สถานะ Nurtured หมายความว่า Lead รายนั้นๆ ยังไม่สนใจผลิตภัณฑ์ในขณะนี้ หรือไม่สามารถติดต่อได้&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;โดยหาก Contact Result ไม่ใช่ข้อ 1 และ 2 ให้กด Nurtured และกด Mark as current status เพื่อปิดเคส Lead รายนี้&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Reference&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;1.ถ้า Contact Result เป็น &amp;quot;สนใจ&amp;quot; และ Contact Result Sub Group เป็น &amp;quot;ต้องการเซ็นสัญญา&amp;quot; ให้เปลี่ยนสถานะเป็น Waiting For Application&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;2.ถ้า Contact Result เป็น &amp;quot;ดำเนินการแล้ว&amp;quot; และ Contact Result Sub Group เป็น &amp;quot;อยู่ระหว่างขั้นตอน/ทำสัญญาไปแล้ว&amp;quot; ให้เปลี่ยนสถานะเป็น Waiting For Application&lt;/p&gt;</info>
+        <picklistValueName>Nurtured</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>MobilePhone</fieldNames>
+        <fieldNames>Callback__c</fieldNames>
+        <fieldNames>Contact_Result__c</fieldNames>
+        <fieldNames>Contact_Result_Sub_Group__c</fieldNames>
+        <info>&lt;p&gt;ติดต่อ Lead ที่เข้ามาใหม่นี้โดยเร็วที่สุด&lt;/p&gt;&lt;p&gt;&amp;gt; เมื่อติดต่อลูกค้าแล้ว ให้บันทึกประวัติการโทร โดยทำการ Log a call ทุกครั้งเมื่อทำการติดต่อลูกค้า&lt;/p&gt;&lt;p&gt;&amp;gt; บันทึกผลการติดต่อกลับในช่อง Contact Result และ Contact Result Sub Group &lt;/p&gt;&lt;p&gt;  ถ้าหาก Contact Result เป็น Interest in Refinance/P-Loan ต้องระบุ Objective ทุกครั้ง&lt;/p&gt;&lt;p&gt;&amp;gt; หาก Lead ต้องการให้ติดต่อกลับภายหลัง ให้เปลี่ยนเป็นสถานะไปที่แถบ Callback Required &lt;/p&gt;&lt;p&gt;และสร้าง Task เพื่อกำหนดเวลาแจ้งเตือน เพื่อติดต่อ Lead ในวันและเวลาที่ลูกค้าสะดวก&lt;/p&gt;&lt;p&gt;&amp;gt; กรณีที่คุณติดต่อลูกค้าไม่ได้ในครั้งที่ 1 ให้ Log a call และใส่ Contact Result เป็น Cannot Contact &lt;/p&gt;&lt;p&gt;ระบบจะสร้างTask อัตโนมัติขึ้นมา 2 Task เพื่อให้คุณติดต่ออีกครั้งในครั้งที่ 2 และ 3&lt;/p&gt;&lt;p&gt;&amp;gt; กรณีที่คุณพยายามติดต่อครบ 3 ครั้งแล้ว และไม่สามารถติดต่อลูกค้าได้ ให้เปลี่ยนสถานะ Lead ไปที่แถบ Nurtured และกด Mark as current status เพื่อปิดเคส Lead รายนี้&lt;/p&gt;</info>
+        <picklistValueName>On Process</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Channel__c</fieldNames>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>MobilePhone</fieldNames>
+        <fieldNames>Abandon_Time__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;เมื่อ MO เปิด Lead เข้ามา สถานะบนแถบด้านบนจะ start ที่ Open &lt;/li&gt;&lt;li&gt;Lead ถูก Assign ไปที่ MO&lt;/li&gt;&lt;li&gt;ตรวจสอบช่วงเวลาที่ Lead สะดวกให้ติดต่อกลับและพยายามติดต่อกลับให้เร็วที่สุด&lt;/li&gt;&lt;/ul&gt;&lt;table class=&quot;ql-table-blob&quot; dir=&quot;ltr&quot; style=&quot;font-size: 10pt; font-family: Arial; width: 0px; text-align: center;&quot;&gt;&lt;colgroup&gt;&lt;col width=&quot;674&quot;&gt;&lt;/col&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr style=&quot;height: 21px;&quot;&gt;&lt;td colspan=&quot;1&quot; rowspan=&quot;1&quot; style=&quot;padding: 2px 3px;&quot;&gt;&lt;br&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</info>
+        <picklistValueName>Open</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>OwnerId</fieldNames>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>MobilePhone</fieldNames>
+        <fieldNames>Abandon_Time__c</fieldNames>
+        <info>&lt;p&gt;&lt;strong&gt;Lead ที่ถูกละทิ้ง ไม่ได้ติดต่อกลับตามเวลาที่กำหนด&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Lead รายนี้ถูกละทิ้งและไม่ได้รับการติดต่อกลับภายใน 2 ชั่วโมง และ Lead ได้ถูก Reassing มาที่คุณ&lt;/li&gt;&lt;li&gt;โปรดให้ความสำคัญกับ Lead เป็นอันดับแรก และติดต่อกลับให้เร็วที่สุดเท่าที่จะเป็นไปได้&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Reassign</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Product_Type__c</fieldNames>
+        <fieldNames>Channel__c</fieldNames>
+        <fieldNames>Contacted_Date__c</fieldNames>
+        <info>&lt;p&gt;&lt;strong&gt;Lead รายนี้เคยติดต่อมาที่คุณและยังอยู่ในระยะเวลา 3 เดือน โดยนับจากเดือนถัดไปหลังจากที่ Lead มีการติดต่อเข้ามาครั้งแรก&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;ตรวจสอบว่าสถานะ Lead ในระบบ CMS ว่าถึงขั้นตอนไหนแล้ว เช่น ลูกค้าตกลงทำสัญญาแล้ว/อยู่ระหว่างเตรียมเอกสาร/ลูกค้าติดตามผล/สอบถามข้อมูลเพิ่มเติม&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Reopen</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Contract_No__c</fieldNames>
+        <info>&lt;p&gt;&lt;strong&gt;การกรอกหมายเลข Applicatio No.&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;กรุณาสร้าง Application ในระบบ CAP&lt;/li&gt;&lt;li&gt;หลังจากนั้น ให้นำหมายเลข Application No. ที่ได้มากรอกในช่อง Application No. ส่วนสถานะของ Application ทาง REPL จะเป็นผู้อัพเดทสถานะให้&lt;/li&gt;&lt;li&gt;เมื่อกรอก Application No. เรียบร้อยแล้ว กรุณากดปุ่ม Mark as current status หลังจากนั้นสถานะจะเปลี่ยนเป็น Converted โดยอัตโนมัติ เป็นอันปิดเคสเรียบร้อย&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Waiting for Application</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

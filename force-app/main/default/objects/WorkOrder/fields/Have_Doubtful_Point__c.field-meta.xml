@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Have_Doubtful_Point__c</fullName>
+    <formula>NOT(ISPICKVAL(Doubt_point__c, &apos;&apos;)) &amp;&amp; NOT(ISPICKVAL(Doubt_point__c, &quot;ไม่พบ&quot;))</formula>
+    <label>Have Doubtful Point?</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

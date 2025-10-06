@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Lead_Scoring__c</fullName>
+    <formula>(
+      (
+        IF(ISBLANK(FirstName), 0, 0.5) + 
+        IF(ISBLANK(LastName), 0, 0.5) +
+        IF(ISBLANK(Phone), 0, IF(ISBLANK(MobilePhone), 8, 9)) +
+        IF(ISBLANK(Contract_No__c), 0, 0.25) + 
+        IF(ISBLANK(ID_Card__c), 0, 0.25) +
+        IF(ISBLANK(Email), 0, 0.5) + 
+        IF(ISBLANK(Available_Time__c), 0, 1)
+      ) / 12
+    )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Total Lead Scoring</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Percent</type>
+</CustomField>

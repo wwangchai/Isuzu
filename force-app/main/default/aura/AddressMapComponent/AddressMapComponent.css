@@ -1,0 +1,36 @@
+.THIS #map {
+    height: 400px !important;
+    width: 100% !important;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    background-color: #f0f0f0;
+}
+
+.THIS #map > div {
+    height: 100% !important;
+}
+
+.THIS .slds-size_medium {
+    font-size: 16px;
+    padding: 8px 24px;
+    min-height: 40px;
+}
+
+.THIS .slds-form-element {
+    margin-bottom: 16px;
+}
+
+.THIS .slds-card {
+    margin-bottom: 16px;
+}
+
+.THIS .slds-gutters {
+    margin-left: -8px;
+    margin-right: -8px;
+}
+
+.THIS .slds-gutters > .slds-col {
+    padding-left: 8px;
+    padding-right: 8px;
+}

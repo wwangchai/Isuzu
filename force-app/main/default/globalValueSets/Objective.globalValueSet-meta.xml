@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Personal purposes</fullName>
+        <default>false</default>
+        <label>Personal purposes</label>
+    </customValue>
+    <customValue>
+        <fullName>Pay credit card or personal loan of other finance</fullName>
+        <default>false</default>
+        <label>Pay credit card or personal loan of other finance</label>
+    </customValue>
+    <customValue>
+        <fullName>General consumption</fullName>
+        <default>false</default>
+        <label>General consumption</label>
+    </customValue>
+    <customValue>
+        <fullName>House renovation</fullName>
+        <default>false</default>
+        <label>House renovation</label>
+    </customValue>
+    <customValue>
+        <fullName>Purchase furniture and appliances</fullName>
+        <default>false</default>
+        <label>Purchase furniture and appliances</label>
+    </customValue>
+    <customValue>
+        <fullName>Expand business / Run business</fullName>
+        <default>false</default>
+        <label>Expand business / Run business</label>
+    </customValue>
+    <customValue>
+        <fullName>Run new business / Investment</fullName>
+        <default>false</default>
+        <label>Run new business / Investment</label>
+    </customValue>
+    <customValue>
+        <fullName>Purchase land</fullName>
+        <default>false</default>
+        <label>Purchase land</label>
+    </customValue>
+    <customValue>
+        <fullName>Renovate / Repair / Build new house</fullName>
+        <default>false</default>
+        <label>Renovate / Repair / Build new house</label>
+    </customValue>
+    <customValue>
+        <fullName>Purachase new car</fullName>
+        <default>false</default>
+        <label>Purachase new car</label>
+    </customValue>
+    <customValue>
+        <fullName>Wedding / Ordination Ceremony</fullName>
+        <default>false</default>
+        <label>Wedding / Ordination Ceremony</label>
+    </customValue>
+    <customValue>
+        <fullName>Medical Expenditure</fullName>
+        <default>false</default>
+        <label>Medical Expenditure</label>
+    </customValue>
+    <customValue>
+        <fullName>Tuition fee</fullName>
+        <default>false</default>
+        <label>Tuition fee</label>
+    </customValue>
+    <customValue>
+        <fullName>Pay debts</fullName>
+        <default>false</default>
+        <label>Pay debts</label>
+    </customValue>
+    <customValue>
+        <fullName>Increase liquidity</fullName>
+        <default>false</default>
+        <label>Increase liquidity</label>
+    </customValue>
+    <customValue>
+        <fullName>Reduce current installment</fullName>
+        <default>false</default>
+        <label>Reduce current installment</label>
+    </customValue>
+    <customValue>
+        <fullName>Others (please specify if any......)</fullName>
+        <default>false</default>
+        <label>Others (please specify if any......)</label>
+    </customValue>
+    <masterLabel>Objective</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

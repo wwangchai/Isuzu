@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CO_Recommendation__c</fullName>
+    <label>CO Recommendation</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ตรวจสอบที่อยู่เพิ่มเติม</fullName>
+                <default>false</default>
+                <label>ตรวจสอบที่อยู่เพิ่มเติม</label>
+            </value>
+            <value>
+                <fullName>ตรวจสอบอาชีพ</fullName>
+                <default>false</default>
+                <label>ตรวจสอบอาชีพ</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

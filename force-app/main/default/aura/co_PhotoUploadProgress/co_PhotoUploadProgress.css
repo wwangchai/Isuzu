@@ -1,0 +1,14 @@
+.THIS .spinner-container {
+    height: 2rem; /* Give the container a defined height for proper centering */
+    text-align: center; /* Center the text horizontally within the container */
+}
+
+.THIS .spinner-text {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Use transform for true vertical and horizontal centering */
+    margin-top: 3.5rem; /* Adjust based on spinner size */
+    font-size: 1rem;
+    /* font-weight: bold; */
+}

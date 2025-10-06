@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <!-- Flow Inputs for binding -->
+            <property name="applicationNo" type="String" label="Application No" description="Application No"/>
+            <property name="careerGroup" type="String" label="Career Group" description="Career Group"/>
+            <property name="occupationType" type="String" label="Occupation Type" description="Occupation Type"/>
+            <property name="applicantType" type="String" label="Applicant Type" description="Applicant Type"/>
+            
+            <!-- Additional Occupation Fields -->
+            <property name="companyName" type="String" label="Company Name" description="Company Name"/>
+            <property name="jobDescription" type="String" label="Job Description" description="Job Description"/>
+            <property name="position" type="String" label="Position" description="Position"/>
+            <property name="industry" type="String" label="Industry" description="Industry"/>
+            <property name="businessProduct" type="String" label="Business Product" description="Business Product"/>
+
+            <!-- Agriculture-specific costs -->
+            <property name="costSeeds" type="String" label="Cost Seeds" description="เมล็ดพันธุ์/กล้า/พันธุ์สัตว์"/>
+            <property name="costFertilizer" type="String" label="Cost Fertilizer" description="ค่าปุ๋ย/ยา/อาหาร"/>
+            <property name="costLabor" type="String" label="Cost Labor" description="ค่าจ้างแรงงาน/คนงาน"/>
+            <property name="costRent" type="String" label="Cost Rent" description="ค่าเช่าที่/เช่ารถ"/>
+            <property name="costOther" type="String" label="Cost Other" description="อื่นๆ (บาท/หน่วย)"/>
+            <property name="totalCostAmount" type="String" label="Total Cost Amount" description="ต้นทุนรวม"/>
+            <property name="netProfitMonthly" type="String" label="Net Profit Monthly" description="กำไรสุทธิต่อเดือน"/>
+            
+            <!-- Agriculture income -->
+            <property name="harvestCount" type="String" label="Harvest Count" description="จำนวนเก็บเกี่ยว (ครั้งต่อปี)"/>
+            <property name="productionVolume" type="String" label="Production Volume" description="ปริมาณผลผลิต (เกษตร/ปศุสัตว์เฉลี่ย)"/>
+            <property name="sellingPrice" type="String" label="Selling Price" description="ราคาขาย (บาทต่อหน่วย)"/>
+            <property name="otherIncome" type="String" label="Other Income" description="อื่นๆ (บาทต่อหน่วย)"/>
+            <property name="totalIncomeBeforeCost" type="String" label="Total Income Before Cost" description="รวมรายได้ (ก่อนหักต้นทุน)"/>
+            
+            <!-- Registration info -->
+            <property name="farmerRegistration" type="String" label="Farmer Registration" description="การขึ้นทะเบียนเกษตรกร/ปศุสัตว์/ผู้เลี้ยงสัตว์"/>
+            <property name="registrantName" type="String" label="Registrant Name" description="ชื่อผู้ลงทะเบียน"/>
+            <property name="landDocument" type="String" label="Land Document" description="เอกสารพื้นที่ทำกิน"/>
+            <property name="otherDetails" type="String" label="Other Details" description="อื่นๆ (โปรดระบุ)"/>
+            
+            <!-- Legacy fields -->
+            <property name="incomeGrossMonthly" type="String" label="Income Gross Monthly" description="Income Gross Monthly"/>
+            <property name="costMaterial" type="String" label="Cost - Material" description="Cost - Material"/>
+            <property name="costOtherText" type="String" label="Cost - Other (Text)" description="Cost - Other (Text)"/>
+
+            <property name="hasDebtHouse" type="Boolean" label="Debt House?" description="Debt House?"/>
+            <property name="debtHouseAmount" type="String" label="Debt House Amount" description="Debt House Amount"/>
+            <property name="hasDebtCar" type="Boolean" label="Debt Car?" description="Debt Car?"/>
+            <property name="debtCarAmount" type="String" label="Debt Car Amount" description="Debt Car Amount"/>
+            <property name="hasDebtCreditCard" type="Boolean" label="Debt Credit Card?" description="Debt Credit Card?"/>
+            <property name="debtCreditCardAmount" type="String" label="Debt Credit Card Amount" description="Debt Credit Card Amount"/>
+            <property name="hasDebtPersonalLoan" type="Boolean" label="Debt Personal Loan?" description="Debt Personal Loan?"/>
+            <property name="debtPersonalLoanAmount" type="String" label="Debt Personal Loan Amount" description="Debt Personal Loan Amount"/>
+            <property name="hasDebtMotorcycle" type="Boolean" label="Debt Motorcycle?" description="Debt Motorcycle?"/>
+            <property name="debtMotorcycleAmount" type="String" label="Debt Motorcycle Amount" description="Debt Motorcycle Amount"/>
+            <property name="hasDebtOther" type="Boolean" label="Debt Other?" description="Debt Other?"/>
+            <property name="debtOtherText" type="String" label="Debt Other (Text)" description="Debt Other (Text)"/>
+            <property name="debtOtherAmount" type="String" label="Debt Other (Amount)" description="Debt Other (Amount)"/>
+
+            <property name="expenseRentHouse" type="String" label="Expense Rent House" description="Expense Rent House"/>
+            <property name="expenseParking" type="String" label="Expense Parking" description="Expense Parking"/>
+            <property name="expenseOtherText" type="String" label="Expense Other (Text)" description="Expense Other (Text)"/>
+            <property name="expenseOtherAmount" type="String" label="Expense Other (Amount)" description="Expense Other (Amount)"/>
+            <property name="expectedQuantity" type="String" label="Expected Quantity Per Month" description="Expected Quantity Per Month"/>
+            <property name="extraDetails" type="String" label="Extra Details" description="Extra Details"/>
+
+            <property name="occupationJson" type="String" label="Occupation JSON (collection)" description="Occupation JSON (collection)" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

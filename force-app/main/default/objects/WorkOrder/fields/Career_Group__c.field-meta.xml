@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Career_Group__c</fullName>
+    <label>Career Group</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>00001</fullName>
+                <default>false</default>
+                <label>เกษตรกร/Agriculture</label>
+            </value>
+            <value>
+                <fullName>00003</fullName>
+                <default>false</default>
+                <label>พนักงานรัฐวิสาหกิจ/State Enterprise</label>
+            </value>
+            <value>
+                <fullName>00005</fullName>
+                <default>false</default>
+                <label>อาชีพอิสระ/Freelance</label>
+            </value>
+            <value>
+                <fullName>00006</fullName>
+                <default>false</default>
+                <label>ข้าราชการทหาร/Military</label>
+            </value>
+            <value>
+                <fullName>00007</fullName>
+                <default>false</default>
+                <label>ข้าราชการทหารอากาศ/Air Force</label>
+            </value>
+            <value>
+                <fullName>00008</fullName>
+                <default>false</default>
+                <label>ข้าราชการทหารเรือ/Navy</label>
+            </value>
+            <value>
+                <fullName>00009</fullName>
+                <default>false</default>
+                <label>ข้าราชการพลเรือนยกเว้นครู/Civil Government except teacher</label>
+            </value>
+            <value>
+                <fullName>00010</fullName>
+                <default>false</default>
+                <label>ข้าราชการตำรวจ/Police</label>
+            </value>
+            <value>
+                <fullName>00011</fullName>
+                <default>false</default>
+                <label>ข้าราชการครู/Government Teacher</label>
+            </value>
+            <value>
+                <fullName>00013</fullName>
+                <default>false</default>
+                <label>เจ้าของกิจการจดทะเบียน/Register Entrepreneur</label>
+            </value>
+            <value>
+                <fullName>00020</fullName>
+                <default>false</default>
+                <label>เจ้าของกิจการไม่จดทะเบียน/Unregister Entrepreneur</label>
+            </value>
+            <value>
+                <fullName>00021</fullName>
+                <default>false</default>
+                <label>ไม่มีอาชีพ/Unemployed</label>
+            </value>
+            <value>
+                <fullName>00022</fullName>
+                <default>false</default>
+                <label>ข้าราชการทหารระดับสูงทั้ง3เหล่าทัพ/Military (High)</label>
+            </value>
+            <value>
+                <fullName>00023</fullName>
+                <default>false</default>
+                <label>ข้าราชการตำรวจระดับสูง/Police (High)</label>
+            </value>
+            <value>
+                <fullName>00024</fullName>
+                <default>false</default>
+                <label>ข้าราชการระดับสูงฝ่ายตุลาการ/Judicial official (High)</label>
+            </value>
+            <value>
+                <fullName>00025</fullName>
+                <default>false</default>
+                <label>ข้าราชการอัยการ/Prosecutor (High)</label>
+            </value>
+            <value>
+                <fullName>00026</fullName>
+                <default>false</default>
+                <label>บุคคลที่ดำรงตำแหน่งระดับสูงในราชการส่วนกลาง (High)</label>
+            </value>
+            <value>
+                <fullName>00027</fullName>
+                <default>false</default>
+                <label>บุคคลที่ดำรงตำแหน่งระดับสูงรัฐวิสาหกิจ (High)</label>
+            </value>
+            <value>
+                <fullName>00028</fullName>
+                <default>false</default>
+                <label>บุคคลที่ดำรงตำแหน่งระดับสูงในองค์การของรัฐที่เป็นอิสระ (High)</label>
+            </value>
+            <value>
+                <fullName>00029</fullName>
+                <default>false</default>
+                <label>บุคคลที่ดำรงตำแหน่งระดับสูงในองค์การมหาชน (High)</label>
+            </value>
+            <value>
+                <fullName>00030</fullName>
+                <default>false</default>
+                <label>บุคคลที่ดำรงตำแหน่งระดับสูงในสถาบันอุดมศึกษาของรัฐ (High)</label>
+            </value>
+            <value>
+                <fullName>00031</fullName>
+                <default>false</default>
+                <label>บุคคลที่ดำรงตำแหน่งระดับสูงในองค์กรอิสระตามรัฐธรรมนูญ (High)</label>
+            </value>
+            <value>
+                <fullName>00032</fullName>
+                <default>false</default>
+                <label>บุคคลที่ดำรงตำแหน่งระดับสูงในทางการเมือง (High)</label>
+            </value>
+            <value>
+                <fullName>00033</fullName>
+                <default>false</default>
+                <label>สมาชิกในครอบครัวของบุคคลที่มีสถานภาพทางการเมือง (High)</label>
+            </value>
+            <value>
+                <fullName>00034</fullName>
+                <default>false</default>
+                <label>บุคคลที่เคยเป็นบุคคลที่มีสถานภาพทางการเมือง (High)</label>
+            </value>
+            <value>
+                <fullName>00035</fullName>
+                <default>false</default>
+                <label>บุคคลผู้ร่วมงานใกล้ชิดกับบุคคลที่มีสถานภาพทางการเมือง (High)</label>
+            </value>
+            <value>
+                <fullName>00036</fullName>
+                <default>false</default>
+                <label>นักการเมือง/ข้าราชการการเมืองที่ไม่มีสถานภาพทางการเมือง/Politician</label>
+            </value>
+            <value>
+                <fullName>00037</fullName>
+                <default>false</default>
+                <label>เจ้าของกิจการจดทะเบียน - เสี่ยงสูง/Register Entrepreneur (High)</label>
+            </value>
+            <value>
+                <fullName>00038</fullName>
+                <default>false</default>
+                <label>เจ้าของกิจการไม่จดทะเบียน - เสี่ยงสูง/Unregister Entrepreneur (High)</label>
+            </value>
+            <value>
+                <fullName>00039</fullName>
+                <default>false</default>
+                <label>เป็นบุคคลที่เคยเป็น PEPsต่างประเทศ(HIGH)</label>
+            </value>
+            <value>
+                <fullName>00040</fullName>
+                <default>false</default>
+                <label>เป็นผู้ร่วมงานใกล้ชิดกับ PEPs ต่างประเทศ (HIGH)</label>
+            </value>
+            <value>
+                <fullName>00041</fullName>
+                <default>false</default>
+                <label>เป็นสมาชิกในครอบครัวของ PEPs ต่างประเทศ (HIGH)</label>
+            </value>
+            <value>
+                <fullName>00042</fullName>
+                <default>false</default>
+                <label>เป็นบุคคลที่เป็นPEPs ต่างประเทศ (HIGH)</label>
+            </value>
+            <value>
+                <fullName>00043</fullName>
+                <default>false</default>
+                <label>เป็นผู้ใกล้ชิดกับPEPs  ต่างประเทศ (HIGH)</label>
+            </value>
+            <value>
+                <fullName>00044</fullName>
+                <default>false</default>
+                <label>พนักงานเงินเดือน/Salaryman (Payroll)</label>
+            </value>
+            <value>
+                <fullName>00045</fullName>
+                <default>false</default>
+                <label>พนักงานเงินเดือน/Salaryman (Cash)</label>
+            </value>
+            <value>
+                <fullName>พนักงานเงินเดือน</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>พนักงานเงินเดือน</label>
+            </value>
+            <value>
+                <fullName>เกษตรกร / กรมปศุสัตว์</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>เกษตรกร / กรมปศุสัตว์</label>
+            </value>
+            <value>
+                <fullName>เจ้าของกิจการ / ค้าขาย / รับเหมา</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>เจ้าของกิจการ / ค้าขาย / รับเหมา</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

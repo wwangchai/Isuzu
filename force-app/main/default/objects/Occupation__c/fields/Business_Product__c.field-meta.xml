@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Business_Product__c</fullName>
+    <label>Business Product</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>00001</fullName>
+                <default>false</default>
+                <label>อื่นๆ/Other</label>
+            </value>
+            <value>
+                <fullName>00002</fullName>
+                <default>false</default>
+                <label>สัตว์น้ำ/Fish and aquatic animal</label>
+            </value>
+            <value>
+                <fullName>00003</fullName>
+                <default>false</default>
+                <label>ปศุสัตว์/Livestock</label>
+            </value>
+            <value>
+                <fullName>00004</fullName>
+                <default>false</default>
+                <label>เคมี/Chemicals</label>
+            </value>
+            <value>
+                <fullName>00005</fullName>
+                <default>false</default>
+                <label>พลังงาน เช่น น้ำมัน แก๊ส/Energy such as oil, gas</label>
+            </value>
+            <value>
+                <fullName>00006</fullName>
+                <default>false</default>
+                <label>พลาสติก และ โฟม/Plastic and Foam</label>
+            </value>
+            <value>
+                <fullName>00007</fullName>
+                <default>false</default>
+                <label>เหมืองแร่/Mine</label>
+            </value>
+            <value>
+                <fullName>00008</fullName>
+                <default>false</default>
+                <label>ผลิตภัณฑ์ครัวเรือน/Household Product</label>
+            </value>
+            <value>
+                <fullName>00009</fullName>
+                <default>false</default>
+                <label>สินค้าอุปโภคบริโภค/Consumer Product</label>
+            </value>
+            <value>
+                <fullName>00010</fullName>
+                <default>false</default>
+                <label>อาหารและเครื่องดื่ม/Food and Beverage</label>
+            </value>
+            <value>
+                <fullName>00011</fullName>
+                <default>false</default>
+                <label>ผลิตภัณฑ์สุขภาพ ยา/Health and Phamarceutical</label>
+            </value>
+            <value>
+                <fullName>00012</fullName>
+                <default>false</default>
+                <label>เสื้อผ้า สิ่งทอ/Garment and Textile</label>
+            </value>
+            <value>
+                <fullName>00013</fullName>
+                <default>false</default>
+                <label>อัญมณี เพชรพลอย ทองคำ หรือเครื่องประดับเครื่องประดับทำเทียม/Artificial jewelry</label>
+            </value>
+            <value>
+                <fullName>00014</fullName>
+                <default>false</default>
+                <label>อสังหาริมทรัพย์ อาคาร บ้าน คอนโด/Real estate, Developer, Building, House, Condo</label>
+            </value>
+            <value>
+                <fullName>00015</fullName>
+                <default>false</default>
+                <label>วัสดุก่อสร้าง/Construction Material</label>
+            </value>
+            <value>
+                <fullName>00016</fullName>
+                <default>false</default>
+                <label>ไม้/Wood</label>
+            </value>
+            <value>
+                <fullName>00017</fullName>
+                <default>false</default>
+                <label>โลหะ เช่น เหล็ก อลูมิเนียม/Metal such as steel, aluminium</label>
+            </value>
+            <value>
+                <fullName>00018</fullName>
+                <default>false</default>
+                <label>เฟอร์นิเจอร์/Furniture</label>
+            </value>
+            <value>
+                <fullName>00019</fullName>
+                <default>false</default>
+                <label>ตู้คอนเทนเนอร์/Container</label>
+            </value>
+            <value>
+                <fullName>00020</fullName>
+                <default>false</default>
+                <label>เครื่องจักรและอุปกรณ์/Machinery and tools</label>
+            </value>
+            <value>
+                <fullName>00021</fullName>
+                <default>false</default>
+                <label>ยานยนต์ อะไหล่/Vehicles and Part</label>
+            </value>
+            <value>
+                <fullName>00022</fullName>
+                <default>false</default>
+                <label>อิเล็กทรอนิกส์และเครื่องใช้ไฟฟ้า/Electronic and Appliance</label>
+            </value>
+            <value>
+                <fullName>00023</fullName>
+                <default>false</default>
+                <label>การสื่อสาร/Communication</label>
+            </value>
+            <value>
+                <fullName>00024</fullName>
+                <default>false</default>
+                <label>บริการการเงิน/Bank, Finance, Leasing</label>
+            </value>
+            <value>
+                <fullName>00025</fullName>
+                <default>false</default>
+                <label>บริการประกันภัย/Insurance</label>
+            </value>
+            <value>
+                <fullName>00026</fullName>
+                <default>false</default>
+                <label>ให้คำปรึกษา/Consultance, Auditor, legal</label>
+            </value>
+            <value>
+                <fullName>00027</fullName>
+                <default>false</default>
+                <label>สินค้าบันเทิง/Entertainment Product</label>
+            </value>
+            <value>
+                <fullName>00028</fullName>
+                <default>false</default>
+                <label>สินค้าเพื่อความสวยงาม/Beauty product</label>
+            </value>
+            <value>
+                <fullName>00029</fullName>
+                <default>false</default>
+                <label>เสริมความงาม ลดน้ำหนัก/Beauty shop, slimming</label>
+            </value>
+            <value>
+                <fullName>00030</fullName>
+                <default>false</default>
+                <label>โรงแรม รีสอร์ท/Hotel and Resort</label>
+            </value>
+            <value>
+                <fullName>00031</fullName>
+                <default>false</default>
+                <label>สถานพยาบาล คลินิค/Hospital, Clinic</label>
+            </value>
+            <value>
+                <fullName>00032</fullName>
+                <default>false</default>
+                <label>สถานศึกษา/Education, school, university</label>
+            </value>
+            <value>
+                <fullName>00033</fullName>
+                <default>false</default>
+                <label>พิธีการศุลกากร/Shipping and Forwarder</label>
+            </value>
+            <value>
+                <fullName>00034</fullName>
+                <default>false</default>
+                <label>จัดหาแรงงานคนไทยเพื่อทำงานในไทย/ Thai Recruitment</label>
+            </value>
+            <value>
+                <fullName>00035</fullName>
+                <default>false</default>
+                <label>อู่ซ่อม ศูนย์ซ่อม/Repair Shop</label>
+            </value>
+            <value>
+                <fullName>00036</fullName>
+                <default>false</default>
+                <label>ธุรกิจด้านคอมพิวเตอร์ และอินเตอร์เน็ต/ICT service provider</label>
+            </value>
+            <value>
+                <fullName>00037</fullName>
+                <default>false</default>
+                <label>คลังสินค้า/Warehouse</label>
+            </value>
+            <value>
+                <fullName>00038</fullName>
+                <default>false</default>
+                <label>แพ็คเกจสินค้า/Packaging</label>
+            </value>
+            <value>
+                <fullName>00039</fullName>
+                <default>false</default>
+                <label>สิ่งพิมพ์ และ กระดาษ/Paper and Paper Product</label>
+            </value>
+            <value>
+                <fullName>00040</fullName>
+                <default>false</default>
+                <label>ผลผลิตการเกษตร/Agriculture Product</label>
+            </value>
+            <value>
+                <fullName>00041</fullName>
+                <default>false</default>
+                <label>ธุรกิจภาครัฐ รัฐวิสาหกิจ/State Enterprise-Government</label>
+            </value>
+            <value>
+                <fullName>00043</fullName>
+                <default>false</default>
+                <label>ไม่มีอาชีพ/Unemployed</label>
+            </value>
+            <value>
+                <fullName>00044</fullName>
+                <default>false</default>
+                <label>ขยะ, สิ่งปฏิกูล / Garbage</label>
+            </value>
+            <value>
+                <fullName>00045</fullName>
+                <default>false</default>
+                <label>สินค้าใช้แล้ว / Recycle product</label>
+            </value>
+            <value>
+                <fullName>00046</fullName>
+                <default>false</default>
+                <label>ต้นไม้,ไม้ดอก,ไม้ประดับ / Garden Tree, Plants, Flower</label>
+            </value>
+            <value>
+                <fullName>00047</fullName>
+                <default>false</default>
+                <label>ผู้โดยสาร / Passengers</label>
+            </value>
+            <value>
+                <fullName>00048</fullName>
+                <default>false</default>
+                <label>ข้าราชการทหารระดับสูงทั้ง3เหล่าทัพ/Military (High)</label>
+            </value>
+            <value>
+                <fullName>00049</fullName>
+                <default>false</default>
+                <label>ข้าราชการตำรวจระดับสูง/Police (High)</label>
+            </value>
+            <value>
+                <fullName>00050</fullName>
+                <default>false</default>
+                <label>ข้าราชการระดับสูงฝ่ายตุลาการ/Judicial official (High)</label>
+            </value>
+            <value>
+                <fullName>00051</fullName>
+                <default>false</default>
+                <label>ข้าราชการอัยการ/Prosecutor (High)</label>
+            </value>
+            <value>
+                <fullName>00052</fullName>
+                <default>false</default>
+                <label>บุคคลที่ดำรงตำแหน่งระดับสูงในราชการส่วนกลาง (High)</label>
+            </value>
+            <value>
+                <fullName>00053</fullName>
+                <default>false</default>
+                <label>บุคคลที่ดำรงตำแหน่งระดับสูงรัฐวิสาหกิจ (High)</label>
+            </value>
+            <value>
+                <fullName>00054</fullName>
+                <default>false</default>
+                <label>บุคคลที่ดำรงตำแหน่งระดับสูงในองค์การของรัฐที่เป็นอิสระ (High)</label>
+            </value>
+            <value>
+                <fullName>00055</fullName>
+                <default>false</default>
+                <label>บุคคลที่ดำรงตำแหน่งระดับสูงในองค์การมหาชน (High)</label>
+            </value>
+            <value>
+                <fullName>00056</fullName>
+                <default>false</default>
+                <label>บุคคลที่ดำรงตำแหน่งระดับสูงในสถาบันอุดมศึกษาของรัฐ (High)</label>
+            </value>
+            <value>
+                <fullName>00057</fullName>
+                <default>false</default>
+                <label>บุคคลที่ดำรงตำแหน่งระดับสูงในองค์กรอิสระตามรัฐธรรมนูญ (High)</label>
+            </value>
+            <value>
+                <fullName>00058</fullName>
+                <default>false</default>
+                <label>บุคคลที่ดำรงตำแหน่งระดับสูงในทางการเมือง (High)</label>
+            </value>
+            <value>
+                <fullName>00059</fullName>
+                <default>false</default>
+                <label>สมาชิกในครอบครัวของบุคคลที่มีสถานภาพทางการเมือง (High)</label>
+            </value>
+            <value>
+                <fullName>00060</fullName>
+                <default>false</default>
+                <label>บุคคลที่เคยเป็นบุคคลที่มีสถานภาพทางการเมือง (High)</label>
+            </value>
+            <value>
+                <fullName>00061</fullName>
+                <default>false</default>
+                <label>บุคคลผู้ร่วมงานใกล้ชิดกับบุคคลที่มีสถานภาพทางการเมือง (High)</label>
+            </value>
+            <value>
+                <fullName>00062</fullName>
+                <default>false</default>
+                <label>นักการเมือง/ข้าราชการการเมืองที่ไม่มีสถานภาพทางการเมือง/Politician</label>
+            </value>
+            <value>
+                <fullName>00063</fullName>
+                <default>false</default>
+                <label>อาวุธ เครื่องอุปกรณ์ของอาวุธ  ที่อาจนำไปใช้ในการรบหรือการสงครามได้</label>
+            </value>
+            <value>
+                <fullName>00064</fullName>
+                <default>false</default>
+                <label>สารเคมี สารชีวะ สารรังสี หรือ เครื่องมือเครื่องใช้ที่อาจนำไปใช้ในการรบหรือการสงครามได้</label>
+            </value>
+            <value>
+                <fullName>00065</fullName>
+                <default>false</default>
+                <label>อัญมณี เพชรพลอย ทองคำ หรือเครื่องประดับของแท้/Jewelry</label>
+            </value>
+            <value>
+                <fullName>00066</fullName>
+                <default>false</default>
+                <label>รับแลกเปลี่ยนเงินตราทั้งนิติบุคคลและบุคคลธรรมดา/Money Exchange</label>
+            </value>
+            <value>
+                <fullName>00067</fullName>
+                <default>false</default>
+                <label>ให้บริการโอนและรับโอนมูลค่าเงินทั้งภายในประเทศและข้ามประเทศซึ่งไม่ใช่สถาบันการเงิน</label>
+            </value>
+            <value>
+                <fullName>00068</fullName>
+                <default>false</default>
+                <label>สถานบริการ:ไนต์คลับ, บาร์, ผับ, เธค อาบ อบ นวด, เลาจน์ , คอกเทลเลาจน์, บาร์อะโกโก้/โคโยตี้/Entertainment Service</label>
+            </value>
+            <value>
+                <fullName>00069</fullName>
+                <default>false</default>
+                <label>สถานบริการ:โรงน้ำชา, คาเฟ่  คาราโอเกะ, ภัตตาคาร, ร้านอาหาร ซึ่งมีบริการปรนนิบัติลูกค้า</label>
+            </value>
+            <value>
+                <fullName>00070</fullName>
+                <default>false</default>
+                <label>สถานประกอบการเพื่อสุขภาพ/Health Service</label>
+            </value>
+            <value>
+                <fullName>00071</fullName>
+                <default>false</default>
+                <label>ทัวร์ การท่องเที่ยว ในประเทศ/Tour and Travel Domestic</label>
+            </value>
+            <value>
+                <fullName>00072</fullName>
+                <default>false</default>
+                <label>จัดหาแรงงานเพื่อรับคนต่างชาติเข้ามาทำงานในไทยหรือส่งคนไทยไปทำงานในต่างประเทศ/Recruiting Foreign</label>
+            </value>
+            <value>
+                <fullName>00073</fullName>
+                <default>false</default>
+                <label>สินค้าใช้แล้วประเภทเศษวัสดุ,ขยะรีไซเคิล/Recycle product</label>
+            </value>
+            <value>
+                <fullName>00074</fullName>
+                <default>false</default>
+                <label>สินค้ามือสองใช้แล้วที่มีมูลค่าไม่สูงหรือราคาต่ำ/Second hand product -low price</label>
+            </value>
+            <value>
+                <fullName>00075</fullName>
+                <default>false</default>
+                <label>สินค้ามือสองใช้แล้วที่มีมูลค่าหรือมีมูลค่าสูง/Second hand product-High price</label>
+            </value>
+            <value>
+                <fullName>00076</fullName>
+                <default>false</default>
+                <label>ซื้อขายรถยนต์มือสอง/ซื้อขายรถจักรยานยนต์มือสอง</label>
+            </value>
+            <value>
+                <fullName>00077</fullName>
+                <default>false</default>
+                <label>ให้เช่าหรือเช่าพระเครื่อง วัตถุมงคล</label>
+            </value>
+            <value>
+                <fullName>00078</fullName>
+                <default>false</default>
+                <label>คาสิโนหรือบ่อนการพนัน</label>
+            </value>
+            <value>
+                <fullName>00079</fullName>
+                <default>false</default>
+                <label>ค้าขายศิลปะวัตถุ/โบราณวัตถุ</label>
+            </value>
+            <value>
+                <fullName>00080</fullName>
+                <default>false</default>
+                <label>เป็นบุคคลที่เคยเป็น PEPsต่างประเทศ(HIGH)</label>
+            </value>
+            <value>
+                <fullName>00081</fullName>
+                <default>false</default>
+                <label>เป็นผู้ร่วมงานใกล้ชิดกับ PEPs ต่างประเทศ (HIGH)</label>
+            </value>
+            <value>
+                <fullName>00082</fullName>
+                <default>false</default>
+                <label>เป็นสมาชิกในครอบครัวของ PEPs ต่างประเทศ (HIGH)</label>
+            </value>
+            <value>
+                <fullName>00083</fullName>
+                <default>false</default>
+                <label>เป็นบุคคลที่เป็นPEPs ต่างประเทศ (HIGH)</label>
+            </value>
+            <value>
+                <fullName>00084</fullName>
+                <default>false</default>
+                <label>เป็นผู้ใกล้ชิดกับPEPs  ต่างประเทศ (HIGH)</label>
+            </value>
+            <value>
+                <fullName>00085</fullName>
+                <default>false</default>
+                <label>ทัวร์ การท่องเที่ยว ต่างประเทศ/Tour and Travel International</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

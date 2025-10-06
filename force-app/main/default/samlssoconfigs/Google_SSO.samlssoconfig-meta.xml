@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SamlSsoConfig xmlns="http://soap.sforce.com/2006/04/metadata">
+    <identityLocation>SubjectNameId</identityLocation>
+    <identityMapping>FederationId</identityMapping>
+    <issuer>https://accounts.google.com/o/saml2?idpid=C019gbqss</issuer>
+    <loginUrl>https://accounts.google.com/o/saml2/idp?idpid=C019gbqss</loginUrl>
+    <name>Google SSO</name>
+    <oauthTokenEndpoint>https://tripetchgroup--mssdev.sandbox.my.salesforce.com/services/oauth2/token</oauthTokenEndpoint>
+    <redirectBinding>true</redirectBinding>
+    <requestSignatureMethod>1</requestSignatureMethod>
+    <requestSigningCertId>0P1J4000000Tauo</requestSigningCertId>
+    <salesforceLoginUrl>https://tripetchgroup--mssdev.sandbox.my.salesforce.com</salesforceLoginUrl>
+    <samlEntityId>https://tripetchgroup--mssdev.sandbox.my.salesforce.com</samlEntityId>
+    <samlVersion>SAML2_0</samlVersion>
+    <useConfigRequestMethod>true</useConfigRequestMethod>
+    <useSameDigestAlgoForSigning>true</useSameDigestAlgoForSigning>
+    <userProvisioning>false</userProvisioning>
+    <validationCert>MIIDdDCCAlygAwIBAgIGAY3PT5VeMA0GCSqGSIb3DQEBCwUAMHsxFDASBgNVBAoTC0dvb2dsZSBJ
+bmMuMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MQ8wDQYDVQQDEwZHb29nbGUxGDAWBgNVBAsTD0dv
+b2dsZSBGb3IgV29yazELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWEwHhcNMjQwMjIy
+MDUzNTE1WhcNMjkwMjIwMDUzNTE1WjB7MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEWMBQGA1UEBxMN
+TW91bnRhaW4gVmlldzEPMA0GA1UEAxMGR29vZ2xlMRgwFgYDVQQLEw9Hb29nbGUgRm9yIFdvcmsx
+CzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
+MIIBCgKCAQEApykMevGFCQI35aQamq+mqPjdW4nCWAGgCV+3T28BKJ5JRSKePHqXb9DYiucpneFv
+kXMdKCZ3jLCn0pU3ahxW4HV46Rv9Av3MeJSOGJjMI1YjJ/cTlMfLzFU89+1HMQwlcJV5MDaE3b6Q
+ah7oG8BgDz8bVtwlOEYcrC1nQDhrGzIAxLNma2Env1RYd6EwefOUME2qOPAidJuW9LKczVdmxwjJ
+DFN7UDw3k05eLhr6TgjizW6j1C/tVBBY85NfaZTYqNp3WVQ5wyai28CF2MswAKLCB3NzdAYHsYuI
+EYDotFK8jtkFzvDOU2t4EYmt55ori3dngO/P1puipiDfFzb/vwIDAQABMA0GCSqGSIb3DQEBCwUA
+A4IBAQA/mZ6ZDi1OWPAnc97WIeDdk4XzjQsJeY10nXjx8RDB8/w/g6etCCwsSdUz2tHo3hEwnzDw
+/dtdM7RraSR92DlVcAYvqwkY6UfXnx4GoM1rHdh4ics4iRBnsbpe3t5Tz4q8UHzOgGPJL/GnD8zM
++4NdKRfMV5xGTmsxR4IiljyI7dL6MhiVYLrCi6YiaGVJBsIpSj+7ru48sIV4ueJjM7QXqUvNvgW+
+X/CJlj1We1eifSTnoNjMY//OFiI8mdIkg2PjHcYgJ3uLxY5N2zu8TrAemjbwvdyHbY0bRlV/kunj
+7ERwKcWxDw3Gu7BXU5YDO8zrkcJfbrj3xyKjR85/xB+Z</validationCert>
+</SamlSsoConfig>

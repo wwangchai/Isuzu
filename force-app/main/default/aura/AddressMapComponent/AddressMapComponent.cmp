@@ -1,0 +1,142 @@
+<aura:component implements="flexipage:availableForAllPageTypes">
+    <!-- Attributes -->
+    <aura:attribute name="address2" type="String" />
+    <aura:attribute name="address3" type="String" />
+    <aura:attribute name="tambon" type="String" />
+    <aura:attribute name="postalCode" type="String" />
+    <aura:attribute name="address4" type="String" />
+    <aura:attribute name="shipToName" type="String" />
+    <aura:attribute name="shipToSelect" type="String" />
+    <aura:attribute name="amphur" type="String" />
+    <aura:attribute name="zoneName" type="String" />
+    <aura:attribute name="soi" type="String" />
+    <aura:attribute name="country" type="String" default="ประเทศไทย" />
+    <aura:attribute name="addressType" type="String" />
+    <aura:attribute name="showShipToDropdown" type="Boolean" default="false" />
+    <aura:attribute name="vfPageUrl" type="String" />
+    
+    <!-- Handlers -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    
+    <!-- Map Container using iframe -->
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
+            <aura:if isTrue="{!v.vfPageUrl}">
+                <iframe src="{!v.vfPageUrl}" 
+                        width="100%" 
+                        height="400" 
+                        frameborder="0" 
+                        style="border: 1px solid #ddd; border-radius: 4px;">
+                </iframe>
+                <aura:set attribute="else">
+                    <div style="height: 400px; border: 1px solid #ddd; border-radius: 4px; display: flex; align-items: center; justify-content: center; background: #f3f3f3;">
+                        <p>กำลังเตรียมแผนที่...</p>
+                    </div>
+                </aura:set>
+            </aura:if>
+        </div>
+    </div>
+    
+    <!-- Address Form -->
+    <lightning:card title="ข้อมูลที่อยู่">
+        <div class="slds-grid slds-wrap slds-gutters">
+            
+            <!-- Column 1 -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-horizontal_small">
+                <lightning:input 
+                    aura:id="address2"
+                    label="บ้านเลขที่" 
+                    value="{!v.address2}" />
+                
+                <lightning:input 
+                    aura:id="address3"
+                    label="หมู่บ้าน" 
+                    value="{!v.address3}" />
+                
+                <lightning:input 
+                    aura:id="tambon"
+                    label="ตำบล" 
+                    value="{!v.tambon}" />
+                
+                <lightning:input 
+                    aura:id="postalCode"
+                    label="รหัสไปรษณีย์" 
+                    value="{!v.postalCode}" 
+                    pattern="[0-9]{5}"
+                    maxlength="5" />
+            </div>
+            
+            <!-- Column 2 -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-horizontal_small">
+                <lightning:input 
+                    aura:id="address4"
+                    label="หมู่" 
+                    value="{!v.address4}" />
+                
+                <aura:if isTrue="{!v.showShipToDropdown}">
+                    <lightning:select 
+                        aura:id="shipToSelect"
+                        label="เลือกบริการส่ง"
+                        value="{!v.shipToSelect}">
+                        <option value="">--เลือก--</option>
+                        <option value="Kerry">Kerry Express</option>
+                        <option value="ThaiPost">ไปรษณีย์ไทย</option>
+                        <option value="Flash">Flash Express</option>
+                    </lightning:select>
+                    <aura:set attribute="else">
+                        <lightning:input 
+                            aura:id="shipToName"
+                            label="ถนน"
+                            value="{!v.shipToName}" />
+                    </aura:set>
+                </aura:if>
+                
+                <lightning:input 
+                    aura:id="amphur"
+                    label="อำเภอ/เขต" 
+                    value="{!v.amphur}" />
+            </div>
+            
+            <!-- Column 3 -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-horizontal_small">
+                <lightning:input 
+                    aura:id="zoneName"
+                    label="อาคาร/ชั้น" 
+                    value="{!v.zoneName}" />
+                
+                <lightning:input 
+                    aura:id="soi"
+                    label="ซอย" 
+                    value="{!v.soi}" />
+                
+                <lightning:input 
+                    aura:id="country"
+                    label="ประเทศ" 
+                    value="{!v.country}" 
+                    disabled="true" />
+            </div>
+        </div>
+    </lightning:card>
+    
+    <!-- Warning Section -->
+    <lightning:card title="การตั้งค่า" class="slds-m-top_medium">
+        <lightning:select 
+            aura:id="addressTypeSelect"
+            label="ประเภทที่อยู่ (จะถูกนำไปใช้ในใบกำกับภาษี)"
+            value="{!v.addressType}"
+            onchange="{!c.toggleShipToSection}">
+            <option value="">--เลือกประเภท--</option>
+            <option value="Shipping_Address">ที่อยู่จัดส่ง</option>
+            <option value="Billing_Address">ที่อยู่ออกบิล</option>
+        </lightning:select>
+    </lightning:card>
+    
+    <!-- Save Button -->
+    <div class="slds-m-top_medium slds-text-align_center">
+        <lightning:button 
+            variant="brand" 
+            label="บันทึกข้อมูล" 
+            onclick="{!c.checkDistance}" 
+            class="slds-m-around_medium" />
+    </div>
+</aura:component>

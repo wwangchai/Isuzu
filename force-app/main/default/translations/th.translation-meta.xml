@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Translations xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customApplications>
+        <label><!-- Dispatcher --></label>
+        <name>Dispatcher</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Inside Sales --></label>
+        <name>Inside_Sales</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Isuzu Leasing --></label>
+        <name>Isuzu_Leasing</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Sales Leader --></label>
+        <name>Sales_Leader</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Sales Operations --></label>
+        <name>Sales_Operations</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Success Manager --></label>
+        <name>Success_Manager</name>
+    </customApplications>
+    <customLabels>
+        <label><!-- AMLO Reason field --></label>
+        <name>AMLO_Reason</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- AMLO Risk field --></label>
+        <name>AMLO_Risk</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Application number header --></label>
+        <name>Application_Number</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Application type header --></label>
+        <name>Application_Type</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- FA retrieve message --></label>
+        <name>Auto_Retrieve_FA</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- System retrieve message --></label>
+        <name>Auto_Retrieve_System</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Backup phone field --></label>
+        <name>Backup_Phone</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- CO_FILE_UPLOAD_CATEGORY_NOT_FOUND --></label>
+        <name>CO_FILE_UPLOAD_CATEGORY_NOT_FOUND</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- CO_FILE_UPLOAD_ERROR --></label>
+        <name>CO_FILE_UPLOAD_ERROR</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- CO_FILE_UPLOAD_IN_PROGRESS --></label>
+        <name>CO_FILE_UPLOAD_IN_PROGRESS</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- CO_FILE_UPLOAD_SUCCESS --></label>
+        <name>CO_FILE_UPLOAD_SUCCESS</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- CO_POPUP_CONFIRM_MESSAGE --></label>
+        <name>CO_POPUP_CONFIRM_MESSAGE</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- CO_POPUP_NO_UPDATE_MESSAGE --></label>
+        <name>CO_POPUP_NO_UPDATE_MESSAGE</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- CO_POPUP_SUCCESS_MESSAGE --></label>
+        <name>CO_POPUP_SUCCESS_MESSAGE</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Can be checked --></label>
+        <name>Can_be_checked</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Car model field --></label>
+        <name>Car_Model</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Car Usage Information Header --></label>
+        <name>Car_Usage_Information</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Customer name field --></label>
+        <name>Customer_Name</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Customer nickname field --></label>
+        <name>Customer_Nickname</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Down payment amount --></label>
+        <name>Down_Payment_Amount</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Down payment percentage --></label>
+        <name>Down_Payment_Percent</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Found status --></label>
+        <name>Found</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Found customer question --></label>
+        <name>Found_Customer</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Header text for General Information section --></label>
+        <name>General_Information</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Inspection address field --></label>
+        <name>Inspection_Address</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Location type field --></label>
+        <name>Inspection_Location_Type</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Installment amount --></label>
+        <name>Installment_Amount</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Investigation Checklist --></label>
+        <name>Investigation_Checklist</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Investigation Result --></label>
+        <name>Investigation_Result</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Mobile phone field --></label>
+        <name>Mobile_Phone</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Next button text --></label>
+        <name>Next_Button</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- No --></label>
+        <name>No</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Not found status --></label>
+        <name>Not_Found</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Objective of HP --></label>
+        <name>Objective_of_HP</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Officer name field --></label>
+        <name>Officer_Name</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Reason field label --></label>
+        <name>Reason_Not_Found_Customer</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Placeholder text --></label>
+        <name>Reason_Placeholder</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Toggle result label --></label>
+        <name>Result</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- API retrieve message --></label>
+        <name>Retrieve_From_API</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Google Drive URL field --></label>
+        <name>URL_Google_Drive</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Yes --></label>
+        <name>Yes</name>
+    </customLabels>
+    <customTabs>
+        <label><!-- Google Map --></label>
+        <name>Google_Map</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- MSS Api Poc --></label>
+        <name>MSS_Api_Poc</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- POC SF Session Id --></label>
+        <name>POC_SF_Session_Id</name>
+    </customTabs>
+    <quickActions>
+        <label><!-- Follow Up --></label>
+        <name>Follow_Up</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Log a Call --></label>
+        <name>LogACall</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewAccount --></label>
+        <name>NewAccount</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewCase --></label>
+        <name>NewCase</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewContact --></label>
+        <name>NewContact</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewEvent --></label>
+        <name>NewEvent</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewGroup --></label>
+        <name>NewGroup</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewLead --></label>
+        <name>NewLead</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewOpportunity --></label>
+        <name>NewOpportunity</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Task --></label>
+        <name>NewTask</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- SendEmail --></label>
+        <name>SendEmail</name>
+    </quickActions>
+    <reportTypes>
+        <description><!-- Accounts with Activities --></description>
+        <label><!-- Accounts with Activities --></label>
+        <name>AP_Accounts_with_Activities_2024_07_02</name>
+        <sections>
+            <label><!-- Accounts --></label>
+            <name>Accounts</name>
+        </sections>
+        <sections>
+            <label><!-- Activities --></label>
+            <name>Activities</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Opportunities with Activities --></description>
+        <label><!-- Opportunities with Activities --></label>
+        <name>AP_Opportunities_with_Activities_2024_07_02</name>
+        <sections>
+            <label><!-- Activities --></label>
+            <name>Activities</name>
+        </sections>
+        <sections>
+            <label><!-- Opportunities --></label>
+            <name>Opportunities</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Opptys --></description>
+        <label><!-- Opptys --></label>
+        <name>AP_Opptys_2024_07_02</name>
+        <sections>
+            <label><!-- Opportunities --></label>
+            <name>Opportunities</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- User Activities --></description>
+        <label><!-- User Activities --></label>
+        <name>AP_User_Activities_2024_07_02</name>
+        <sections>
+            <label><!-- Activities --></label>
+            <name>Activities</name>
+        </sections>
+        <sections>
+            <label><!-- Activities (Assigned To) --></label>
+            <name>Activities (Assigned To)</name>
+        </sections>
+        <sections>
+            <label><!-- Users --></label>
+            <name>Users</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- โอกาส ที่มีแนวโน้มในอดีต --></description>
+        <label><!-- โอกาส ที่มีแนวโน้มในอดีต --></label>
+        <name>CustomReportType</name>
+        <sections>
+            <label><!-- โอกาส --></label>
+            <name>โอกาส</name>
+        </sections>
+        <sections>
+            <label><!-- โอกาส (ในอดีต) --></label>
+            <name>โอกาส (ในอดีต)</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Lead and Duplicated Lead --></description>
+        <label><!-- Lead and Duplicated Lead --></label>
+        <name>Lead_and_Duplicated_Lead</name>
+        <sections>
+            <label><!-- Duplicate Record Items --></label>
+            <name>Duplicate Record Items</name>
+        </sections>
+        <sections>
+            <label><!-- Leads --></label>
+            <name>Leads</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Work Order --></description>
+        <label><!-- Work Order --></label>
+        <name>Work_Order</name>
+        <sections>
+            <label><!-- Work Orders --></label>
+            <name>Work Orders</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- บันทึกการทำงานของการควบคุมและจัดการ Spring &apos;24 --></description>
+        <label><!-- บันทึกการทำงานของการควบคุมและจัดการ Spring &apos;24 --></label>
+        <name>flow_orchestration_log_ootb_crt_two_four_eight</name>
+        <sections>
+            <label><!-- รายการบันทึกการเรียกใช้กระบวนการปฏิบัติ --></label>
+            <name>รายการบันทึกการเรียกใช้กระบวนการปฏิบัติ</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- การทำงานของการควบคุมและจัดการ Spring &apos;24 --></description>
+        <label><!-- การทำงานของการควบคุมและจัดการ Spring &apos;24 --></label>
+        <name>flow_orchestration_run_ootb_crt_two_four_eight</name>
+        <sections>
+            <label><!-- การเรียกใช้กระบวนการปฏิบัติ --></label>
+            <name>การเรียกใช้กระบวนการปฏิบัติ</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- การทำงานลำดับขั้นการควบคุมและจัดการ Spring &apos;24 --></description>
+        <label><!-- การทำงานลำดับขั้นการควบคุมและจัดการ Spring &apos;24 --></label>
+        <name>flow_orchestration_stage_run_ootb_crt_two_four_eight</name>
+        <sections>
+            <label><!-- การเรียกใช้ลำดับขั้นกระบวนการปฏิบัติ --></label>
+            <name>การเรียกใช้ลำดับขั้นกระบวนการปฏิบัติ</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- การทำงานขั้นตอนการควบคุมและจัดการ Spring &apos;24 --></description>
+        <label><!-- การทำงานขั้นตอนการควบคุมและจัดการ Spring &apos;24 --></label>
+        <name>flow_orchestration_step_run_ootb_crt_two_four_eight</name>
+        <sections>
+            <label><!-- การเรียกใช้ลำดับขั้นกระบวนการปฏิบัติ --></label>
+            <name>การเรียกใช้ลำดับขั้นกระบวนการปฏิบัติ</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- รายการงานของการควบคุมและจัดการ Spring &apos;24 --></description>
+        <label><!-- รายการงานของการควบคุมและจัดการ Spring &apos;24 --></label>
+        <name>flow_orchestration_work_item_ootb_crt_two_four_eight</name>
+        <sections>
+            <columns>
+                <label><!-- การทำงานขั้นตอนการควบคุมและจัดการ: Label --></label>
+                <name>การทำงานขั้นตอนการควบคุมและจัดการ: Label</name>
+            </columns>
+            <columns>
+                <label><!-- การทำงานขั้นตอนการควบคุมและจัดการ: Name --></label>
+                <name>การทำงานขั้นตอนการควบคุมและจัดการ: Name</name>
+            </columns>
+            <columns>
+                <label><!-- การทำงานขั้นตอนการควบคุมและจัดการ: Status --></label>
+                <name>การทำงานขั้นตอนการควบคุมและจัดการ: Status</name>
+            </columns>
+            <label><!-- การเรียกใช้ลำดับขั้นกระบวนการปฏิบัติ --></label>
+            <name>การเรียกใช้ลำดับขั้นกระบวนการปฏิบัติ</name>
+        </sections>
+        <sections>
+            <columns>
+                <label><!-- มอบหมายแล้วUser --></label>
+                <name>มอบหมายแล้วUser</name>
+            </columns>
+            <columns>
+                <label><!-- มอบหมายแล้วกลุ่มหรือคิว --></label>
+                <name>มอบหมายแล้วกลุ่มหรือคิว</name>
+            </columns>
+            <label><!-- รายการงานของกระบวนการปฏิบัติ --></label>
+            <name>รายการงานของกระบวนการปฏิบัติ</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Screen Flows --></description>
+        <label><!-- Screen Flows --></label>
+        <name>screen_flows_prebuilt_crt</name>
+        <sections>
+            <label><!-- Flow Interview Log Entries --></label>
+            <name>Flow Interview Log Entries</name>
+        </sections>
+        <sections>
+            <label><!-- Flow Interview Logs --></label>
+            <name>Flow Interview Logs</name>
+        </sections>
+    </reportTypes>
+</Translations>

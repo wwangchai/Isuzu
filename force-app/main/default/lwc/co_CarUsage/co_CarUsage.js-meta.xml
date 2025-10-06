@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="recordId" type="String" label="WorkOrder Id" description="Pass WorkOrder Id from Flow" />
+            <!-- Header Information -->
+            <property name="applicationNumber" type="String" label="Application Number" description="หมายเลขใบสมัคร"/>
+            <property name="applicantType" type="String" label="Applicant Type" description="ประเภทลูกค้า"/>
+            
+            <!-- Vehicle Information -->
+            <property name="objectiveOfHP" type="String" label="วัตถุประสงค์ของ HP" description="วัตถุประสงค์ในการซื้อรถยนต์ผ่านระบบ HP"/>
+            <property name="vehicleUserValue" type="String" label="ผู้ใช้รถยนต์" description="ข้อมูลผู้ที่จะใช้รถยนต์คันนี้"/>
+            
+            <!-- Investigation Questions & Reasons -->
+            <property name="radioGroup1Value" type="String" label="วัตถุประสงค์ในการเช่าซื้อ - Radio Group" description="คำตอบสำหรับคำถามเกี่ยวกับวัตถุประสงค์ในการเช่าซื้อ"/>
+            <property name="textareaGeneralValue1" type="String" label="เหตุผล วัตถุประสงค์ในการเช่าซื้อ" description="เหตุผลสำหรับวัตถุประสงค์ในการเช่าซื้อ"/>
+            <property name="radioGroup2Value" type="String" label="พื้นที่ใช้รถ - Radio Group" description="คำตอบสำหรับคำถามเกี่ยวกับพื้นที่ใช้รถ"/>
+            <property name="textareaGeneralValue2" type="String" label="พื้นที่ใช้รถ" description="รายละเอียดพื้นที่ที่ใช้รถยนต์"/>
+            <property name="textareaGeneralValue3" type="String" label="เหตุผล พื้นที่ใช้รถ" description="เหตุผลเกี่ยวกับพื้นที่ใช้รถ"/>
+            <property name="radioGroup4Value" type="String" label="ผู้ใช้รถ - Radio Group" description="คำตอบสำหรับคำถามเกี่ยวกับผู้ใช้รถ"/>
+            <property name="textareaGeneralValue4" type="String" label="เหตุผล - ที่จอดรถ" description="รายละเอียดเกี่ยวกับที่จอดรถ"/>
+            <property name="textareaGeneralValue5" type="String" label="เหตุผล ผู้ใช้รถ" description="เหตุผลเกี่ยวกับผู้ใช้รถ"/>
+            <property name="radioGroup5Value" type="String" label="มีสถานที่จอดรถหรือไม่" description="คำตอบสำหรับคำถาม: มีสถานที่จอดรถหรือไม่"/>
+            
+            <!-- Parking Details -->
+            <property name="selectedCarCount" type="String" label="ผู้เช่าซื้อมีรถอื่นๆ จอดอยู่ในบ้านกี่คัน" description="จำนวนรถคันอื่นๆ ที่จอดอยู่ที่บ้าน"/>
+            <property name="textarea03Value" type="String" label="กรณีที่พบรถยนต์อื่นๆ จอดที่บ้าน (ระบุยี่ห้อ)" description="รายละเอียดของรถคันอื่นๆ ที่จอดอยู่ที่บ้าน"/>
+            <property name="textarea04Value" type="String" label="บรรยายสถานที่จอดรถ" description="คำอธิบายสถานที่จอดรถ"/>
+            <property name="textarea05Value" type="String" label="(กรณีเช่าที่จอดรถ) ค่าเช่าที่จอดรถต่อเดือน" description="ค่าใช้จ่ายในการเช่าที่จอดรถต่อเดือน"/>
+            <property name="textareaOtherValue" type="String" label="สถานที่จอดรถอื่นๆ" description="รายละเอียดที่จอดรถในตำแหน่งอื่นๆ"/>
+            <property name="parkingTypeValue" type="String" label="ประเภทของสถานที่จอดรถ" description="ประเภทของสถานที่จอดรถ (ในบริเวณบ้าน, ริมถนน, ที่จอดรถเช่า, ที่ทำงาน, อื่นๆ)"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

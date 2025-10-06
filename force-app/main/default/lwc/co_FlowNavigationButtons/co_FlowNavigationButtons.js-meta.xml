@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="urn:metadata.tooling.soap.sforce.com" fqn="co_FlowNavigationButtons">
+    <apiVersion>61.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>    
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="isEnablePrevious" type="Boolean" label="Enable Previous Button" description="" />
+            <property name="isEnableSaveDraft" type="Boolean" label="Enable Save Draft Button" description="" />
+            <property name="isEnableSubmit" type="Boolean" label="Enable Submit Button" description="" />
+            <property name="isEnableFileUploadValidation" type="Boolean" label="Enable File Upload Validation before Next Screen" description="" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

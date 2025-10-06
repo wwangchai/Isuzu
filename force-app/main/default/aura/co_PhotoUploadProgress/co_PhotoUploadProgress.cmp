@@ -1,0 +1,168 @@
+<!--
+  @description       : 
+  @author            : wara.wangchai
+  @group             : 
+  @last modified on  : 09-01-2025
+  @last modified by  : wara.wangchai
+-->
+<aura:component implements="lightning:availableForFlowScreens" controller="COUploadDocumentContoller">
+    <aura:attribute name="workOrderId" type="String" />
+    <aura:attribute name="progressIndex" type="Integer" default="0" />
+    <aura:attribute name="contentDocumentIds" type="String" />
+    <aura:attribute name="contentVersionList" type="List" />
+    <aura:attribute name="contentVersionDataList" type="List" />
+    <aura:attribute name="isAllDone" type="Boolean" default="false" />
+    <aura:attribute name="fileSyncedError" type="Boolean" default="false" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <article class="slds-card">
+        <div class="slds-card__body slds-card__body_inner slds-p-around_small">
+            <aura:if isTrue="{! !v.isAllDone}">
+                <!-- Make spinner + text align horizontally -->
+                <!-- <div class="slds-grid slds-grid_vertical-align-start slds-m-around_small">
+                    <div role="status" class="slds-spinner slds-spinner_small slds-m-right_small">
+                        <span class="slds-assistive-text">Loading</span>
+                        <div class="slds-spinner__dot-a"></div>
+                        <div class="slds-spinner__dot-b"></div>
+                    </div>
+                    <span class="slds-text-body_regular">{!$Label.c.CO_FILE_UPLOAD_IN_PROGRESS}</span>
+                </div> -->
+                <div class="slds-grid slds-grid_vertical-align-center">
+                    <!-- <lightning:spinner variant="brand" size="small" alternativeText="Loading"
+                        class="slds-m-right_small" /> -->
+                    <span><b>{!$Label.c.CO_FILE_UPLOAD_IN_PROGRESS}</b></span>
+                </div>
+                <aura:set attribute="else">
+                    <aura:if isTrue="{!v.fileSyncedError}">
+                        <div class="slds-scoped-notification slds-media slds-media_center slds-theme_error"
+                            role="status">
+                            <div class="slds-media__figure">
+                                <span class="slds-icon_container slds-icon-utility-error" title="error">
+                                    <lightning:icon iconName="utility:error" size="small" variant="inverse"
+                                        alternativeText="Error" title="Error" />
+                                    <span class="slds-assistive-text">error</span>
+                                </span>
+                            </div>
+                            <div class="slds-media__body">
+                                <p>{!$Label.c.CO_FILE_UPLOAD_ERROR}</p>
+                            </div>
+                        </div>
+                        <aura:set attribute="else">
+                            <div class="slds-scoped-notification slds-media slds-media_center slds-theme_success"
+                                role="status">
+                                <div class="slds-media__figure">
+                                    <span class="slds-icon_container slds-icon-utility-success" title="success">
+                                        <lightning:icon iconName="utility:success" size="small" variant="inverse"
+                                            alternativeText="Success" title="Success" />
+                                        <span class="slds-assistive-text">success</span>
+                                    </span>
+                                </div>
+                                <div class="slds-media__body">
+                                    <p>{!$Label.c.CO_FILE_UPLOAD_SUCCESS}</p>
+                                </div>
+                            </div>
+                        </aura:set>
+                    </aura:if>
+                </aura:set>
+            </aura:if>
+            <ol class="slds-setup-assistant">
+                <aura:iteration items="{!v.contentVersionList}" var="contentVersion">
+                    <li class="slds-setup-assistant__item">
+                        <article class="slds-setup-assistant__step">
+                            <div class="slds-setup-assistant__step-summary">
+                                <div class="slds-media">
+                                    <div class="slds-media__figure">
+                                        <!-- <div
+                                            class="slds-progress-ring slds-progress-ring_complete slds-progress-ring_large">
+                                            <div class="slds-progress-ring__progress" role="progressbar"
+                                                aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"
+                                                aria-label="{{Placeholder for description of progress ring}}">
+                                            </div>
+                                            <div class="slds-progress-ring__content">
+                                                <aura:if isTrue="{!contentVersion.IsSynced__c}">
+                                                    <lightning:icon size="small" iconName="utility:success"
+                                                        alternativeText="Approved" title="Approved" />
+                                                    <aura:set attribute="else">
+                                                        <aura:if isTrue="{!contentVersion.IsSyncedError__c}">
+                                                            <lightning:icon size="small" iconName="utility:error"
+                                                                alternativeText="Error" title="Error" />
+                                                            <aura:set attribute="else">
+                                                                <lightning:icon size="small" iconName="utility:sync"
+                                                                    alternativeText="Sync" title="Sync" />
+                                                            </aura:set>
+                                                        </aura:if>
+                                                    </aura:set>
+                                                </aura:if>
+                                            </div>
+                                        </div> -->
+                                        <aura:if isTrue="{!contentVersion.IsSynced__c}">
+                                            <div
+                                                class="slds-progress-ring slds-progress-ring_complete slds-progress-ring_large">
+                                                <div class="slds-progress-ring__progress" role="progressbar"
+                                                    aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"
+                                                    aria-label="{{Placeholder for description of progress ring}}">
+                                                </div>
+                                                <div class="slds-progress-ring__content">
+                                                    <lightning:icon size="small" iconName="utility:success"
+                                                        alternativeText="Approved" title="Approved" />
+                                                </div>
+                                            </div>
+                                            <aura:set attribute="else">
+                                                <aura:if isTrue="{!contentVersion.IsSyncedError__c}">
+                                                    <div
+                                                        class="slds-progress-ring slds-progress-ring_expired slds-progress-ring_large">
+                                                        <div class="slds-progress-ring__progress" role="progressbar"
+                                                            aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"
+                                                            aria-label="{{Placeholder for description of progress ring}}">
+                                                        </div>
+                                                        <div class="slds-progress-ring__content">
+                                                            <lightning:icon size="small" iconName="utility:error"
+                                                                alternativeText="Error" title="Error" />
+                                                        </div>
+                                                    </div>
+                                                    <aura:set attribute="else">
+                                                        <div
+                                                            class="slds-progress-ring slds-progress-ring_expired slds-progress-ring_large">
+                                                            <div class="slds-progress-ring__progress" role="progressbar"
+                                                                aria-valuemin="0" aria-valuemax="100"
+                                                                aria-valuenow="100"
+                                                                aria-label="{{Placeholder for description of progress ring}}">
+                                                            </div>
+                                                            <div class="slds-progress-ring__content">
+                                                                <lightning:icon size="small" iconName="utility:sync"
+                                                                    alternativeText="Sync" title="Sync" />
+                                                            </div>
+                                                        </div>
+                                                    </aura:set>
+                                                </aura:if>
+                                            </aura:set>
+                                        </aura:if>
+                                    </div>
+                                    <div class="slds-media__body slds-m-top_x-small">
+                                        <div class="slds-media">
+                                            <div class="slds-setup-assistant__step-summary-content slds-media__body">
+                                                <h3
+                                                    class="slds-setup-assistant__step-summary-title slds-text-heading_small">
+                                                    {!contentVersion.Document_Name__c}</h3>
+                                                <p>{!contentVersion.PathOnClient}</p>
+                                                <aura:if isTrue="{!contentVersion.IsSyncedError__c}">
+                                                    <p style="color: red;">{!contentVersion.Synced_Error_Message__c}</p>
+                                                </aura:if>
+                                            </div>
+                                            <!-- <div class="slds-media__figure slds-media__figure_reverse">
+                                                <button class="slds-button slds-button_outline-brand">Add Users</button>
+                                                <p class="slds-text-align_right slds-text-color_weak slds-p-top_medium">
+                                                    4
+                                                    mins</p>
+                                            </div> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                </aura:iteration>
+            </ol>
+        </div>
+    </article>
+</aura:component>

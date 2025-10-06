@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="recordId" type="String" label="WorkOrder Id" description="Pass WorkOrder Id from Flow" />
+            <!-- Header Information -->
+            <property name="applicationNumber" type="String" label="Application Number" description="หมายเลขใบสมัคร"/>
+            <property name="applicantType" type="String" label="Applicant Type" description="ประเภทลูกค้า"/>
+            
+            <!-- Address Information -->
+            <property name="addressType" type="String" label="ประเภทที่อยู่" description="ประเภทของที่อยู่ที่ตรวจสอบ"/>
+            <property name="ownership" type="String" label="กรรมสิทธิ์ของสถานที่" description="กรรมสิทธิ์หรือสิทธิในการใช้สถานที่"/>
+            <property name="livingSince" type="String" label="ระยะเวลาที่อยู่อาศัยหรือทำงาน" description="ระยะเวลาที่อยู่อาศัยหรือใช้งานสถานที่นี้"/>
+            <property name="residentType" type="String" label="ลักษณะของที่อยู่อาศัย" description="ลักษณะของที่อยู่อาศัย"/>
+            <property name="addressInfo" type="String" label="ข้อมูลที่อยู่" description="ที่อยู่ของสถานที่ที่ตรวจสอบ"/>
+            <property name="phoneNumber" type="String" label="เบอร์โทรศัพท์" description="หมายเลขโทรศัพท์ของสถานที่"/>
+            
+            <!-- 3rd Party Informant -->
+            <property name="informantName" type="String" label="ชื่อผู้ให้ข้อมูล" description="ชื่อบุคคลที่ 3 ที่ให้ข้อมูลคนที่ 1"/>
+            <property name="relationship" type="String" label="ความสัมพันธ์" description="ความสัมพันธ์ของผู้ให้ข้อมูลกับลูกค้า"/>
+            <property name="relationshipOther" type="String" label="โปรดระบุความสัมพันธ์" description="ความสัมพันธ์อื่นๆ ที่ระบุเพิ่มเติมเมื่อเลือก 'อื่นๆ(โปรดระบุ)'"/>
+            
+            <!-- Investigation Questions & Reasons -->
+            <property name="groupWork" type="String" label="ทำงาน/อาศัยอยู่ที่นี่หรือไม่" description="คำตอบสำหรับคำถาม: ทำงานหรืออาศัยอยู่ที่นี่หรือไม่"/>
+            <property name="reasonWork" type="String" label="เหตุผล ทำงานหรืออาศัยอยู่ที่นี่หรือไม่ 3rd(1)" description="เหตุผลสำหรับคำตอบเรื่องการทำงานหรืออาศัยอยู่"/>
+            <property name="groupAddressCorrect" type="String" label="ที่อยู่ถูกต้องหรือไม่" description="คำตอบสำหรับคำถาม: ที่อยู่ถูกต้องหรือไม่"/>
+            <property name="reasonAddressCorrect" type="String" label="เหตุผล ที่อยู่ถูกต้องหรือไม่ 3rd(1)" description="เหตุผลสำหรับคำตอบเรื่องความถูกต้องของที่อยู่"/>
+            <property name="groupPeriod" type="String" label="ระยะเวลาที่อยู่อาศัย/ทำงาน/กิจการ" description="คำตอบสำหรับคำถาม: ระยะเวลาที่อยู่อาศัย/ทำงาน/กิจการ"/>
+            <property name="reasonPeriod" type="String" label="เหตุผล ระยะเวลาอาศัย/ทำงาน/กิจการ 3rd(1)" description="เหตุผลสำหรับคำตอบเรื่องระยะเวลาที่อยู่อาศัย"/>
+            <property name="groupLocal" type="String" label="เป็นคนในพื้นที่หรือไม่" description="คำตอบสำหรับคำถาม: เป็นคนในพื้นที่หรือไม่"/>
+            <property name="reasonLocal" type="String" label="เหตุผล เป็นคนในพื้นที่หรือไม่ 3rd(1)" description="เหตุผลสำหรับคำตอบเรื่องการเป็นคนในพื้นที่"/>
+            
+            <!-- Property Details -->
+            <property name="typeOfPlace" type="String" label="ลักษณะของสถานที่" description="ลักษณะของสถานที่ (บ้านเดี่ยว, คอนโด, อาคารพาณิชย์ ฯลฯ)"/>
+            <property name="placeCondition" type="String" label="สภาพของสถานที่" description="สภาพของสถานที่ (ใหม่, ดี, ปานกลาง, เก่า/ทรุดโทรม ฯลฯ)"/>
+            <property name="otherInfo3rdParty" type="String" label="ข้อมูลอื่นๆ จากบุคคลที่ 3" description="ข้อมูลเพิ่มเติมจากบุคคลที่ 3 คนที่ 1"/>
+            
+            <!-- Map & Location -->
+            <property name="workID" type="String" label="Work ID" description="รหัสงานจาก Flow สำหรับการบันทึกข้อมูล"/>
+            <property name="pageNum" type="String" label="หมายเลขหน้า" description="หมายเลขหน้าสำหรับส่งไปยัง GoogleMapAddressPage"/>
+            <property name="selectedLatitude" type="String" label="พิกัดละติจูดที่เลือก" description="พิกัดละติจูดที่เลือกจากการปักหมุดบนแผนที่"/>
+            <property name="selectedLongitude" type="String" label="พิกัดลองจิจูดที่เลือก" description="พิกัดลองจิจูดที่เลือกจากการปักหมุดบนแผนที่"/>
+            <property name="distanceReason" type="String" label="เหตุผลระยะห่าง" description="เหตุผลเมื่อระยะห่างจากตำแหน่งปัจจุบันเกิน 500 เมตร"/>
+            <property name="addressInfoGoogleMap" type="String" label="ที่อยู่" description="ที่อยู่มาจาก Work Order"/>
+            <property name="addressTypeGoogleMap" type="String" label="ประเภทที่อยู่" description="ประเภทที่อยู่มาจาก Work Order"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

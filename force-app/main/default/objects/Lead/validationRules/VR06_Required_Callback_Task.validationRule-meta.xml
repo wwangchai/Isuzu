@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR06_Required_Callback_Task</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status, &quot;Callback Required&quot;),
+    Callback__c = FALSE,
+    ISNULL(Callback_Date_Time__c),
+    ISCHANGED(Status)
+   )</errorConditionFormula>
+    <errorMessage>Before advancing to the &apos;Callback Required&apos; status, kindly ensure a callback task has been created. [VR06]</errorMessage>
+</ValidationRule>

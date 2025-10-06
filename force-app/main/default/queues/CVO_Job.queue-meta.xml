@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>CVO Job</name>
+    <queueMembers>
+        <users>
+            <user>clouddee@isuzu.co.th</user>
+            <user>technician@clouddee.com</user>
+        </users>
+    </queueMembers>
+    <queueRoutingConfig>CVO_Job</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

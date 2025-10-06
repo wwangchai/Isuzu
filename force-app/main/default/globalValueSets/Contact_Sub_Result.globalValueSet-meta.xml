@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Cannot contact</fullName>
+        <default>false</default>
+        <label>Cannot contact</label>
+    </customValue>
+    <customValue>
+        <fullName>Incorrect number</fullName>
+        <default>false</default>
+        <label>Incorrect number</label>
+    </customValue>
+    <customValue>
+        <fullName>Pick up the call but not able to talk</fullName>
+        <default>false</default>
+        <label>Pick up the call but not able to talk</label>
+    </customValue>
+    <customValue>
+        <fullName>Another person answers the call</fullName>
+        <default>false</default>
+        <label>Another person answers the call</label>
+    </customValue>
+    <customValue>
+        <fullName>Don&apos;t want to use money anymore</fullName>
+        <default>false</default>
+        <label>Don&apos;t want to use money anymore</label>
+    </customValue>
+    <customValue>
+        <fullName>Get money from another place (specify)</fullName>
+        <default>false</default>
+        <label>Get money from another place (specify)</label>
+    </customValue>
+    <customValue>
+        <fullName>High interest rate</fullName>
+        <default>false</default>
+        <label>High interest rate</label>
+    </customValue>
+    <customValue>
+        <fullName>Not receive money in time</fullName>
+        <default>false</default>
+        <label>Not receive money in time</label>
+    </customValue>
+    <customValue>
+        <fullName>Low amount of money return back to customer</fullName>
+        <default>false</default>
+        <label>Low amount of money return back to customer</label>
+    </customValue>
+    <customValue>
+        <fullName>Not satisfy with Installment amount</fullName>
+        <default>false</default>
+        <label>Not satisfy with Installment amount</label>
+    </customValue>
+    <customValue>
+        <fullName>Don&apos;t want to transfer ownership</fullName>
+        <default>false</default>
+        <label>Don&apos;t want to transfer ownership</label>
+    </customValue>
+    <customValue>
+        <fullName>Credit line received is lower than desired</fullName>
+        <default>false</default>
+        <label>Credit line received is lower than desired</label>
+    </customValue>
+    <customValue>
+        <fullName>Just want to get information</fullName>
+        <default>false</default>
+        <label>Just want to get information</label>
+    </customValue>
+    <customValue>
+        <fullName>Will have further information</fullName>
+        <default>false</default>
+        <label>Will have further information</label>
+    </customValue>
+    <customValue>
+        <fullName>Want to sign contract</fullName>
+        <default>false</default>
+        <label>Want to sign contract</label>
+    </customValue>
+    <customValue>
+        <fullName>Canceled after sign contract</fullName>
+        <default>false</default>
+        <label>Canceled after sign contract</label>
+    </customValue>
+    <customValue>
+        <fullName>Not meet TIL criteria</fullName>
+        <default>false</default>
+        <label>Not meet TIL criteria</label>
+    </customValue>
+    <customValue>
+        <fullName>Not meet Personal Loan criteria</fullName>
+        <default>false</default>
+        <label>Not meet Personal Loan criteria</label>
+    </customValue>
+    <customValue>
+        <fullName>During working process</fullName>
+        <default>false</default>
+        <label>During working process</label>
+    </customValue>
+    <customValue>
+        <fullName>Signed contract already</fullName>
+        <default>false</default>
+        <label>Signed contract already</label>
+    </customValue>
+    <customValue>
+        <fullName>Others (please specify)</fullName>
+        <default>false</default>
+        <label>Others (please specify)</label>
+    </customValue>
+    <customValue>
+        <fullName>Canceled after sign Personal Loan contract</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Canceled after sign Personal Loan contract</label>
+    </customValue>
+    <customValue>
+        <fullName>Canceled after sign Refinance contract</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Canceled after sign Refinance contract</label>
+    </customValue>
+    <masterLabel>Contact Sub Result</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

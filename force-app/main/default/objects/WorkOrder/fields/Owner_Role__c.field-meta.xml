@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Owner_Role__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    ISPICKVAL(Status, &quot;Closed&quot;),
+    &quot;Manager Skip&quot;,
+    IF(
+        Field_Investigate__c = FALSE,
+        &quot;CO Check&quot;,
+        &quot;FA Check&quot;
+    )
+)</formula>
+    <label>Owner Role</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

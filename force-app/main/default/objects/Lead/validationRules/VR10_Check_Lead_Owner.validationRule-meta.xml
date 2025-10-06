@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR10_Check_Lead_Owner</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+   NOT($Profile.Name = &quot;[Tripetch] Executive&quot;),
+   NOT($Profile.Id = &quot;00e5j000005k5sa&quot;), 
+   NOT(PRIORVALUE(OwnerId) = $User.Id),  
+   OR(
+      NOT(BEGINS(PRIORVALUE(OwnerId),&quot;00G&quot;)),
+      AND( ISCHANGED(OwnerId), OwnerId &lt;&gt; $User.Id) 
+   )
+)</errorConditionFormula>
+    <errorMessage>You do not have permission to edit this Lead because you are not the owner. [VR10]</errorMessage>
+</ValidationRule>

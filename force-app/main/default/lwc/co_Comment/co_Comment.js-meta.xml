@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="recordId" type="String" label="WorkOrder Id" description="Pass WorkOrder Id from Flow" />
+            <!-- Header Information -->
+            <property name="applicationNumber" type="String" label="Application Number" description="หมายเลขใบสมัคร"/>
+            <property name="applicantType" type="String" label="Applicant Type" description="ประเภทลูกค้า"/>
+            <property name="stepNumber" type="String" label="Step Number" description="หมายเลขขั้นตอนใน Flow"/>
+            
+            <!-- CO Assessment -->
+            <property name="checkerResult" type="String" label="ผลการประเมินของ Checker" description="ผลการประเมินของ Checker (ดีมาก, ดี, พอใช้, ระมัดระวัง, ปฏิเสธ)"/>
+            <property name="coComment" type="String" label="ความเห็นของ CO" description="ความเห็นและข้อสังเกตของ CO จากการตรวจสอบ"/>
+            <property name="incomeAssessmentComment" type="String" label="Comment การประเมินรายได้" description="ความเห็นเพิ่มเติมเกี่ยวกับการประเมินรายได้ของลูกค้า"/>
+            
+            <!-- Investigation Issues -->
+            <property name="doubtPoint" type="String" label="ตรวจพบสิ่งผิดปกติ" description="สิ่งผิดปกติหรือข้อสงสัยที่พบจากการตรวจสอบ"/>
+            <property name="doubtDetail" type="String" label="รายละเอียดสิ่งผิดปกติ" description="รายละเอียดของสิ่งผิดปกติที่พบ (แสดงเมื่อมีการเลือกสิ่งผิดปกติ)"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
