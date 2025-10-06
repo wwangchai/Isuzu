@@ -1,0 +1,332 @@
+<template>
+    <article class="slds-card">
+      <div class="slds-card__body slds-card__body_inner slds-p-around_small">
+        <div class="slds-page-header slds-m-bottom_medium">
+          <div class="slds-page-header__row">
+            <div class="slds-page-header__col-title">
+              <div class="slds-media">
+                <div class="slds-media__figure">
+                  <span class="slds-icon_container" title="general-info">
+                    <lightning-icon icon-name="standard:work_contract" alternative-text="General Info"
+                      title="General Info"></lightning-icon>
+                    <span class="slds-assistive-text">general-info</span>
+                  </span>
+                </div>
+                <div class="slds-media__body">
+                  <div class="slds-page-header__name">
+                    <div class="slds-page-header__name-title">
+                      <h1>
+                        <span class="slds-page-header__title" title='ข้อมูลอาชีพและรายได้'>ข้อมูลอาชีพและรายได้</span>
+                      </h1>
+                    </div>
+                  </div>
+                  <p class="slds-page-header__name-meta">{label.applicationNumber} :
+                    <span class="slds-badge_inverse slds-m-left_x-small">{applicationNumber}</span>
+                  </p>
+                  <p
+                    class="slds-page-header__name-meta slds-grid slds-grid_vertical-align-center slds-wrap slds-m-top_xx-small">
+                    <span>{label.applicationType} <strong>{applicantType}</strong></span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <template for:each={occupationList} for:item="occupation" for:index="idx">
+          <lightning-accordion key={occupation.Id} allow-multiple-sections-open active-section-name="a"
+            class="slds-m-top_medium">
+            <lightning-accordion-section name="a" label={occupation.Career_Group__c}>
+              <div class="slds-form slds-form_stacked slds-text-align_left">
+                <footer class="slds-card__footer">
+                  <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-around_small">
+  
+                      <div class="slds-form slds-form_stacked slds-text-align_left">
+                        <lightning-input class="slds-m-bottom_x-small" type="text" label="Application No." value={applicationNumber} disabled placeholder=""></lightning-input>
+  
+                        <lightning-input class="slds-m-bottom_x-small" type="text" label="กลุ่มอาชีพ" value={occupation.Career_Group__c} disabled placeholder=""></lightning-input>
+  
+                        <lightning-input class="slds-m-bottom_x-small" type="text" label="ชื่อบริษัท" value={companyName} disabled placeholder="Auto retrieve from FA (Text)"></lightning-input>
+
+                        <div class="slds-form-element slds-m-bottom_x-small">
+                          <lightning-radio-group label="ประเภทอาชีพ" name={occupation.Id} disabled options={occupationTypeOptions}
+                            value={occupation.Occupation_Type__c} type="radio"></lightning-radio-group>
+                        </div>
+                      </div>
+                    </div>
+  
+  
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-around_small ">
+                      <div class="slds-form slds-form_stacked slds-text-align_left">
+                        <lightning-input class="slds-m-bottom_x-small" type="text" label="รายละเอียดงาน" value={occupation.Job_Description__c} disabled placeholder="Auto retrieve from FA (Text)"></lightning-input>
+  
+                        <lightning-input class="slds-m-bottom_x-small" type="text" label="ตำแหน่ง" value={occupation.Position__c} disabled placeholder="Auto retrieve from FA (Text)"></lightning-input>
+  
+                        <lightning-input class="slds-m-bottom_x-small" type="text" label="ธุรกิจ" value={occupation.Industry__c} disabled placeholder="Auto retrieve from FA (Text)"></lightning-input>
+  
+                        <lightning-input class="slds-m-bottom_x-small" type="text" label="กลุ่มผลิตภัณฑ์" value={occupation.Business_Product__c} disabled placeholder="Auto retrieve from FA (Text)"></lightning-input>
+                      </div>
+                    </div>
+                  </div>
+                </footer>
+              </div>
+            </lightning-accordion-section>
+          </lightning-accordion>
+  
+          <lightning-accordion key={occupation.Id} allow-multiple-sections-open active-section-name=""
+            class="slds-m-top_medium">
+            <lightning-accordion-section name="a" label="ต้นทุนต่อเดือน">
+              <div class="slds-form slds-form_stacked slds-text-align_left">
+                <footer class="slds-card__footer">
+                  <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-p-around_small">
+  
+                      <div class="slds-form slds-form_stacked slds-text-align_left">
+  
+                        <lightning-input class="slds-m-bottom_x-small" type="number" label="เมล็ดพันธุ์/กล้า/พันธุ์สัตว์ (บาท)" value={costSeeds} disabled data-id="costSeeds" onchange={handleNumberChange} placeholder="Auto retrieve from FA (Number)"></lightning-input>
+
+                        <lightning-input class="slds-m-bottom_x-small" type="number" label="ค่าปุ๋ย/ยา/อาหาร (บาท)" value={costFertilizer} disabled data-id="costFertilizer" onchange={handleNumberChange} placeholder="Auto retrieve from FA (Number)"></lightning-input>
+
+                        <lightning-input class="slds-m-bottom_x-small" type="number" label="ค่าจ้างแรงงาน/คนงาน (บาท)" value={costLabor} disabled data-id="costLabor" onchange={handleNumberChange} placeholder="Auto retrieve from FA (Number)"></lightning-input>
+
+                        <lightning-input class="slds-m-bottom_x-small" type="number" label="ค่าเช่าที่/เช่ารถ (บาท)" value={costRent} disabled data-id="costRent" onchange={handleNumberChange} placeholder="Auto retrieve from FA (Number)"></lightning-input>
+
+                        <lightning-input class="slds-m-bottom_x-small" type="number" label="อื่นๆ (บาท/หน่วย)" value={costOther} disabled data-id="costOther" onchange={handleNumberChange} placeholder="Auto retrieve from FA (Number)"></lightning-input>
+
+                        <lightning-input class="slds-m-bottom_x-small" type="number" label="ต้นทุนรวม" value={totalCostAmount} disabled data-id="totalCostAmount" onchange={handleNumberChange} placeholder="Auto retrieve from FA (Number)"></lightning-input>
+
+                        <lightning-input class="slds-m-bottom_x-small" type="number" label="กำไรสุทธิต่อเดือน" value={netProfitMonthly} disabled data-id="netProfitMonthly" onchange={handleNumberChange} placeholder="Auto retrieve from FA (Number)"></lightning-input>
+                      </div>
+                    </div>
+                  </div>
+  
+                </footer>
+              </div>
+            </lightning-accordion-section>
+          </lightning-accordion>
+
+          <lightning-accordion key={occupation.Id} allow-multiple-sections-open active-section-name=""
+            class="slds-m-top_medium">
+            <lightning-accordion-section name="a" label="รายได้ต่อเดือน">
+              <div class="slds-form slds-form_stacked slds-text-align_left">
+                <footer class="slds-card__footer">
+                  <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-p-around_small">
+  
+                      <div class="slds-form slds-form_stacked slds-text-align_left">
+  
+                        <lightning-input class="slds-m-bottom_x-small" type="number" label="จำนวนเก็บเกี่ยว (ครั้งต่อปี)" value={harvestCount} disabled data-id="harvestCount" onchange={handleNumberChange} placeholder="Auto retrieve from FA (Number)"></lightning-input>
+
+                        <lightning-input class="slds-m-bottom_x-small" type="number" label="ปริมาณผลผลิต (เกษตร/ปศุสัตว์เฉลี่ย)" value={productionVolume} disabled data-id="productionVolume" onchange={handleNumberChange} placeholder="Auto retrieve from FA (Number)"></lightning-input>
+
+                        <lightning-input class="slds-m-bottom_x-small" type="number" label="ราคาขาย (บาทต่อหน่วย)" value={sellingPrice} disabled data-id="sellingPrice" onchange={handleNumberChange} placeholder="Auto retrieve from FA (Number)"></lightning-input>
+
+                        <lightning-input class="slds-m-bottom_x-small" type="number" label="อื่นๆ (บาทต่อหน่วย)" value={otherIncome} disabled data-id="otherIncome" onchange={handleNumberChange} placeholder="Auto retrieve from FA (Number)"></lightning-input>
+
+                        <lightning-input class="slds-m-bottom_x-small" type="number" label="รวมรายได้ (ก่อนหักต้นทุน)" value={totalIncomeBeforeCost} disabled data-id="totalIncomeBeforeCost" onchange={handleNumberChange} placeholder="Auto retrieve from FA (Number)"></lightning-input>
+
+                        <!-- ตัวเลือกมีแค่ 2 อย่าง ได้แก่ มี และ ไม่มี -->
+                        <div class="slds-form-element slds-m-bottom_x-small">
+                            <lightning-radio-group label="การขึ้นทะเบียนเกษตรกร/ปศุสัตว์/ผู้เลี้ยงสัตว์" name="farmerRegistration" disabled options={farmerRegistrationOptions}
+                              value={farmerRegistration} type="radio" onchange={handleRadioChange}></lightning-radio-group>
+                        </div>
+
+                        <lightning-input class="slds-m-bottom_x-small" type="text" label="ชื่อผู้ลงทะเบียน" value={registrantName} disabled data-id="registrantName" onchange={handleTextChange} placeholder="Auto retrieve from FA (Text)"></lightning-input>
+
+                        <lightning-input class="slds-m-bottom_x-small" type="text" label="เอกสารพื้นที่ทำกิน" value={landDocument} disabled data-id="landDocument" onchange={handleTextChange} placeholder="Auto retrieve from FA (Text)"></lightning-input>
+
+                        <lightning-input class="slds-m-bottom_x-small" type="text" label="อื่นๆ (โปรดระบุ)" value={otherDetails} disabled data-id="otherDetails" onchange={handleTextChange} placeholder="Auto retrieve from FA (Text)"></lightning-input>
+
+                          
+                      </div>
+                    </div>
+                  </div>
+  
+                </footer>
+              </div>
+            </lightning-accordion-section>
+          </lightning-accordion>
+  
+          <lightning-accordion key={occupation.Id} allow-multiple-sections-open active-section-name=""
+            class="slds-m-top_medium">
+            <lightning-accordion-section name="a" label="ภาระหนี้ (เช่น บ้าน รถยนต์ บัตรเครดิต) — บาท">
+              <div class="slds-form slds-form_stacked slds-text-align_left">
+                <footer class="slds-card__footer">
+                  <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-p-around_small">
+  
+                      <div class="slds-form slds-form_stacked slds-text-align_left">
+                        <div class="slds-grid slds-wrap slds-gutters_x-small slds-m-bottom_small">
+                          <div class="slds-col slds-size_1-of-1">
+                            <div class="slds-grid slds-gutters_x-small slds-grid_vertical-align-center">
+                              <div
+                                class="slds-col slds-size_1-of-2 slds-grid slds-grid_vertical-align-center slds-text-align_left">
+                                <lightning-input class="slds-m-vertical_none" type="checkbox" disabled
+                                  label="สินเชื่อบ้าน" checked={hasDebtHouse} data-id="hasDebtHouse"
+                                  onchange={handleCheckboxChange}></lightning-input>
+                              </div>
+                              <div class="slds-col slds-size_1-of-2">
+                                <lightning-input class="slds-m-vertical_none" type="number" value={debtHouseAmount}
+                                  data-id="debtHouseAmount" onchange={handleNumberChange}
+                                  disabled={disableDebtHouseAmount} placeholder="Auto retrieve from FA (Number)"
+                                  formatter="currency" currency-code="THB" min="0"></lightning-input>
+                              </div>
+                            </div>
+                          </div>
+  
+                          <div class="slds-col slds-size_1-of-1">
+                            <div class="slds-grid slds-gutters_x-small slds-grid_vertical-align-center">
+                              <div
+                                class="slds-col slds-size_1-of-2 slds-grid slds-grid_vertical-align-center slds-text-align_left">
+                                <lightning-input class="slds-m-vertical_none" type="checkbox" disabled
+                                  label="สินเชื่อรถยนต์" checked={hasDebtCar} data-id="hasDebtCar"
+                                  onchange={handleCheckboxChange}></lightning-input>
+                              </div>
+                              <div class="slds-col slds-size_1-of-2">
+                                <lightning-input class="slds-m-vertical_none" type="number" value={debtCarAmount}
+                                  data-id="debtCarAmount" onchange={handleNumberChange} disabled={disableDebtCarAmount}
+                                  placeholder="Auto retrieve from FA (Number)" formatter="currency" currency-code="THB"
+                                  min="0"></lightning-input>
+                              </div>
+                            </div>
+                          </div>
+  
+                          <div class="slds-col slds-size_1-of-1">
+                            <div class="slds-grid slds-gutters_x-small slds-grid_vertical-align-center">
+                              <div
+                                class="slds-col slds-size_1-of-2 slds-grid slds-grid_vertical-align-center slds-text-align_left">
+                                <lightning-input class="slds-m-vertical_none" type="checkbox" disabled
+                                  label="สินเชื่อบัตรเครดิต" checked={hasDebtCreditCard} data-id="hasDebtCreditCard"
+                                  onchange={handleCheckboxChange}></lightning-input>
+                              </div>
+                              <div class="slds-col slds-size_1-of-2">
+                                <lightning-input class="slds-m-vertical_none" type="number" value={debtCreditCardAmount}
+                                  data-id="debtCreditCardAmount" onchange={handleNumberChange}
+                                  disabled={disableDebtCreditCardAmount} placeholder="Auto retrieve from FA (Number)"
+                                  formatter="currency" currency-code="THB" min="0"></lightning-input>
+                              </div>
+                            </div>
+                          </div>
+  
+                          <div class="slds-col slds-size_1-of-1">
+                            <div class="slds-grid slds-gutters_x-small slds-grid_vertical-align-center">
+                              <div
+                                class="slds-col slds-size_1-of-2 slds-grid slds-grid_vertical-align-center slds-text-align_left">
+                                <lightning-input class="slds-m-vertical_none" type="checkbox" disabled
+                                  label="สินเชื่อส่วนบุคคล" checked={hasDebtPersonalLoan} data-id="hasDebtPersonalLoan"
+                                  onchange={handleCheckboxChange}></lightning-input>
+                              </div>
+                              <div class="slds-col slds-size_1-of-2">
+                                <lightning-input class="slds-m-vertical_none" type="number" value={debtPersonalLoanAmount}
+                                  data-id="debtPersonalLoanAmount" onchange={handleNumberChange}
+                                  disabled={disableDebtPersonalLoanAmount} placeholder="Auto retrieve from FA (Number)"
+                                  formatter="currency" currency-code="THB" min="0"></lightning-input>
+                              </div>
+                            </div>
+                          </div>
+  
+                          <div class="slds-col slds-size_1-of-1">
+                            <div class="slds-grid slds-gutters_x-small slds-grid_vertical-align-center">
+                              <div
+                                class="slds-col slds-size_1-of-2 slds-grid slds-grid_vertical-align-center slds-text-align_left">
+                                <lightning-input class="slds-m-vertical_none" type="checkbox" disabled
+                                  label="สินเชื่อมอเตอร์ไซค์" checked={hasDebtMotorcycle} data-id="hasDebtMotorcycle"
+                                  onchange={handleCheckboxChange}></lightning-input>
+                              </div>
+                              <div class="slds-col slds-size_1-of-2">
+                                <lightning-input class="slds-m-vertical_none" type="number" value={debtMotorcycleAmount}
+                                  data-id="debtMotorcycleAmount" onchange={handleNumberChange}
+                                  disabled={disableDebtMotorcycleAmount} placeholder="Auto retrieve from FA (Number)"
+                                  formatter="currency" currency-code="THB" min="0"></lightning-input>
+                              </div>
+                            </div>
+                          </div>
+  
+                          <div class="slds-col slds-size_1-of-1">
+                            <div class="slds-grid slds-gutters_x-small slds-grid_vertical-align-center">
+                              <div
+                                class="slds-col slds-size_1-of-2 slds-grid slds-grid_vertical-align-center slds-text-align_left">
+                                <lightning-input class="slds-m-vertical_none" type="checkbox" disabled label="อื่นๆ"
+                                  checked={hasDebtOther} data-id="hasDebtOther"
+                                  onchange={handleCheckboxChange}></lightning-input>
+                              </div>
+                              <div class="slds-col slds-size_1-of-2">
+                                <lightning-input class="slds-m-vertical_none" type="text" value={debtOtherText}
+                                  data-id="debtOtherText" onchange={handleTextChange} disabled={disableDebtOtherText}
+                                  placeholder="Auto retrieve from FA (Text)"></lightning-input>
+                                <lightning-input class="slds-m-top_xx-small slds-m-vertical_none" type="number"
+                                  value={debtOtherAmount} data-id="debtOtherAmount" onchange={handleNumberChange}
+                                  disabled={disableDebtOtherAmount} placeholder="Auto retrieve from FA (Number)"
+                                  formatter="currency" currency-code="THB" min="0"></lightning-input>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+  
+                        <lightning-input class="slds-m-bottom_medium" type="number" label="รวมภาระหนี้" value={totalDebt} disabled placeholder="Auto Calculation on screen"></lightning-input>
+  
+                      </div>
+                    </div>
+                  </div>
+  
+                </footer>
+              </div>
+            </lightning-accordion-section>
+          </lightning-accordion>
+  
+          <lightning-accordion key={occupation.Id} allow-multiple-sections-open active-section-name=""
+            class="slds-m-top_medium">
+            <lightning-accordion-section name="a" label="ค่าใช้จ่ายส่วนตัว — บาท">
+              <div class="slds-form slds-form_stacked slds-text-align_left">
+                <footer class="slds-card__footer">
+                  <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-p-around_small">
+  
+                      <div class="slds-form slds-form_stacked slds-text-align_left">
+                        <div class="slds-grid slds-wrap slds-gutters_x-small slds-m-bottom_small">
+                          <div class="slds-col slds-size_1-of-1">
+                            <div class="slds-grid slds-gutters_x-small slds-grid_vertical-align-center">
+                              <div class="slds-col slds-size_1-of-2">
+                                <lightning-input class="slds-m-vertical_none" label="ค่าเช่าบ้าน" type="number" disabled
+                                  value={expenseRentHouse} data-id="expenseRentHouse" onchange={handleNumberChange}
+                                  placeholder="Auto retrieve from FA (Number)"></lightning-input>
+                              </div>
+                              <div class="slds-col slds-size_1-of-2">
+                                <lightning-input class="slds-m-vertical_none" label="ค่าเช่าที่จอดรถ" type="number"
+                                  disabled value={expenseParking} data-id="expenseParking" onchange={handleNumberChange}
+                                  placeholder="Auto retrieve from FA (Number)"></lightning-input>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="slds-col slds-size_1-of-1">
+                            <lightning-input label="อื่นๆ (คำอธิบาย)" type="text" disabled value={expenseOtherText}
+                              data-id="expenseOtherText" onchange={handleTextChange}
+                              placeholder="Auto retrieve from FA (Text)"></lightning-input>
+                            <lightning-input class="slds-m-top_xx-small" type="number" disabled value={expenseOtherAmount}
+                              data-id="expenseOtherAmount" onchange={handleNumberChange}
+                              placeholder="Auto retrieve from FA (Number)"></lightning-input>
+                          </div>
+                        </div>
+  
+                        <lightning-input class="slds-m-bottom_small" type="number" label="รวมค่าใช้จ่ายส่วนตัว" value={totalPersonalExpense} disabled placeholder="Auto Calculation on screen"></lightning-input>
+  
+                        <lightning-input class="slds-m-bottom_small" type="number" label="รวมภาระหนี้และค่าใช้จ่ายทั้งหมด" value={totalDebtAndExpense} disabled placeholder="Auto Calculation on screen"></lightning-input>
+  
+                        <lightning-input type="number" label="รายได้คงเหลือ" value={remainingIncome} disabled placeholder="Auto Calculation on screen"></lightning-input>
+  
+                        <lightning-input class="slds-m-top_small" type="text" label="รายละเอียดเพิ่มเติม" value={extraDetails} disabled placeholder="Auto retrieve from FA (Text)"></lightning-input>
+  
+                      </div>
+                    </div>
+                  </div>
+  
+                </footer>
+              </div>
+            </lightning-accordion-section>
+          </lightning-accordion>
+        </template>
+  
+      </div>
+    </article>
+  </template>

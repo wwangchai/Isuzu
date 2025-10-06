@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CO_Check__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+  ISBLANK(EndDate),
+  &quot;No EndDate&quot;,
+  IF(
+    OR(
+      WEEKDAY(DATEVALUE(EndDate)) = 1,
+      WEEKDAY(DATEVALUE(EndDate)) = 7
+    ),
+    &quot;Weekend&quot;,
+    IF(
+      AND(
+        VALUE(LEFT(TEXT(TIMEVALUE(EndDate)), 2) &amp; MID(TEXT(TIMEVALUE(EndDate)), 4, 2)) &gt;= 130,
+        VALUE(LEFT(TEXT(TIMEVALUE(EndDate)), 2) &amp; MID(TEXT(TIMEVALUE(EndDate)), 4, 2)) &lt;= 1030
+      ),
+      &quot;Weekday (Work Time)&quot;,
+      &quot;Weekday (Off Time)&quot;
+    )
+  )
+)</formula>
+    <label>CO Check</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

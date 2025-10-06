@@ -1,0 +1,38 @@
+<template>
+  <div class="slds-path slds-p-around_small slds-medium-p-around_medium" tabindex="0">
+    <div class="slds-grid slds-path__track">
+      <div class="slds-grid slds-path__scroller-container">
+        <div class="slds-path__scroller">
+          <div class="slds-path__scroller_inner">
+            <ul class="slds-path__nav" role="listbox" aria-orientation="horizontal" aria-labelledby="slds-path__stage-name">
+              <template for:each={steps} for:item="step">
+                <li key={step.id} class={step.cssClass} role="presentation">
+                  <a aria-selected={step.isSelected} 
+                     class="slds-path__link" 
+                     href="#" 
+                     data-id={step.id}
+                     onclick={handleStepClick}
+                     role="option" 
+                     tabindex={step.tabIndex}
+                     style="height: 2rem;">
+                    <span class="slds-path__stage">
+                      <template if:false={step.isCompleted}>
+                        <template if:true={step.showIcon}>
+                          <svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+                            <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#check"></use>
+                          </svg>
+                        </template>
+                        <span class="slds-assistive-text" >{step.assistiveText}</span>
+                      </template>
+                    </span>
+                    <span class="slds-path__title" >{step.title}</span>
+                  </a>
+                </li>
+              </template>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

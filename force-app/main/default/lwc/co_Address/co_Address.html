@@ -1,0 +1,242 @@
+<template>
+  <article class="slds-card">
+    <!-- Header -->
+    <div class="slds-card__body slds-card__body_inner slds-p-around_small">
+      <div class="slds-page-header slds-m-bottom_medium">
+        <div class="slds-page-header__row">
+          <div class="slds-page-header__col-title">
+            <div class="slds-media">
+              <div class="slds-media__figure">
+                <span class="slds-icon_container" title="general-info">
+                  <lightning-icon icon-name="custom:custom107" alternative-text="General Info" title="General Info" ></lightning-icon>
+                  <span class="slds-assistive-text">general-info</span>
+                </span>
+              </div>
+              <div class="slds-media__body">
+                <div class="slds-page-header__name">
+                  <div class="slds-page-header__name-title" >
+                    <h1>
+                      <span class="slds-page-header__title" title='ข้อมูลตรวจสอบสถานที่'>ข้อมูลตรวจสอบสถานที่</span>
+                    </h1>
+                  </div>
+                </div>
+                <p class="slds-page-header__name-meta">{label.applicationNumber} :
+                  <span class="slds-badge_inverse slds-m-left_x-small">{applicationNumber}</span>
+                </p>
+                <p class="slds-page-header__name-meta slds-grid slds-grid_vertical-align-center slds-wrap slds-m-top_xx-small">
+                  <span>{label.applicationType} <strong>{applicantType}</strong></span>
+                </p>
+              </div>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <lightning-accordion allow-multiple-sections-open active-section-name="a" class="slds-m-top_medium">
+        <lightning-accordion-section name="a" label="ข้อมูลที่อยู่">
+          <div class="slds-form slds-form_stacked">
+            <footer class="slds-card__footer">
+              <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 ">
+                  <div class="slds-card__body slds-card__body_inner">
+                    <div class="slds-grid slds-wrap slds-gutters_small">
+                      <!-- Left: ข้อมูลที่อยู่ -->
+                      <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-around_small">
+                        <div class="slds-form slds-form_stacked slds-text-align_left">
+                            <lightning-input class="slds-m-bottom_x-small" type="text" label="ประเภทที่อยู่" value={addressType} placeholder="ประเภทที่อยู่" disabled></lightning-input>
+                            <lightning-input class="slds-m-bottom_x-small" type="text" label="กรรมสิทธิ์ของสถานที่" value={ownership} placeholder="กรรมสิทธิ์ของสถานที่" disabled></lightning-input>
+                            <lightning-input class="slds-m-bottom_x-small" type="text" label="ระยะเวลาที่อยู่อาศัยหรือทำงาน" value={livingSince} placeholder="ระยะเวลาที่อยู่อาศัยหรือทำงาน" disabled></lightning-input>
+                        </div>
+                      </div>
+                      <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-around_small">
+                        <div class="slds-form slds-form_stacked slds-text-align_left">
+                            <lightning-input class="slds-m-bottom_x-small" type="text" label="ลักษณะของที่อยู่อาศัย" value={residenceType} placeholder="ลักษณะของที่อยู่อาศัย" disabled></lightning-input>
+                            <lightning-textarea class="slds-m-bottom_x-small" label="ข้อมูลที่อยู่" value={addressInfo} placeholder="ข้อมูลที่อยู่" disabled></lightning-textarea>
+                            <lightning-input class="slds-m-bottom_x-small" type="text" label="เบอร์โทรศัพท์" value={phoneNumber} placeholder="เบอร์โทรศัพท์" disabled></lightning-input>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </footer>
+          </div>
+        </lightning-accordion-section>
+      </lightning-accordion>
+
+      <lightning-accordion allow-multiple-sections-open active-section-name="a" class="slds-m-top_medium">
+        <lightning-accordion-section name="a" label="รายการตรวจสอบ">
+          <div class="slds-form slds-form_stacked">
+            <footer class="slds-card__footer">
+              <div class="slds-grid slds-wrap">     
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 ">
+                  <div class="slds-card__body slds-card__body_inner">
+                    <div class="slds-grid slds-wrap slds-gutters_small">
+                      <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-p-around_small">
+                        <div class="slds-form slds-form_stacked slds-text-align_left">
+                          <div class="slds-grid slds-wrap slds-gutters_small">
+
+                            <div class="slds-col slds-size_3-of-3 slds-m-top_x-small">
+                              <label class="slds-form-element__label">ทำงานหรืออาศัยอยู่ที่นี่หรือไม่</label>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12 slds-m-top_x-small">
+                              <lightning-radio-group options={optionsGroup1} value={group1Value} type="radio" name="group1" onchange={handleGroup1Change}></lightning-radio-group>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12 slds-m-top_x-small">
+                              <div class={group1ErrorClass}>
+                                <lightning-textarea label="เหตุผล ทำงานหรืออาศัยอยู่ที่นี่หรือไม่" value={textareaGeneralValue1} required={isGroup1ReasonRequired} onchange={handleReasonChange} data-field="textareaGeneralValue1"></lightning-textarea>
+                                <template if:true={showGroup1Error}>
+                                  <div class="slds-form-element__help">Enter a value.</div>
+                                </template>
+                              </div>
+                            </div>
+
+
+                            <div class="slds-col slds-size_3-of-3 slds-m-top_x-small">
+                              <label class="slds-form-element__label">ที่อยู่ถูกต้องหรือไม่</label>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12 slds-m-top_x-small">
+                              <lightning-radio-group options={optionsGroup4} value={group4Value} type="radio" name="group4" onchange={handleGroup4Change}></lightning-radio-group>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12 slds-m-top_x-small">
+                              <div class={group4ErrorClass}>
+                                <lightning-textarea label="เหตุผล ที่อยู่ถูกต้องหรือไม่" value={textareaGeneralValue4} required={isGroup4ReasonRequired} onchange={handleReasonChange} data-field="textareaGeneralValue4"></lightning-textarea>
+                                <template if:true={showGroup4Error}>
+                                  <div class="slds-form-element__help">Enter a value.</div>
+                                </template>
+                              </div>
+                            </div>
+
+                            <div class="slds-col slds-size_3-of-3 slds-m-top_x-small">
+                              <label class="slds-form-element__label">ความถูกต้องของกรรมสิทธิ์</label>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12 slds-m-top_x-small">
+                              <lightning-radio-group options={optionsGroup3} value={group3Value} type="radio" name="group3" onchange={handleGroup3Change}></lightning-radio-group>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12 slds-m-top_x-small">
+                              <div class={group3ErrorClass}>
+                                <lightning-textarea label="เหตุผล ความถูกต้องของกรรมสิทธิ์" value={textareaGeneralValue3} required={isGroup3ReasonRequired} onchange={handleReasonChange} data-field="textareaGeneralValue3"></lightning-textarea>
+                                <template if:true={showGroup3Error}>
+                                  <div class="slds-form-element__help">Enter a value.</div>
+                                </template>
+                              </div>
+                            </div>
+
+
+                            <div class="slds-col slds-size_3-of-3 slds-m-top_x-small">
+                              <label class="slds-form-element__label">ระยะเวลาที่อยู่อาศัย/ทำงาน/กิจการ</label>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12 slds-m-top_x-small">
+                              <lightning-radio-group options={optionsGroup5} value={group5Value} type="radio" name="group5" onchange={handleGroup5Change}></lightning-radio-group>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12 slds-m-top_x-small">
+                              <div class={group5ErrorClass}>
+                                <lightning-textarea label="เหตุผล ระยะเวลาอาศัย/ทำงาน/กิจการ" value={textareaGeneralValue5} required={isGroup5ReasonRequired} onchange={handleReasonChange} data-field="textareaGeneralValue5"></lightning-textarea>
+                                <template if:true={showGroup5Error}>
+                                  <div class="slds-form-element__help">Enter a value.</div>
+                                </template>
+                              </div>
+                            </div>
+
+
+                            
+                            <div class="slds-col slds-size_3-of-3 slds-m-top_x-small">
+                              <label class="slds-form-element__label">เป็นคนในพื้นที่หรือไม่</label>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12 slds-m-top_x-small">
+                              <lightning-radio-group options={optionsGroup6} value={group6Value} type="radio" name="group6" onchange={handleGroup6Change}></lightning-radio-group>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12 slds-m-top_x-small">
+                              <div class={group6ErrorClass}>
+                                <lightning-textarea label="เหตุผล เป็นคนในพื้นที่หรือไม่" value={textareaGeneralValue6} required={isGroup6ReasonRequired} onchange={handleReasonChange} data-field="textareaGeneralValue6"></lightning-textarea>
+                                <template if:true={showGroup6Error}>
+                                  <div class="slds-form-element__help">Enter a value.</div>
+                                </template>
+                              </div>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12">
+                              <div class="slds-grid slds-wrap slds-gutters_small"> 
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                                  <div class="slds-form-element slds-p-around_xx-small slds-text-align_left">
+                                    <lightning-combobox
+                                      label="ลักษณะของสถานที่"
+                                      value={residenceTypeValue}
+                                      options={formattedResidenceTypeOptions}
+                                      onchange={handleResidenceTypeChange}
+                                      data-id="residenceType"
+                                      placeholder="เลือกลักษณะของสถานที่"
+                                      class="slds-m-vertical_none">
+                                    </lightning-combobox>
+                                  </div>
+
+                                  <div class="slds-form-element slds-p-around_xx-small">
+                                    <div class="slds-form-element slds-text-align_left">
+                                      <lightning-combobox
+                                        name="propertyCondition"
+                                        label="สภาพของสถานที่"
+                                        placeholder="--None--"
+                                        value={propertyConditionValue}
+                                        options={formattedPropertyConditionOptions}
+                                        onchange={handlePropertyConditionChange}
+                                        variant="label-stacked">
+                                      </lightning-combobox>
+                                    </div>
+                                  </div>
+
+                                  <div class="slds-form-element slds-p-around_xx-small slds-text-align_left">
+                                    <lightning-combobox
+                                      label="อาศัยอยู่กับใคร"
+                                      value={livingWithWho}
+                                      options={livingWithWhoOptions}
+                                      onchange={handleLivingWithWhoChange}
+                                      placeholder="เลือกความสัมพันธ์"
+                                      class="slds-m-vertical_none">
+                                    </lightning-combobox>
+                                  </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                                  <div class="slds-form-element slds-p-around_xx-small">
+                                    <lightning-textarea label="สถานที่สำคัญในบริเวณใกล้เคียงหรือจุดสังเกต" value={nearbyLandmarks} placeholder={label.reasonPlaceholder} disabled={reasonInputDisabled} onchange={handleInputChange} data-field="nearbyLandmarks"></lightning-textarea>
+                                  </div>
+
+                                  <div class="slds-form-element slds-p-around_xx-small">
+                                    <lightning-textarea label="จำนวนสมาชิกที่อาศัยอยู่หรือจำนวนพนักงาน" value={membersCount} placeholder={label.reasonPlaceholder} disabled={reasonInputDisabled} onchange={handleInputChange} data-field="membersCount"></lightning-textarea>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>  
+
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-m-top_small">
+                              <div class="slds-form-element slds-p-around_xx-small">
+                                <div class="slds-grid slds-grid_vertical-align-center">
+                                  <div class="slds-col slds-text-align_left">
+                                    <label class="slds-form-element__label slds-m-bottom_none">ปักหมุดโลเคชั่น (Pin map for Location)</label>
+                                  </div>
+                                  <div class="slds-col slds-shrink-none">
+                                    <lightning-button label="Pin map" variant="brand-outline" icon-name="utility:location" icon-position="left" onclick={handlePinMap}></lightning-button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-medium-size_6-of-12">
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </footer>
+          </div>
+        </lightning-accordion-section>
+      </lightning-accordion>
+    </div>
+
+    
+
+  </article>
+</template>

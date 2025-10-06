@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AMLO_Reason__c</fullName>
+    <label>AMLO Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>00002</fullName>
+                <default>false</default>
+                <label>91) กระทำความผิดอาญาร้ายแรง</label>
+            </value>
+            <value>
+                <fullName>00003</fullName>
+                <default>false</default>
+                <label>92) ถูกยึดอายัดทรัพย์ตกเป็นของแผ่นดิน</label>
+            </value>
+            <value>
+                <fullName>00004</fullName>
+                <default>false</default>
+                <label>93) เป็นบุคคลที่มีสถานภาพทางการเมือง</label>
+            </value>
+            <value>
+                <fullName>00005</fullName>
+                <default>false</default>
+                <label>94) เคยเป็นบุคคลที่มีสถานภาพทางการเมือง</label>
+            </value>
+            <value>
+                <fullName>00006</fullName>
+                <default>false</default>
+                <label>95) เป็นสมาชิกในครอบครัวของบุคคลที่มีสถานภาพทางการเมือง</label>
+            </value>
+            <value>
+                <fullName>00007</fullName>
+                <default>false</default>
+                <label>96) เป็นผู้ร่วมงานใกล้ชิดของบุคคลที่มีสถานภาพทางการเมือง</label>
+            </value>
+            <value>
+                <fullName>00008</fullName>
+                <default>false</default>
+                <label>97) มีอาชีพที่มีความเสี่ยงสูงตามกฎหมาย</label>
+            </value>
+            <value>
+                <fullName>00009</fullName>
+                <default>false</default>
+                <label>98) มีที่อยู่อยู่ในพื้นที่และประเทศที่มีความเสี่ยงสูงตามกฎหมาย</label>
+            </value>
+            <value>
+                <fullName>00010</fullName>
+                <default>false</default>
+                <label>91) ไม่มีปัจจัยใดๆตาม High Risk และ Low Risk</label>
+            </value>
+            <value>
+                <fullName>00016</fullName>
+                <default>false</default>
+                <label>ผลิตภัณฑ์อื่นที่ไม่ใช่ HP</label>
+            </value>
+            <value>
+                <fullName>00017</fullName>
+                <default>false</default>
+                <label>7.เป็น/เคยเป็น/เป็นสมาชิกครอบครัว/เป็นผู้ร่วมงานใกล้ชิด/เป็นบุคคลใกล้ชิด PEPs ต่างชาติ</label>
+            </value>
+            <value>
+                <fullName>00018</fullName>
+                <default>false</default>
+                <label>8.ได้เงินสดหรือทำธุรกิจซื้อขาย/แลกเปลี่ยนสินค้าที่มีราคาสูง โดยไม่มีแหล่งที่มาชัดเจน</label>
+            </value>
+            <value>
+                <fullName>00019</fullName>
+                <default>false</default>
+                <label>9.เป็น/เคยเป็น/เป็นสมาชิกครอบครัว/เป็นผู้ร่วมงานใกล้ชิด/เป็นบุคคลใกล้ชิด PEPs ในไทย</label>
+            </value>
+            <value>
+                <fullName>00020</fullName>
+                <default>false</default>
+                <label>10.มีที่อยู่/มีแหล่งที่มารายได้/ทําธุรกรรมในพื้นที่หรือประเทศเสี่ยงสูงอื่นๆ</label>
+            </value>
+            <value>
+                <fullName>00021</fullName>
+                <default>false</default>
+                <label>11.ทำธุรกิจที่ได้มาซึ่งเงินสดจํานวนมาก โดยมีแหล่งที่มารายได้ชัดเจน</label>
+            </value>
+            <value>
+                <fullName>00022</fullName>
+                <default>false</default>
+                <label>12.1 ใช้ร่วมกับหรือให้บุคคลในครอบครัวใช้ โดยมีปัจจัยเสี่ยงสูง ข้อ 7-8</label>
+            </value>
+            <value>
+                <fullName>00023</fullName>
+                <default>false</default>
+                <label>12.2 ใช้ร่วมกับหรือให้บุคคลในครอบครัวใช้ โดยมีปัจจัยเสี่ยงสูง ข้อ 9-11</label>
+            </value>
+            <value>
+                <fullName>00024</fullName>
+                <default>false</default>
+                <label>13. ไม่มีปัจจัยความเสี่ยงสูง</label>
+            </value>
+            <value>
+                <fullName>00025</fullName>
+                <default>false</default>
+                <label>14. (นิติบุคคล) โครงสร้างการถือหุ้นผิดปกติ/ซับซ้อนเกินกว่าการดําเนินธุรกิจปกติ</label>
+            </value>
+            <value>
+                <fullName>00026</fullName>
+                <default>false</default>
+                <label>15. (นิติบุคคล) ที่มีตัวแทนอําพรางเป็นหุ้นส่วน/ผู้ถือหุ้น</label>
+            </value>
+            <value>
+                <fullName>00028</fullName>
+                <default>false</default>
+                <label>16. (นิติบุคคล) มิได้ประกอบธุรกิจแต่ได้รับเงินสด/ทรัพย์สินโดยไม่มีแหล่งที่มาชัดเจน</label>
+            </value>
+            <value>
+                <fullName>00029</fullName>
+                <default>false</default>
+                <label>6.1. มีสัญชาติ/ที่อยู่ชั่วคราว/มีที่อยู่ถาวร/มีแหล่งที่มารายได้/มีการทําธุรกรรมจากเมียนมาร์</label>
+            </value>
+            <value>
+                <fullName>Reason 1</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Reason 1</label>
+            </value>
+            <value>
+                <fullName>Reason 2</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Reason 2</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

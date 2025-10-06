@@ -1,0 +1,4 @@
+<apex:page controller="TestGetSessionId"> 
+    User Id = {!$User.Id}<br/>
+    Session Id = {!mySessionId}
+</apex:page>

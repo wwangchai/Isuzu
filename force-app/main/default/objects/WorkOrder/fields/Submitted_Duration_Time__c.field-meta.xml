@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submitted_Duration_Time__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+  ISBLANK(Complete_Date__c),
+  &quot;Not Complete&quot;,
+  IF(
+    ((Complete_Date__c - CreatedDate) * 24) &lt;= 8, &quot;0-8 hrs&quot;,
+    IF(
+      ((Complete_Date__c - CreatedDate) * 24) &lt;= 16, &quot;8-16 hrs&quot;,
+      IF(
+        ((Complete_Date__c - CreatedDate) * 24) &lt;= 24, &quot;16-24 hrs&quot;,
+        IF(
+          ((Complete_Date__c - CreatedDate) * 24) &lt;= 32, &quot;24-32 hrs&quot;,
+          IF(
+            ((Complete_Date__c - CreatedDate) * 24) &lt;= 40, &quot;32-40 hrs&quot;,
+            IF(
+              ((Complete_Date__c - CreatedDate) * 24) &lt;= 48, &quot;40-48 hrs&quot;,
+              IF(
+                ((Complete_Date__c - CreatedDate) * 24) &lt;= 56, &quot;48-56 hrs&quot;,
+                IF(
+                  ((Complete_Date__c - CreatedDate) * 24) &lt;= 64, &quot;56-64 hrs&quot;,
+                  IF(
+                    ((Complete_Date__c - CreatedDate) * 24) &lt;= 72, &quot;64-72 hrs&quot;,
+                  &quot;&gt;3 Days&quot;
+                  )
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+)</formula>
+    <label>Submitted Duration Time</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

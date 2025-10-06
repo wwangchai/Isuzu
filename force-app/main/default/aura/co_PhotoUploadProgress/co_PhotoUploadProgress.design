@@ -1,0 +1,4 @@
+<design:component >
+    <design:attribute name="workOrderId" label="Work Order Id" description="Work Order Id"/>
+    <design:attribute name="contentDocumentIds" label="Content Document Ids JSON" description="Enter the JSON string of the list of Content Document id"/>
+</design:component>

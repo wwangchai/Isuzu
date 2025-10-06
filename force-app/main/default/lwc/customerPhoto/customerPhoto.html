@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Customer Photo">
+        <template if:true={photoUrl}>
+            <lightning-layout horizontal-align="center">
+                <lightning-layout-item>
+                    <img src={photoUrl} alt="Customer Photo" style="max-width: 200px; height: auto;" />
+                </lightning-layout-item>
+            </lightning-layout>
+        </template>
+        <template if:false={photoUrl}>
+            <p style="text-align: center;">No photo available.</p>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR08_Required_Firstname</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(FirstName)</errorConditionFormula>
+    <errorMessage>Please input the First Name in the field before creating or updating the record. [VR08]</errorMessage>
+</ValidationRule>

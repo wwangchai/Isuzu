@@ -1,0 +1,232 @@
+<!--
+  @description       : 
+  @author            : wara.wangchai
+  @group             : 
+  @last modified on  : 09-30-2025
+  @last modified by  : wara.wangchai
+-->
+<template>
+  <article class="slds-card">
+    <div class="slds-card__body slds-card__body_inner slds-p-around_small">
+      <div class="slds-page-header slds-m-bottom_medium">
+        <div class="slds-page-header__row">
+          <div class="slds-page-header__col-title">
+            <div class="slds-media">
+              <div class="slds-media__figure">
+                <span class="slds-icon_container" title="general-info">
+                  <lightning-icon icon-name="standard:employee_contact" alternative-text="General Info" title="General Info" ></lightning-icon>
+                  <span class="slds-assistive-text">general-info</span>
+                </span>
+              </div>
+              <div class="slds-media__body">
+                <div class="slds-page-header__name">
+                  <div class="slds-page-header__name-title" >
+                    <h1>
+                      <span class="slds-page-header__title" title={label.generalInformation}>{label.generalInformation}</span>
+                    </h1>
+                  </div>
+                </div>
+                <p class="slds-page-header__name-meta">{label.applicationNumber} :
+                  <span class="slds-badge_inverse slds-m-left_x-small">{applicationNumber}</span>
+                </p>
+                <p class="slds-page-header__name-meta slds-grid slds-grid_vertical-align-center slds-wrap slds-m-top_xx-small">
+                  <span>{label.applicationType} <strong>{applicantType}</strong></span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <lightning-accordion allow-multiple-sections-open active-section-name="a" class="slds-m-top_medium">
+        <lightning-accordion-section name="a" label="ข้อมูลทั่วไป">
+          <div class="slds-form slds-form_stacked">
+            <footer class="slds-card__footer">
+              <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12  slds-p-around_small">
+          
+                  <div class="slds-form slds-form_stacked">
+                    <div class="slds-form-element slds-m-top_xx-small slds-text-align_left">
+                      <label class="slds-form-element__label slds-float_left">{label.result}</label>
+                      <div class="slds-form-element__control slds-text-align_left">
+                        <lightning-combobox
+                          class="slds-text-align_left"
+                          variant="label-hidden"
+                          value={isCustomerFound}
+                          data-id="isCustomerFound"
+                          data-api="Found_Customer__c"
+                          onchange={handleResultSelect}
+                          options={resultOptions}>
+                        </lightning-combobox>
+                      </div>
+                    </div>
+          
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.reasonNotFoundCustomer}</label>
+                      <div class="slds-form-element__control">
+                        <textarea class="slds-textarea" variant="label-hidden"
+                                          
+                                          placeholder={label.reasonPlaceholder}
+                                          disabled={reasonInputDisabled}
+                                          data-field="reasonNotFound"
+                                          data-api="Not_found_customer_reason__c"
+                                          onchange={handleChange}
+                                          style="height: 32px; resize: vertical;">
+                                          {displayReasonNotFound}</textarea> <!-- value={displayReasonNotFound} -->
+                      </div>
+                    </div>
+
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">หากไม่พบลูกค้าได้รับข้อมูลจากใคร ?</label>
+                      <div class="slds-form-element__control">
+                        <textarea class="slds-textarea" variant="label-hidden"
+                                           
+                                           placeholder="กรุณาระบุชื่อผู้ที่ทราบข้อมูล"
+                                           disabled={reasonInputDisabled}
+                                           data-field="informationSource"
+                                           data-api="Information_Source__c"
+                                           onchange={handleChange}
+                                           style="height: 32px; resize: vertical;">
+                                          {displayInformationSource}</textarea> <!-- value={displayInformationSource} -->
+                      </div>
+                    </div>
+          
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.amloRisk}</label>
+                      <div class="slds-form-element__control">
+                        <lightning-input variant="label-hidden" type="text" value={displayAmloRisk} disabled></lightning-input>
+                      </div>
+                    </div>
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.amloReason}</label>
+                      <div class="slds-form-element__control">
+                        <lightning-input variant="label-hidden" type="text" value={displayAmloReason} disabled></lightning-input>
+                      </div>
+                    </div>
+
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.urlGoogleDrive}</label>
+                      <div class="slds-form-element__control slds-text-align_left">
+                        <lightning-formatted-url value={displayGoogleDriveUrl} label={displayGoogleDriveUrl} target="_blank"></lightning-formatted-url>
+                      </div>
+                    </div>
+
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">Google Map</label>
+                      <div class="slds-form-element__control slds-text-align_left">
+                        <lightning-formatted-url value={displayGoogleMapUrl} label={displayGoogleMapUrl} target="_blank"></lightning-formatted-url>
+                      </div>
+                    </div>
+
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">รูปภาพแผนที่</label>
+                      <div class="slds-form-element__control slds-text-align_left">
+                        <lightning-formatted-url value={displayDrawMapFileUrl} label={displayDrawMapFileUrl} target="_blank"></lightning-formatted-url>
+                      </div>
+                    </div>
+
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">รูปภาพลูกค้า</label>
+                      <div class="slds-form-element__control slds-text-align_left">
+                        <lightning-formatted-url value={displayCustomerImageUrl} label={displayCustomerImageUrl} target="_blank"></lightning-formatted-url>
+                      </div>
+                    </div>
+          
+                    <!-- <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.urlGoogleDrive}</label>
+                      <div class="slds-form-element__control">
+                        <lightning-formatted-url class="slds-form-element__label slds-float_left" value={displayGoogleDriveUrl} label={displayGoogleDriveUrl} target="_blank"></lightning-formatted-url>
+                      </div>
+                    </div>
+
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">Google Map</label>
+                      <div class="slds-form-element__control ">
+                        <lightning-formatted-url class="slds-form-element__label slds-float_left" value={displayGoogleMapUrl} label={displayGoogleMapUrl} target="_blank"></lightning-formatted-url>
+                      </div>
+                    </div> -->
+                  </div>
+                </div>
+          
+                <div class="slds-col slds-size_2-of-2 slds-medium-size_6-of-12  slds-p-around_small">
+                  <div class="slds-form slds-form_stacked">
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.officerName}</label>
+                      <div class="slds-form-element__control">
+                        <lightning-input variant="label-hidden" type="text" value={displayOfficerName} disabled></lightning-input>
+                      </div>
+                    </div>
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.customerName}</label>
+                      <div class="slds-form-element__control">
+                        <lightning-input variant="label-hidden" type="text" value={displayCustomerName} disabled></lightning-input>
+                      </div>
+                    </div>
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.customerNickname}</label>
+                      <div class="slds-form-element__control">
+                        <lightning-input variant="label-hidden" type="text" value={displayCustomerNickname} disabled></lightning-input>
+                      </div>
+                    </div>
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.inspectionAddress}</label>
+                      <div class="slds-form-element__control">
+                        <lightning-input variant="label-hidden" type="text" value={displayInspectionAddress} disabled></lightning-input>
+                      </div>
+                    </div>
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.inspectionLocationType}</label>
+                      <div class="slds-form-element__control">
+                        <lightning-input variant="label-hidden" type="text" value={displayInspectionLocationType} disabled></lightning-input>
+                      </div>
+                    </div>
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.mobilePhone}</label>
+                      <div class="slds-form-element__control">
+                        <lightning-input variant="label-hidden" type="tel" value={displayMobilePhone} disabled></lightning-input>
+                      </div>
+                    </div>
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.backupPhone}</label>
+                      <div class="slds-form-element__control">
+                        <lightning-input variant="label-hidden" type="tel" value={displayBackupPhone} disabled></lightning-input>
+                      </div>
+                    </div>
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.carModel}</label>
+                      <div class="slds-form-element__control">
+                        <lightning-input variant="label-hidden" type="text" value={displayCarModel} disabled></lightning-input>
+                      </div>
+                    </div>
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.downPaymentAmount}</label>
+                      <div class="slds-form-element__control">
+                        <lightning-input variant="label-hidden" type="text" value={displayDownPaymentAmount} disabled></lightning-input>
+                      </div>
+                    </div>
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.downPaymentPercent}</label>
+                      <div class="slds-form-element__control">
+                        <lightning-input variant="label-hidden" type="text" value={displayDownPaymentPercent} disabled></lightning-input>
+                      </div>
+                    </div>
+                    <div class="slds-form-element slds-m-top_xx-small">
+                      <label class="slds-form-element__label slds-float_left">{label.installmentAmount}</label>
+                      <div class="slds-form-element__control">
+                        <lightning-input variant="label-hidden" type="text" value={displayInstallmentAmount} disabled></lightning-input>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </footer>
+
+          </div>
+        </lightning-accordion-section>
+      </lightning-accordion>
+
+
+    </div>
+  
+  </article>
+</template>

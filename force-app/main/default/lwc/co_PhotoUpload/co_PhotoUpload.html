@@ -1,0 +1,627 @@
+<!--
+  @description       : 
+  @author            : wara.wangchai
+  @group             : 
+  @last modified on  : 09-26-2025
+  @last modified by  : wara.wangchai
+-->
+<template>
+  <article class="slds-card">
+    <div class="slds-card__body slds-card__body_inner slds-p-around_small">
+      <div class="slds-page-header slds-m-bottom_medium">
+        <div class="slds-page-header__row">
+          <div class="slds-page-header__col-title">
+            <div class="slds-media">
+              <div class="slds-media__figure">
+                <span class="slds-icon_container" title="general-info">
+                  <lightning-icon icon-name="standard:logging" alternative-text="General Info"
+                    title="General Info"></lightning-icon>
+                  <span class="slds-assistive-text">general-info</span>
+                </span>
+              </div>
+              <div class="slds-media__body">
+                <div class="slds-page-header__name">
+                  <div class="slds-page-header__name-title">
+                    <h1>
+                      <span class="slds-page-header__title" title="แนบเอกสารและภาพถ่าย">แนบเอกสารและภาพถ่าย</span>
+                    </h1>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <template if:true={categoryNotFound}>
+        <div class="slds-scoped-notification slds-media slds-media_center slds-theme_error" role="status">
+          <div class="slds-media__figure">
+            <span class="slds-icon_container slds-icon-utility-error" title="error">
+              <lightning-icon icon-name="utility:error" variant="inverse" size="small" alternative-text="Error"
+                title="Error"></lightning-icon>
+              <span class="slds-assistive-text">error</span>
+            </span>
+          </div>
+          <div class="slds-media__body">
+            <p>{label.CO_FILE_UPLOAD_CATEGORY_NOT_FOUND}</p>
+          </div>
+        </div>
+      </template>
+
+      <template for:each={documentWrapper} for:item="document" for:index="idx">
+        <lightning-accordion key={document.category_code} allow-multiple-sections-open active-section-name="a"
+          class="slds-m-top_medium">
+          <lightning-accordion-section name="a" label={document.category_name}>
+            <div class="slds-form slds-form_stacked slds-text-align_left">
+              <footer class="slds-card__footer">
+                <div class="slds-grid slds-wrap">
+                  <!-- sub category -->
+                  <template for:each={document.subcategory} for:item="subcategory" for:index="subidx">
+                    <div key={subcategory.document_code} class="slds-form-element slds-text-align_left slds-m-top_small"
+                      role="group" aria-labelledby="file-selector-primary-label-206">
+                      <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small slds-p-bottom_small slds-border_bottom">
+                        <div class="slds-col slds-size_2-of-4">
+                          <span class="slds-form-element__label">{subcategory.document_name}</span>
+                        </div>
+                        <div class="slds-col slds-size_2-of-4">
+                          <div class="slds-form-element__control">
+                            <lightning-file-upload record-id={workOrderId} data-doc-name={subcategory.document_name}
+                              data-doc-code={subcategory.document_code} data-doc-id="" data-cate-code={document.category_code}
+                              onuploadfinished={handleUploadFinished} multiple={allowMultiple}
+                              required={subcategory.required} accept={acceptedFormats}>
+                            </lightning-file-upload>
+                            <template if:true={subcategory.uploaded}>
+                              <!-- <p class="slds-text-color_success slds-m-top_x-small">
+                                {subcategory.file_name}&nbsp;<lightning-icon icon-name="action:delete" title="Delete"
+                                  data-file-id={subcategory.document_id} onclick={handleDeleteFile}></lightning-icon>
+                              </p> -->
+                              <lightning-pill label={subcategory.file_name} onremove={handleDeleteFile}
+                                data-file-id={subcategory.document_id}></lightning-pill>
+                            </template>
+                            <!-- <div class="slds-file-selector slds-file-selector_files">
+                              <div class="slds-file-selector__dropzone slds-text-align_left">
+                                <input type="file" id={subcategory.document_id} class="slds-file-selector__input slds-assistive-text"
+                                  accept="image/png" />
+                                <label class="slds-file-selector__body slds-text-align_left"
+                                  for="file-upload-input-208">
+                                  <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                    <lightning-icon class="slds-button__icon slds-button__icon_left"
+                                      icon-name="utility:upload" alternative-text="Upload"
+                                      size="x-small"></lightning-icon>
+                                    Upload Files</span>
+                                  <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                </label>
+                              </div>
+                            </div> -->
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+              </footer>
+            </div>
+          </lightning-accordion-section>
+        </lightning-accordion>
+      </template>
+
+      <!-- <lightning-accordion allow-multiple-sections-open active-section-name="a,b,c,d" class="slds-m-top_medium">
+          <lightning-accordion-section name="a" label="resident">
+            <div class="slds-form slds-form_stacked slds-text-align_left">
+              <footer class="slds-card__footer">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-form-element slds-text-align_left" role="group" aria-labelledby="file-selector-primary-label-205">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-205">รูปบ้าน</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                        <div class="slds-form-element__control">
+                          <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                              <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-207" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-207" id="file-selector-secondary-label206">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-206">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-206">ป้ายเลขที่บ้าน</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-208" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-208" id="file-selector-secondary-label207">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-207">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-207">บริเวณบ้านโดยรอบบ้าน 1</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-209" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-209" id="file-selector-secondary-label208">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-208">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-208">บริเวณบ้านโดยรอบบ้าน 2</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-210" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-210" id="file-selector-secondary-label209">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-209">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-209">บริเวณบ้านโดยรอบบ้าน 3</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-211" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-211" id="file-selector-secondary-label210">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-210">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-210">บริเวณบ้านโดยรอบบ้าน 4</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-212" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-212" id="file-selector-secondary-label211">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-211">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-211">รูปอื่นๆ เช่น บิลค่าน้ำค่าไฟ, โฉนดที่ดิน, สัญญาเช่า เป็นต้น</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-213" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-213" id="file-selector-secondary-label212">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+              </footer>
+            </div>
+          </lightning-accordion-section>
+
+          <lightning-accordion-section name="b" label="Parking place">
+            <div class="slds-form slds-form_stacked slds-text-align_left">
+              <footer class="slds-card__footer">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-form-element slds-text-align_left" role="group" aria-labelledby="file-selector-primary-label-301">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-301">รูปที่จอดรถ</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-301" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-301" id="file-selector-secondary-label301">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-302">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-302">รูปรถที่จอดในบ้าน</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-302" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-302" id="file-selector-secondary-label302">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+              </footer>
+            </div>
+          </lightning-accordion-section>
+
+          <lightning-accordion-section name="c" label="Occupation">
+            <div class="slds-form slds-form_stacked slds-text-align_left">
+              <footer class="slds-card__footer">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-form-element slds-text-align_left" role="group" aria-labelledby="file-selector-primary-label-401">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-401">รูปครัวเรือน/อุปกรณ์ต่างๆ/ชุดยูนิฟอร์ม 1</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-401" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-401" id="file-selector-secondary-label401">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-402">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-402">รูปครัวเรือน/อุปกรณ์ต่างๆ/ชุดยูนิฟอร์ม 2</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-402" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-402" id="file-selector-secondary-label402">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-403">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-403">รูปครัวเรือน/อุปกรณ์ต่างๆ/ชุดยูนิฟอร์ม 3</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-403" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-403" id="file-selector-secondary-label403">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-404">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-404">เอกสารประกอบ</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-404" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-404" id="file-selector-secondary-label404">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-405">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-405">เอกสารประกอบ</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-405" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-405" id="file-selector-secondary-label405">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-406">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-406">รูปหน้าร้าน/ป้ายของสถานประกอบการ</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-406" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-406" id="file-selector-secondary-label406">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-407">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-407">บริเวณโดยรอบร้าน 1</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-407" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-407" id="file-selector-secondary-label407">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-408">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-408">บริเวณโดยรอบร้าน 2</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-408" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-408" id="file-selector-secondary-label408">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-409">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-409">บริเวณโดยรอบร้าน 3</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-409" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-409" id="file-selector-secondary-label409">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-410">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-410">บริเวณโดยรอบร้าน 4</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-410" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-410" id="file-selector-secondary-label410">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+              </footer>
+            </div>
+          </lightning-accordion-section>
+
+          <lightning-accordion-section name="d" label="Hire purchase information">
+            <div class="slds-form slds-form_stacked slds-text-align_left">
+              <footer class="slds-card__footer">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-form-element slds-text-align_left" role="group" aria-labelledby="file-selector-primary-label-501">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-501">รูปบ้าน Real User</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-501" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-501" id="file-selector-secondary-label501">
+                                    <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                    <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-text-align_left slds-m-top_small" role="group" aria-labelledby="file-selector-primary-label-502">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                          <div class="slds-col slds-size_1-of-4">
+                            <span class="slds-form-element__label" id="file-selector-primary-label-502">รูปบัตรประชาชน Real User</span>
+                          </div>
+                          <div class="slds-col slds-size_3-of-4">
+                            <div class="slds-form-element__control">
+                              <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone slds-text-align_left">
+                                  <input type="file" class="slds-file-selector__input slds-assistive-text" accept="image/png" id="file-upload-input-502" />
+                                  <label class="slds-file-selector__body slds-text-align_left" for="file-upload-input-502" id="file-selector-secondary-label502">
+                                <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                      <lightning-icon class="slds-button__icon slds-button__icon_left" icon-name="utility:upload" alternative-text="Upload" size="x-small"></lightning-icon>
+                                      Upload Files</span>
+                                <span class="slds-file-selector__text slds-medium-show">or Drop Files</span>
+                              </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+              </footer>
+            </div>
+          </lightning-accordion-section>
+        </lightning-accordion> -->
+
+    </div>
+
+  </article>
+</template>

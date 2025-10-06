@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CO_Result_Vehicle_usage_area__c</fullName>
+    <description>result vehicle usage area</description>
+    <label>ผลตรวจ พื้นที่ใช้รถ</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ใช่</fullName>
+                <default>false</default>
+                <label>ใช่</label>
+            </value>
+            <value>
+                <fullName>ไม่ใช่</fullName>
+                <default>false</default>
+                <label>ไม่ใช่</label>
+            </value>
+            <value>
+                <fullName>ไม่สามารถระบุได้</fullName>
+                <default>false</default>
+                <label>ไม่สามารถระบุได้</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

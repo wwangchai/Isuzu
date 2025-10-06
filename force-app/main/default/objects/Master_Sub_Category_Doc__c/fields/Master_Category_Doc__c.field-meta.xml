@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Master_Category_Doc__c</fullName>
+    <label>Master Category Doc</label>
+    <referenceTo>Master_Category_Doc__c</referenceTo>
+    <relationshipLabel>Master Sub Category Docs</relationshipLabel>
+    <relationshipName>Master_Sub_Category_Docs</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

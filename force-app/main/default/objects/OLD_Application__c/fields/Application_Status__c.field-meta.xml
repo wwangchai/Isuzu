@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Application_Status__c</fullName>
+    <label>Application Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Approved</fullName>
+                <default>false</default>
+                <label>Approved</label>
+            </value>
+            <value>
+                <fullName>Auto Decline</fullName>
+                <default>false</default>
+                <label>Auto Decline</label>
+            </value>
+            <value>
+                <fullName>Cancel</fullName>
+                <default>false</default>
+                <label>Cancel</label>
+            </value>
+            <value>
+                <fullName>Completed - Other branch</fullName>
+                <default>false</default>
+                <label>Completed - Other branch</label>
+            </value>
+            <value>
+                <fullName>Converted</fullName>
+                <default>false</default>
+                <label>Converted</label>
+            </value>
+            <value>
+                <fullName>Declined</fullName>
+                <default>false</default>
+                <label>Declined</label>
+            </value>
+            <value>
+                <fullName>Draft</fullName>
+                <default>false</default>
+                <label>Draft</label>
+            </value>
+            <value>
+                <fullName>In Process</fullName>
+                <default>false</default>
+                <label>In Process</label>
+            </value>
+            <value>
+                <fullName>More Conditions</fullName>
+                <default>false</default>
+                <label>More Conditions</label>
+            </value>
+            <value>
+                <fullName>Partial Cancelled</fullName>
+                <default>false</default>
+                <label>Partial Cancelled</label>
+            </value>
+            <value>
+                <fullName>Partially Converted</fullName>
+                <default>false</default>
+                <label>Partially Converted</label>
+            </value>
+            <value>
+                <fullName>Pending - BM</fullName>
+                <default>false</default>
+                <label>Pending - BM</label>
+            </value>
+            <value>
+                <fullName>Pending - CE</fullName>
+                <default>false</default>
+                <label>Pending - CE</label>
+            </value>
+            <value>
+                <fullName>Pending - CEM</fullName>
+                <default>false</default>
+                <label>Pending - CEM</label>
+            </value>
+            <value>
+                <fullName>Pending - Change Condition</fullName>
+                <default>false</default>
+                <label>Pending - Change Condition</label>
+            </value>
+            <value>
+                <fullName>Pending - Change Condition from GA</fullName>
+                <default>false</default>
+                <label>Pending - Change Condition from GA</label>
+            </value>
+            <value>
+                <fullName>Pending - Change Condition from MO</fullName>
+                <default>false</default>
+                <label>Pending - Change Condition from MO</label>
+            </value>
+            <value>
+                <fullName>Pending - CO</fullName>
+                <default>false</default>
+                <label>Pending - CO</label>
+            </value>
+            <value>
+                <fullName>Pending - CVO</fullName>
+                <default>false</default>
+                <label>Pending - CVO</label>
+            </value>
+            <value>
+                <fullName>Pending - CVO/CO</fullName>
+                <default>false</default>
+                <label>Pending - CVO/CO</label>
+            </value>
+            <value>
+                <fullName>Pending - Data is Invalid</fullName>
+                <default>false</default>
+                <label>Pending - Data is Invalid</label>
+            </value>
+            <value>
+                <fullName>Pending - Data Verification</fullName>
+                <default>false</default>
+                <label>Pending - Data Verification</label>
+            </value>
+            <value>
+                <fullName>Pending - DJ</fullName>
+                <default>false</default>
+                <label>Pending - DJ</label>
+            </value>
+            <value>
+                <fullName>Pending - DT</fullName>
+                <default>false</default>
+                <label>Pending - DT</label>
+            </value>
+            <value>
+                <fullName>Pending - Feedback Required from BM</fullName>
+                <default>false</default>
+                <label>Pending - Feedback Required from BM</label>
+            </value>
+            <value>
+                <fullName>Pending - Feedback Required from CE</fullName>
+                <default>false</default>
+                <label>Pending - Feedback Required from CE</label>
+            </value>
+            <value>
+                <fullName>Pending - Feedback Required from CEM</fullName>
+                <default>false</default>
+                <label>Pending - Feedback Required from CEM</label>
+            </value>
+            <value>
+                <fullName>Pending - Feedback Required from CO</fullName>
+                <default>false</default>
+                <label>Pending - Feedback Required from CO</label>
+            </value>
+            <value>
+                <fullName>Pending - Feedback Required from CVO</fullName>
+                <default>false</default>
+                <label>Pending - Feedback Required from CVO</label>
+            </value>
+            <value>
+                <fullName>Pending - Feedback Required from DJ</fullName>
+                <default>false</default>
+                <label>Pending - Feedback Required from DJ</label>
+            </value>
+            <value>
+                <fullName>Pending - Feedback Required from DT</fullName>
+                <default>false</default>
+                <label>Pending - Feedback Required from DT</label>
+            </value>
+            <value>
+                <fullName>Pending - Feedback Required from MO</fullName>
+                <default>false</default>
+                <label>Pending - Feedback Required from MO</label>
+            </value>
+            <value>
+                <fullName>Pending - NCB Skip Rejected</fullName>
+                <default>false</default>
+                <label>Pending - NCB Skip Rejected</label>
+            </value>
+            <value>
+                <fullName>Pending - NCB Skip Request</fullName>
+                <default>false</default>
+                <label>Pending - NCB Skip Request</label>
+            </value>
+            <value>
+                <fullName>Pending - Other Branch</fullName>
+                <default>false</default>
+                <label>Pending - Other Branch</label>
+            </value>
+            <value>
+                <fullName>Pending - PR</fullName>
+                <default>false</default>
+                <label>Pending - PR</label>
+            </value>
+            <value>
+                <fullName>Ready to Pick</fullName>
+                <default>false</default>
+                <label>Ready to Pick</label>
+            </value>
+            <value>
+                <fullName>Recovery - BM</fullName>
+                <default>false</default>
+                <label>Recovery - BM</label>
+            </value>
+            <value>
+                <fullName>Verified</fullName>
+                <default>false</default>
+                <label>Verified</label>
+            </value>
+            <value>
+                <fullName>OD Completed - BM</fullName>
+                <default>false</default>
+                <label>OD Completed - BM</label>
+            </value>
+            <value>
+                <fullName>OD Completed - MO</fullName>
+                <default>false</default>
+                <label>OD Completed - MO</label>
+            </value>
+            <value>
+                <fullName>OD Pending - BM</fullName>
+                <default>false</default>
+                <label>OD Pending - BM</label>
+            </value>
+            <value>
+                <fullName>OD Pending - MO</fullName>
+                <default>false</default>
+                <label>OD Pending - MO</label>
+            </value>
+            <value>
+                <fullName>เปิดใบคำขอ</fullName>
+                <default>false</default>
+                <label>เปิดใบคำขอ</label>
+            </value>
+            <value>
+                <fullName>Prescore</fullName>
+                <default>false</default>
+                <label>Prescore</label>
+            </value>
+            <value>
+                <fullName>รอพิจารณา</fullName>
+                <default>false</default>
+                <label>รอพิจารณา</label>
+            </value>
+            <value>
+                <fullName>อนุมัติ</fullName>
+                <default>false</default>
+                <label>อนุมัติ</label>
+            </value>
+            <value>
+                <fullName>ปฏิเสธ</fullName>
+                <default>false</default>
+                <label>ปฏิเสธ</label>
+            </value>
+            <value>
+                <fullName>ติดตามอีกครั้ง</fullName>
+                <default>false</default>
+                <label>ติดตามอีกครั้ง</label>
+            </value>
+            <value>
+                <fullName>ทบทวนงาน</fullName>
+                <default>false</default>
+                <label>ทบทวนงาน</label>
+            </value>
+            <value>
+                <fullName>ส่งตรวจNCB</fullName>
+                <default>false</default>
+                <label>ส่งตรวจNCB</label>
+            </value>
+            <value>
+                <fullName>FCC ลงพื้นที่</fullName>
+                <default>false</default>
+                <label>FCC ลงพื้นที่</label>
+            </value>
+            <value>
+                <fullName>อยู่ระหว่างพิจารณา</fullName>
+                <default>false</default>
+                <label>อยู่ระหว่างพิจารณา</label>
+            </value>
+            <value>
+                <fullName>อนุมัติพิเศษ</fullName>
+                <default>false</default>
+                <label>อนุมัติพิเศษ</label>
+            </value>
+            <value>
+                <fullName>รออนุมัติร่วม</fullName>
+                <default>false</default>
+                <label>รออนุมัติร่วม</label>
+            </value>
+            <value>
+                <fullName>ยกเลิก</fullName>
+                <default>false</default>
+                <label>ยกเลิก</label>
+            </value>
+            <value>
+                <fullName>สร้างสัญญา</fullName>
+                <default>false</default>
+                <label>สร้างสัญญา</label>
+            </value>
+            <value>
+                <fullName>เกินวงเงิน</fullName>
+                <default>false</default>
+                <label>เกินวงเงิน</label>
+            </value>
+            <value>
+                <fullName>บัญชีMOเกิน</fullName>
+                <default>false</default>
+                <label>บัญชีMOเกิน</label>
+            </value>
+            <value>
+                <fullName>รอพิจารณาCA</fullName>
+                <default>false</default>
+                <label>รอพิจารณาCA</label>
+            </value>
+            <value>
+                <fullName>อยู่ระหว่างพิจารณา CA</fullName>
+                <default>false</default>
+                <label>อยู่ระหว่างพิจารณา CA</label>
+            </value>
+            <value>
+                <fullName>ทบทวนงาน CA</fullName>
+                <default>false</default>
+                <label>ทบทวนงาน CA</label>
+            </value>
+            <value>
+                <fullName>ทบทวนงาน (Reapprove)</fullName>
+                <default>false</default>
+                <label>ทบทวนงาน (Reapprove)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

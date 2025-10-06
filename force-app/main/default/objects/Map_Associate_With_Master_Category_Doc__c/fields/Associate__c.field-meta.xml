@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Associate__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Associate</label>
+    <referenceTo>Associate__c</referenceTo>
+    <relationshipLabel>Map Associate With Master Category Docs</relationshipLabel>
+    <relationshipName>Map_Associate_With_Master_Category_Docs</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

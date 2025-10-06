@@ -1,0 +1,315 @@
+<!--
+  @description       : 
+  @author            : wara.wangchai
+  @group             : 
+  @last modified on  : 09-29-2025
+  @last modified by  : wara.wangchai
+-->
+<template>
+    <article class="slds-card">
+      <div class="slds-card__body slds-card__body_inner slds-p-around_small">
+        <div class="slds-page-header slds-m-bottom_medium">
+          <div class="slds-page-header__row">
+            <div class="slds-page-header__col-title">
+              <div class="slds-media">
+                <div class="slds-media__figure">
+                  <span class="slds-icon_container" title="general-info">
+                    <lightning-icon icon-name="custom:custom31" alternative-text="General Info" title="General Info" ></lightning-icon>
+                    <span class="slds-assistive-text">general-info</span>
+                  </span>
+                </div>
+                <div class="slds-media__body">
+                  <div class="slds-page-header__name">
+                    <div class="slds-page-header__name-title" >
+                      <h1>
+                        <span class="slds-page-header__title" title={label.carUsageInformation}>{label.carUsageInformation}</span>
+                      </h1>
+                    </div>
+                  </div>
+                  <p class="slds-page-header__name-meta slds-grid slds-grid_vertical-align-center slds-wrap slds-m-top_xx-small">{label.applicationNumber} :
+                      <span class="slds-badge_inverse slds-m-left_x-small">{applicationNumber}</span>
+                  </p>
+                  <p class="slds-page-header__name-meta slds-grid slds-grid_vertical-align-center slds-wrap slds-m-top_xx-small">
+                    <span>{label.applicationType} <strong>{applicantType}</strong></span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <lightning-accordion allow-multiple-sections-open active-section-name="a" class="slds-m-top_medium">
+          <lightning-accordion-section name="a" label={label.investigationChecklist}>
+            <div class="slds-form slds-form_stacked">
+              <footer class="slds-card__footer">
+                <div class="slds-grid slds-wrap slds-gutters_small">
+                  <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12">
+                    <div class="slds-form-element slds-p-around_xx-small">
+                      <div class="slds-form slds-form_stacked slds-text-align_left">
+                        <lightning-textarea label={label.objectiveOfHP} value={objectiveOfHP} placeholder="กรุณาระบุวัตถุประสงค์การซื้อ" disabled={isObjectiveDisabled}></lightning-textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="slds-col slds-size_1-of-2 slds-medium-size_6-of-12 slds-p-vertical_x-small">
+                    <fieldset class="slds-form-element slds-form-element_stacked" role="radiogroup">
+                      <div class="slds-form-element__control slds-text-align_left">
+                          <span class="slds-radio slds-m-bottom_xx-small">
+                            <input type="radio" id="radio-119-1" value="Yes" name="group1" onchange={handleGroup1Change} checked={isRadioGroup1YesSelected} />
+                            <label class="slds-radio__label" for="radio-119-1">
+                              <span class="slds-radio_faux"></span>
+                              <span class="slds-form-element__label slds-text-body_small">{label.yes}</span>
+                            </label>
+                          </span>
+                          <span class="slds-radio slds-m-bottom_xx-small">
+                            <input type="radio" id="radio-120-1" value="No" name="group1" onchange={handleGroup1Change} checked={isRadioGroup1NoSelected} />
+                            <label class="slds-radio__label" for="radio-120-1">
+                              <span class="slds-radio_faux"></span>
+                              <span class="slds-form-element__label slds-text-body_small">{label.no}</span>
+                            </label>
+                          </span>
+                          <span class="slds-radio">
+                            <input type="radio" id="radio-121-1" value="Cannot Verify" name="group1" onchange={handleGroup1Change} checked={isRadioGroup1CannotVerifySelected} />
+                            <label class="slds-radio__label" for="radio-121-1">
+                              <span class="slds-radio_faux"></span>
+                              <span class="slds-form-element__label slds-text-body_small">{label.canBeChecked}</span>
+                            </label>
+                          </span>
+                      </div>
+                    </fieldset>
+                  </div>
+                  <div class="slds-col slds-size_1-of-2 slds-medium-size_6-of-12">
+                    <div class={group1ErrorClass}>
+                      <div class="slds-form slds-form_stacked slds-text-align_left">
+                        <lightning-textarea label="เหตุผล วัตถุประสงค์ในการเช่าซื้อ" value={textareaGeneralValue1} required={isGroup1ReasonRequired} onchange={handleReasonChange} data-id="textareaGeneralValue1"></lightning-textarea>
+                      </div>
+                      <template if:true={showGroup1Error}>
+                        <div class="slds-form-element__help slds-float_left ">Please explain</div>
+                      </template>
+                    </div>
+                  </div>
+        
+        
+                  <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12">
+                    <div class="slds-form-element slds-p-around_xx-small">
+                      <div class="slds-form slds-form_stacked slds-text-align_left">
+                        <lightning-textarea label="พื้นที่ใช้รถ" value={textareaGeneralValue2} disabled></lightning-textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="slds-col slds-size_1-of-2 slds-medium-size_6-of-12 slds-p-vertical_x-small">
+                    <fieldset class="slds-form-element slds-form-element_stacked" role="radiogroup">
+                      <div class="slds-form-element__control slds-text-align_left">
+                          <span class="slds-radio slds-m-bottom_xx-small">
+                            <input type="radio" id="radio-119-2" value="Yes" name="group2" onchange={handleGroup2Change} checked={isRadioGroup2YesSelected} />
+                            <label class="slds-radio__label" for="radio-119-2">
+                              <span class="slds-radio_faux"></span>
+                              <span class="slds-form-element__label slds-text-body_small">{label.yes}</span>
+                            </label>
+                          </span>
+                          <span class="slds-radio slds-m-bottom_xx-small">
+                            <input type="radio" id="radio-120-2" value="No" name="group2" onchange={handleGroup2Change} checked={isRadioGroup2NoSelected} />
+                            <label class="slds-radio__label" for="radio-120-2">
+                              <span class="slds-radio_faux"></span>
+                              <span class="slds-form-element__label slds-text-body_small">{label.no}</span>
+                            </label>
+                          </span>
+                          <span class="slds-radio">
+                            <input type="radio" id="radio-121-2" value="Cannot Verify" name="group2" onchange={handleGroup2Change} checked={isRadioGroup2CannotVerifySelected} />
+                            <label class="slds-radio__label" for="radio-121-2">
+                              <span class="slds-radio_faux"></span>
+                              <span class="slds-form-element__label slds-text-body_small">{label.canBeChecked}</span>
+                            </label>
+                          </span>
+                      </div>
+                    </fieldset>
+                  </div>
+                  <div class="slds-col slds-size_1-of-2 slds-medium-size_6-of-12">
+                    <div class={group2ErrorClass}>
+                      <div class="slds-form slds-form_stacked slds-text-align_left">
+                        <lightning-textarea  label="เหตุผล พื้นที่ใช้รถ" value={textareaGeneralValue3} required={isGroup2ReasonRequired} onchange={handleReasonChange} data-id="textareaGeneralValue3"></lightning-textarea>
+                      </div>
+                      <template if:true={showGroup2Error}>
+                        <div class="slds-form-element__help slds-float_left ">Please explain</div>
+                      </template>
+                    </div>
+                  </div>
+        
+                  <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12">
+                    <div class="slds-form-element slds-p-around_xx-small">
+                      <div class="slds-form slds-form_stacked slds-text-align_left">
+                        <lightning-textarea label="ผู้ใช้รถ" value={vehicleUserValue} disabled></lightning-textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="slds-col slds-size_1-of-2 slds-medium-size_6-of-12 slds-p-vertical_x-small">
+                    <fieldset class="slds-form-element slds-form-element_stacked" role="radiogroup">
+                      <div class="slds-form-element__control slds-text-align_left">
+                          <span class="slds-radio slds-m-bottom_xx-small">
+                            <input type="radio" id="radio-119-4" value="Yes" name="group4" onchange={handleGroup4Change} checked={isRadioGroup4YesSelected} />
+                            <label class="slds-radio__label" for="radio-119-4">
+                              <span class="slds-radio_faux"></span>
+                              <span class="slds-form-element__label slds-text-body_small">{label.yes}</span>
+                            </label>
+                          </span>
+                          <span class="slds-radio slds-m-bottom_xx-small">
+                            <input type="radio" id="radio-120-4" value="No" name="group4" onchange={handleGroup4Change} checked={isRadioGroup4NoSelected} />
+                            <label class="slds-radio__label" for="radio-120-4">
+                              <span class="slds-radio_faux"></span>
+                              <span class="slds-form-element__label slds-text-body_small">{label.no}</span>
+                            </label>
+                          </span>
+                          <span class="slds-radio">
+                            <input type="radio" id="radio-121-4" value="Cannot Verify" name="group4" onchange={handleGroup4Change} checked={isRadioGroup4CannotVerifySelected} />
+                            <label class="slds-radio__label" for="radio-121-4">
+                              <span class="slds-radio_faux"></span>
+                              <span class="slds-form-element__label slds-text-body_small">{label.canBeChecked}</span>
+                            </label>
+                          </span>
+                      </div>
+                    </fieldset>
+                  </div>
+                  <div class="slds-col slds-size_1-of-2 slds-medium-size_6-of-12">
+                    <div class={group4ErrorClass}>
+                      <div class="slds-form slds-form_stacked slds-text-align_left">
+                        <lightning-textarea label="เหตุผล ผู้ใช้รถ" value={textareaGeneralValue5} required={isGroup4ReasonRequired} onchange={handleReasonChange} data-id="textareaGeneralValue5"></lightning-textarea>
+                      </div>
+                      <template if:true={showGroup4Error}>
+                        <div class="slds-form-element__help slds-float_left ">Please explain</div>
+                      </template>
+                    </div>
+                  </div>
+        
+        
+
+
+                  <div class="slds-col slds-size_1-of-2 slds-medium-size_12-of-12 slds-p-vertical_x-small">
+                    <fieldset class="slds-form-element slds-form-element_stacked slds-text-align_left" role="radiogroup">
+                      <label class="slds-form-element__label slds-text-body_small">มีสถานที่จอดรถหรือไม่</label>
+                      <div class="slds-form-element__control slds-text-align_left">
+                          <span class="slds-radio slds-m-bottom_xx-small">
+                            <input type="radio" id="radio-119-5" value="Yes" name="group5" onchange={handleGroup5Change} checked={isRadioGroup5YesSelected} />
+                            <label class="slds-radio__label" for="radio-119-5">
+                              <span class="slds-radio_faux"></span>
+                              <span class="slds-form-element__label slds-text-body_small">{label.yes}</span>
+                            </label>
+                          </span>
+                          <span class="slds-radio slds-m-bottom_xx-small">
+                            <input type="radio" id="radio-120-5" value="No" name="group5" onchange={handleGroup5Change} checked={isRadioGroup5NoSelected} />
+                            <label class="slds-radio__label" for="radio-120-5">
+                              <span class="slds-radio_faux"></span>
+                              <span class="slds-form-element__label slds-text-body_small">{label.no}</span>
+                            </label>
+                          </span>
+                          <span class="slds-radio">
+                            <input type="radio" id="radio-121-5" value="Cannot Verify" name="group5" onchange={handleGroup5Change} checked={isRadioGroup5CannotVerifySelected} />
+                            <label class="slds-radio__label" for="radio-121-5">
+                              <span class="slds-radio_faux"></span>
+                              <span class="slds-form-element__label slds-text-body_small">{label.canBeChecked}</span>
+                            </label>
+                          </span>
+                      </div>
+                    </fieldset>
+                  </div>
+        
+        
+                  <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                    <div class="slds-form-element slds-p-around_xx-small slds-text-align_left">
+                      <lightning-combobox
+                        name="carCount"
+                        label="ผู้เช่าซื้อมีรถอื่นๆ จอดอยู่ในบ้านกี่คัน"
+                        value={selectedCarCount}
+                        placeholder="--None--"
+                        options={carCountOptions}
+                        onchange={handleCarCountChange}
+                        variant="label-stacked">
+                      </lightning-combobox>
+                    </div>
+                  </div>
+                  <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                    <template if:true={shouldShowCarDetails}>
+                        <div class="slds-form-element slds-p-around_xx-small slds-text-align_left">
+                          <lightning-textarea
+                            name="carDetails"
+                            label="กรณีที่พบรถยนต์อื่นๆ จอดที่บ้าน (ระบุยี่ห้อ)"
+                            value={textarea03Value}
+                            data-field="textarea03Value"
+                            onchange={handleReasonChange}
+                            variant="label-stacked">
+                          </lightning-textarea>
+                        </div>
+                    </template>
+                  </div>
+        
+        
+                  <!-- <template if:true={shouldShowCarDetails}>
+                  <div class="slds-col slds-medium-size_4-of-12">
+                    <div class="slds-form-element slds-p-around_xx-small slds-text-align_left">
+                      <lightning-textarea
+                        name="carDetails"
+                        label="(กรณีที่พบรถยนต์อื่นๆ จอดที่บ้าน) ระบุยี่ห้อพร้อมแนบรูป"
+                        value={textarea03Value}
+                        data-field="textarea03Value"
+                        onchange={handleReasonChange}
+                        variant="label-stacked">
+                      </lightning-textarea>
+                    </div>
+                  </div>
+                  <div class="slds-col slds-medium-size_2-of-12">
+                  </div>
+                  <div class="slds-col slds-size_1-of-2 slds-medium-size_6-of-12">
+                  </div>
+                </template> -->
+        
+                  <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                    <div class="slds-form-element slds-p-around_xx-small slds-text-align_left">
+                      <lightning-combobox
+                        name="parkingType"
+                        label="ประเภทของสถานที่จอดรถ"
+                        value={parkingTypeValue}
+                        placeholder="--None--"
+                        options={parkingTypeOptions}
+                        onchange={handleParkingTypeChange}
+                        variant="label-stacked">
+                      </lightning-combobox>
+                    </div>
+                  </div>
+                  <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                    <template if:false={isParkingOtherDisabled}>
+                        <div class="slds-form-element slds-p-around_xx-small">
+                          <div class="slds-form slds-form_stacked slds-text-align_left">
+                            <lightning-textarea label="สถานที่จอดรถอื่นๆ" value={textareaOtherValue} onchange={handleReasonChange} data-id="textareaOtherValue"></lightning-textarea>
+                          </div>
+                        </div>
+                    </template>
+                    <template if:false={isParkingRentalDisabled}>
+                        <div class="slds-form-element slds-p-around_xx-small">
+                          <div class="slds-form slds-form_stacked slds-text-align_left">
+                            <lightning-textarea label="(กรณีเช่าที่จอดรถ) ค่าเช่าที่จอดรถต่อเดือน" value={textarea05Value} onchange={handleReasonChange} data-id="textarea05Value"></lightning-textarea>
+                          </div>
+                        </div>
+                    </template>
+                  </div>
+
+                  <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                    <div class="slds-form-element slds-p-around_xx-small">
+                      <label class="slds-form-element__label slds-float_left " for="textarea-id-04">บรรยายสถานที่จอดรถ</label>
+                      <div class="slds-form-element__control">
+                        <textarea id="textarea-id-04" rows="2" class="slds-textarea" style="min-height: 2rem; overflow-y: auto; resize: none;" onchange={handleReasonChange} data-id="textarea04Value">{textarea04Value}</textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="slds-col slds-size_1-of-2 slds-medium-size_6-of-12">
+                  </div>
+        
+        
+                </div>
+              </footer>
+  
+            </div>
+          </lightning-accordion-section>
+        </lightning-accordion>
+  
+  
+      </div>
+    </article>
+  </template>

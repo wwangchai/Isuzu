@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MaritalStatus__c</fullName>
+    <label>Marital Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>สมรส</fullName>
+                <default>false</default>
+                <label>สมรส</label>
+            </value>
+            <value>
+                <fullName>โสด</fullName>
+                <default>false</default>
+                <label>โสด</label>
+            </value>
+            <value>
+                <fullName>หย่า</fullName>
+                <default>false</default>
+                <label>หย่า</label>
+            </value>
+            <value>
+                <fullName>หม้าย</fullName>
+                <default>false</default>
+                <label>หม้าย</label>
+            </value>
+            <value>
+                <fullName>สมรสแต่ไม่จดทะเบียน</fullName>
+                <default>false</default>
+                <label>สมรสแต่ไม่จดทะเบียน</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

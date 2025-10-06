@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Investigate_Place_Type__c</fullName>
+    <label>Investigate Place Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ที่พักอาศัย</fullName>
+                <default>false</default>
+                <label>ที่พักอาศัย</label>
+            </value>
+            <value>
+                <fullName>ที่ทำงาน</fullName>
+                <default>false</default>
+                <label>ที่ทำงาน</label>
+            </value>
+            <value>
+                <fullName>สถานประกอบการ</fullName>
+                <default>false</default>
+                <label>สถานประกอบการ</label>
+            </value>
+            <value>
+                <fullName>โรงงาน / คลังสินค้า</fullName>
+                <default>false</default>
+                <label>โรงงาน / คลังสินค้า</label>
+            </value>
+            <value>
+                <fullName>ไซต์ก่อสร้าง</fullName>
+                <default>false</default>
+                <label>ไซต์ก่อสร้าง</label>
+            </value>
+            <value>
+                <fullName>อสังหาริมทรัพย์ให้เช่า</fullName>
+                <default>false</default>
+                <label>อสังหาริมทรัพย์ให้เช่า</label>
+            </value>
+            <value>
+                <fullName>ที่ดินว่างเปล่า</fullName>
+                <default>false</default>
+                <label>ที่ดินว่างเปล่า</label>
+            </value>
+            <value>
+                <fullName>อื่นๆ</fullName>
+                <default>false</default>
+                <label>อื่นๆ</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

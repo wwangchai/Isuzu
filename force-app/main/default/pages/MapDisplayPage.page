@@ -1,0 +1,244 @@
+<apex:page controller="SimpleMapController" showHeader="false" sidebar="false" standardStylesheets="false" docType="html-5.0">
+    <head>
+        <title>Map Comparison</title>
+        <style>
+            /* Make the page layout flexible for map and street view */
+            html, body {
+                height: 100%;
+                margin: 0;
+                padding: 0;
+                font-family: Arial, sans-serif;
+            }
+            
+            #main-container {
+                display: flex;
+                height: 100vh;
+                position: relative;
+            }
+            
+            #map-canvas {
+                flex: 1;
+                height: 100%;
+                position: relative; /* Needed for the legend positioning */
+            }
+            
+            #street-view-container {
+                flex: 1;
+                height: 100%;
+                display: none; /* Initially hidden */
+            }
+
+            /* --- NEW: Legend Styling --- */
+            #legend {
+                position: absolute;
+                top: 10px;
+                left: 10px;
+                background-color: white;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+                z-index: 10;
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            }
+            .legend-item {
+                display: flex;
+                align-items: center;
+                margin-bottom: 5px;
+            }
+            .legend-item:last-child {
+                margin-bottom: 0;
+            }
+            .legend-color {
+                width: 15px;
+                height: 15px;
+                border-radius: 50%;
+                margin-right: 8px;
+            }
+            
+            /* Street View Toggle Button */
+            #street-view-toggle {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                background-color: white;
+                padding: 10px 15px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+                z-index: 10;
+                cursor: pointer;
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                transition: background-color 0.3s;
+            }
+            
+            #street-view-toggle:hover {
+                background-color: #f0f0f0;
+            }
+            
+            #street-view-toggle.active {
+                background-color: #4285f4;
+                color: white;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Main container for map and street view -->
+        <div id="main-container">
+            <!-- Div to hold the map -->
+            <div id="map-canvas">
+                <!-- Legend HTML -->
+                <div id="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #5784F7;"></div>
+                        <span>Original</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #EA4335;"></div>
+                        <span>Page 1</span>
+                    </div>
+                </div>
+                
+                <!-- Street View Toggle Button -->
+                <div id="street-view-toggle" onclick="toggleStreetView()">
+                    📍 Street View
+                </div>
+            </div>
+            
+            <!-- Street View Container -->
+            <div id="street-view-container">
+            </div>
+        </div>
+
+        <!-- This script block will only be rendered if there are no errors -->
+        <apex:outputPanel rendered="{! NOT(hasError) }">
+            <script type="text/javascript">
+                let map;
+                let streetView;
+                let isStreetViewVisible = false;
+                
+                function initMap() {
+                    // Get coordinate values from the Apex controller
+                    const originalLatLng = new google.maps.LatLng({!originalLat}, {!originalLon});
+                    const comparisonLatLng = new google.maps.LatLng({!comparisonLat}, {!comparisonLon});
+
+                    const mapElement = document.getElementById('map-canvas');
+                    map = new google.maps.Map(mapElement, {
+                        zoom: 14,
+                        center: originalLatLng,
+                        // Disable default map controls that might overlap with the legend
+                        mapTypeControl: false,
+                        streetViewControl: true
+                    });
+
+                    // Initialize Street View
+                    const streetViewElement = document.getElementById('street-view-container');
+                    streetView = new google.maps.StreetViewPanorama(streetViewElement, {
+                        position: originalLatLng,
+                        pov: {
+                            heading: 34,
+                            pitch: 10
+                        },
+                        visible: false
+                    });
+
+                    // Connect street view to the map
+                    map.setStreetView(streetView);
+
+                    // Marker for Original Location (Blue)
+                    const originalMarker = new google.maps.Marker({
+                        position: originalLatLng,
+                        map: map,
+                        title: 'Original (Lat: {!originalLat}, Lon: {!originalLon})',
+                        icon: { url: "http://maps.google.com/mapfiles/ms/icons/blue-dot.png" }
+                    });
+
+                    // Marker for Page 1 Location (Red)
+                    const comparisonMarker = new google.maps.Marker({
+                        position: comparisonLatLng,
+                        map: map,
+                        title: 'Page 1 (Lat: {!comparisonLat}, Lon: {!comparisonLon})'
+                    });
+
+                    // Add click listeners to markers to show street view at that location
+                    originalMarker.addListener('click', function() {
+                        if (isStreetViewVisible) {
+                            setStreetViewPosition(originalLatLng);
+                        }
+                    });
+
+                    comparisonMarker.addListener('click', function() {
+                        if (isStreetViewVisible) {
+                            setStreetViewPosition(comparisonLatLng);
+                        }
+                    });
+
+                    // Automatically adjust map zoom and center to show both markers
+                    const bounds = new google.maps.LatLngBounds();
+                    bounds.extend(originalLatLng);
+                    bounds.extend(comparisonLatLng);
+                    map.fitBounds(bounds);
+                }
+                
+                function setStreetViewPosition(position) {
+                    if (!streetView) return;
+                    
+                    const streetViewService = new google.maps.StreetViewService();
+                    streetViewService.getPanorama({
+                        location: position,
+                        radius: 50
+                    }, function(data, status) {
+                        if (status === 'OK') {
+                            streetView.setPano(data.location.pano);
+                            streetView.setPov({
+                                heading: google.maps.geometry.spherical.computeHeading(data.location.latLng, position),
+                                pitch: 0
+                            });
+                        } else {
+                            alert('ไม่พบ Street View สำหรับตำแหน่งนี้');
+                        }
+                    });
+                }
+                
+                function toggleStreetView() {
+                    const streetViewContainer = document.getElementById('street-view-container');
+                    const toggleButton = document.getElementById('street-view-toggle');
+                    
+                    if (isStreetViewVisible) {
+                        // Hide Street View
+                        streetViewContainer.style.display = 'none';
+                        toggleButton.classList.remove('active');
+                        toggleButton.innerHTML = '📍 Street View';
+                        isStreetViewVisible = false;
+                        streetView.setVisible(false);
+                    } else {
+                        // Show Street View
+                        streetViewContainer.style.display = 'block';
+                        toggleButton.classList.add('active');
+                        toggleButton.innerHTML = '🗺️ Map View';
+                        isStreetViewVisible = true;
+                        streetView.setVisible(true);
+                        
+                        // Trigger resize to ensure street view renders properly
+                        setTimeout(function() {
+                            google.maps.event.trigger(streetView, 'resize');
+                            // Also update street view position to current map center
+                            setStreetViewPosition(map.getCenter());
+                        }, 100);
+                    }
+                }
+            </script>
+            <script async="async" defer="defer" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBJqJ3GqvoXfsMfqnHHQ1ZIOvZuKD5c79Y&libraries=geometry,places&callback=initMap"></script>
+        </apex:outputPanel>
+
+        <!-- Display an error message if something went wrong -->
+        <apex:outputPanel rendered="{! hasError }">
+            <div style="padding: 2rem; font-family: Arial, sans-serif; color: #D8000C; background-color: #FFD2D2;">
+                <h2>เกิดข้อผิดพลาดในการโหลดแผนที่</h2>
+                <p>{!errorMessage}</p>
+            </div>
+        </apex:outputPanel>
+    </body>
+</apex:page>

@@ -1,0 +1,25 @@
+<!--
+  @description       : 
+  @author            : wara.wangchai
+  @group             : 
+  @last modified on  : 10-03-2025
+  @last modified by  : wara.wangchai
+-->
+<template>
+  <div class="slds-var-p-top_large slds-border_top slds-grid slds-grid_align-end">
+    <template lwc:if={isEnablePrevious}>
+      <lightning-button label={label.PREVIOUS_BUTTON} onclick={handlePrevious}
+        class="slds-m-right_xx-small"></lightning-button>
+    </template>
+    <template lwc:if={isEnableSaveDraft}>
+      <lightning-button label={label.SAVE_DRAFT_BUTTON} variant="brand-outline" onclick={handleSaveDraft}
+        class="slds-m-right_xx-small"></lightning-button>
+    </template>
+    <template lwc:if={isEnableSubmit}>
+      <lightning-button label={label.SUBMIT_BUTTON} variant="brand" onclick={handleNext}></lightning-button>
+    </template>
+    <template lwc:else>
+      <lightning-button label={label.NEXT_BUTTON} variant="brand" onclick={handleNext}></lightning-button>
+    </template>
+  </div>
+</template>

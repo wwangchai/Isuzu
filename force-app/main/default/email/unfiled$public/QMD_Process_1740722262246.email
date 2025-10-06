@@ -1,0 +1,11 @@
+<html>
+<head>
+	<title></title>
+</head>
+<body style="height: auto; min-height: auto;">Dear QMD<br />
+<br />
+Please check the information<br />
+Link :&nbsp;https://tripetchgroup--mssdev.sandbox.lightning.force.com/lightning/r/Case/{{{Case.Id}}}/view<br />
+<br />
+Thank you</body>
+</html>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Objective__c</fullName>
+    <label>Objective</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Product_Type__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetName>Objective</valueSetName>
+        <valueSettings>
+            <controllingFieldValue>Refinance</controllingFieldValue>
+            <valueName>Expand business / Run business</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refinance</controllingFieldValue>
+            <valueName>Run new business / Investment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refinance</controllingFieldValue>
+            <valueName>Purchase land</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refinance</controllingFieldValue>
+            <valueName>Renovate / Repair / Build new house</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refinance</controllingFieldValue>
+            <valueName>Purachase new car</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refinance</controllingFieldValue>
+            <valueName>Wedding / Ordination Ceremony</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refinance</controllingFieldValue>
+            <valueName>Medical Expenditure</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refinance</controllingFieldValue>
+            <valueName>Tuition fee</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refinance</controllingFieldValue>
+            <valueName>Pay debts</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refinance</controllingFieldValue>
+            <valueName>Increase liquidity</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refinance</controllingFieldValue>
+            <valueName>Reduce current installment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refinance</controllingFieldValue>
+            <controllingFieldValue>Personal Loan</controllingFieldValue>
+            <valueName>Others (please specify if any......)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Personal Loan</controllingFieldValue>
+            <valueName>Personal purposes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Personal Loan</controllingFieldValue>
+            <valueName>Pay credit card or personal loan of other finance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Personal Loan</controllingFieldValue>
+            <valueName>General consumption</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Personal Loan</controllingFieldValue>
+            <valueName>House renovation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Personal Loan</controllingFieldValue>
+            <valueName>Purchase furniture and appliances</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Group_Lead_Status__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(Status,
+    &quot;In Queue&quot;,1,
+    &quot;Open&quot;,1,
+    &quot;Reopen&quot;,1,
+    &quot;Reassign&quot;,1,
+    &quot;On Process&quot;,2,
+    &quot;Callback Required&quot;,2,
+    &quot;Waiting for Application&quot;,2,
+    &quot;Nurtured&quot;,3,
+    &quot;Completed&quot;,3,
+    0
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Group Lead Status</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

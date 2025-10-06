@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR03_Specific_Objective</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL(Objective__c,&quot;Others&quot;) &amp;&amp;
+ISBLANK(Specify_Objective__c)</errorConditionFormula>
+    <errorDisplayField>Specify_Objective__c</errorDisplayField>
+    <errorMessage>Please provide specific details regarding the alternate objective. [VR03]</errorMessage>
+</ValidationRule>

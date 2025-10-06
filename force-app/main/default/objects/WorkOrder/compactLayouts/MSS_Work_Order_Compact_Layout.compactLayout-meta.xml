@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MSS_Work_Order_Compact_Layout</fullName>
+    <fields>WorkOrderNumber</fields>
+    <fields>CaseId</fields>
+    <fields>Applicant_Type__c</fields>
+    <fields>Customer_Name__c</fields>
+    <fields>Investigate_place__c</fields>
+    <fields>Doubt_point__c</fields>
+    <fields>OwnerId</fields>
+    <label>MSS Work Order Compact Layout</label>
+</CompactLayout>

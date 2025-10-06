@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Checker_s_evaluation_results__c</fullName>
+    <label>ผลการประเมินของ Checker</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Very good</fullName>
+                <default>false</default>
+                <label>ดีมาก (Very good)</label>
+            </value>
+            <value>
+                <fullName>Good</fullName>
+                <default>false</default>
+                <label>ดี (Good)</label>
+            </value>
+            <value>
+                <fullName>Fair</fullName>
+                <default>false</default>
+                <label>พอใช้ (Fair)</label>
+            </value>
+            <value>
+                <fullName>Caution</fullName>
+                <default>false</default>
+                <label>ระมัดระวัง (Caution)</label>
+            </value>
+            <value>
+                <fullName>Reject</fullName>
+                <default>false</default>
+                <label>ปฏิเสธ (Reject)</label>
+            </value>
+            <value>
+                <fullName>Not Pass</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Not Pass</label>
+            </value>
+            <value>
+                <fullName>Pass</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Pass</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

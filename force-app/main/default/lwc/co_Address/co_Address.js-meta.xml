@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="recordId" type="String" label="WorkOrder Id" description="Pass WorkOrder Id from Flow" />
+            <!-- Header Information -->
+            <property name="applicationNumber" type="String" label="Application Number" description="หมายเลขใบสมัคร"/>
+            <property name="applicantType" type="String" label="Applicant Type" description="ประเภทลูกค้า"/>
+            
+            <!-- Address Information -->
+            <property name="addressType" type="String" label="ประเภทที่อยู่" description="ประเภทของที่อยู่ที่ตรวจสอบ (เช่น Current/Present, Home, Office)"/>
+            <property name="ownership" type="String" label="กรรมสิทธิ์ของสถานที่" description="กรรมสิทธิ์หรือสิทธิในการใช้สถานที่"/>
+            <property name="livingSince" type="String" label="ระยะเวลาที่อยู่อาศัยหรือทำงาน" description="ระยะเวลาที่อยู่อาศัยหรือใช้งานสถานที่นี้"/>
+            <property name="addressInfo" type="String" label="ข้อมูลที่อยู่" description="ที่อยู่ของสถานที่ที่ตรวจสอบ"/>
+            <property name="phoneNumber" type="String" label="เบอร์โทรศัพท์" description="หมายเลขโทรศัพท์ของสถานที่"/>
+            
+            <!-- Property Details -->
+            <property name="residenceType" type="String" label="ลักษณะของที่อยู่อาศัย (Legacy)" description="รูปแบบของที่อยู่อาศัย - ใช้ residenceTypeValue แทน"/>
+            <property name="residenceTypeOptions" type="String" label="ตัวเลือกลักษณะที่อยู่อาศัย" description="รายการตัวเลือกลักษณะของที่อยู่อาศัย (JSON Array)"/>
+            <property name="residenceTypeValue" type="String" label="ลักษณะของที่อยู่อาศัย" description="ลักษณะของที่อยู่อาศัย (บ้านเดี่ยว, คอนโด, อาคารพาณิชย์ ฯลฯ)"/>
+            <property name="propertyConditionOptions" type="String" label="ตัวเลือกสภาพของสถานที่" description="รายการตัวเลือกสภาพของสถานที่ (JSON Array)"/>
+            <property name="propertyConditionValue" type="String" label="สภาพของสถานที่" description="สภาพของสถานที่ (ใหม่, ดี, ปานกลาง, เก่า/ทรุดโทรม ฯลฯ)"/>
+            
+            <!-- Living Details -->
+            <property name="livingWithWho" type="String" label="อาศัยอยู่กับใคร" description="ความสัมพันธ์ของผู้ที่อาศัยอยู่ร่วมกัน"/>
+            <property name="nearbyLandmarks" type="String" label="สถานที่สำคัญในบริเวณใกล้เคียงหรือจุดสังเกต" description="จุดสังเกตหรือสถานที่สำคัญรอบๆ"/>
+            <property name="membersCount" type="String" label="จำนวนสมาชิกที่อาศัยอยู่หรือจำนวนพนักงาน" description="จำนวนคนที่อาศัยอยู่หรือจำนวนพนักงาน"/>
+            
+            <!-- Investigation Questions & Reasons -->
+            <property name="group1Value" type="String" label="ทำงานหรืออาศัยอยู่ที่นี้หรือไม่" description="คำตอบสำหรับคำถาม: ทำงานหรืออาศัยอยู่ที่นี้หรือไม่"/>
+            <property name="textareaGeneralValue1" type="String" label="เหตุผล ทำงานหรืออาศัยอยู่ที่นี่หรือไม่" description="เหตุผลสำหรับคำตอบเรื่องการทำงานหรืออาศัยอยู่ที่นี้"/>
+            <property name="group4Value" type="String" label="ที่อยู่ถูกต้องหรือไม่" description="คำตอบสำหรับคำถาม: ที่อยู่ถูกต้องหรือไม่"/>
+            <property name="textareaGeneralValue4" type="String" label="เหตุผล ที่อยู่ถูกต้องหรือไม่" description="เหตุผลสำหรับคำตอบเรื่องความถูกต้องของที่อยู่"/>
+            <property name="group3Value" type="String" label="ความถูกต้องของกรรมสิทธิ์" description="คำตอบสำหรับคำถาม: ความถูกต้องของกรรมสิทธิ์"/>
+            <property name="textareaGeneralValue3" type="String" label="เหตุผล ความถูกต้องของกรรมสิทธิ์" description="เหตุผลสำหรับคำตอบเรื่องความถูกต้องของกรรมสิทธิ์"/>
+            <property name="group5Value" type="String" label="ระยะเวลาที่อยู่อาศัย/ทำงาน/กิจการ" description="คำตอบสำหรับคำถาม: ระยะเวลาที่อยู่อาศัยทำงานกิจการ"/>
+            <property name="textareaGeneralValue5" type="String" label="เหตุผล ระยะเวลาอาศัย/ทำงาน/กิจการ" description="เหตุผลสำหรับคำตอบเรื่องระยะเวลาที่อยู่อาศัยทำงานกิจการ"/>
+            <property name="group6Value" type="String" label="เป็นคนในพื้นที่หรือไม่" description="คำตอบสำหรับคำถาม: เป็นคนในพื้นที่หรือไม่"/>
+            <property name="textareaGeneralValue6" type="String" label="เหตุผล เป็นคนในพื้นที่หรือไม่" description="เหตุผลสำหรับคำตอบเรื่องการเป็นคนในพื้นที่"/>
+            
+            <!-- Map & Location -->
+            <property name="workID" type="String" label="Work ID" description="รหัสงานจาก Flow สำหรับการบันทึกข้อมูล"/>
+            <property name="pageNum" type="String" label="หมายเลขหน้า" description="หมายเลขหน้าสำหรับส่งไปยัง GoogleMapAddressPage"/>
+            <property name="selectedLatitude" type="String" label="พิกัดละติจูดที่เลือก" description="พิกัดละติจูดที่เลือกจากการปักหมุดบนแผนที่"/>
+            <property name="selectedLongitude" type="String" label="พิกัดลองจิจูดที่เลือก" description="พิกัดลองจิจูดที่เลือกจากการปักหมุดบนแผนที่"/>
+            <property name="distanceReason" type="String" label="เหตุผลระยะห่าง" description="เหตุผลเมื่อระยะห่างจากตำแหน่งปัจจุบันเกิน 500 เมตร"/>
+            <property name="addressInfoGoogleMap" type="String" label="ที่อยู่" description="ที่อยู่มาจาก Work Order"/>
+            <property name="addressTypeGoogleMap" type="String" label="ประเภทที่อยู่" description="ประเภทที่อยู่มาจาก Work Order"/>
+            
+            <!-- Unused Properties -->
+            <property name="group2Value" type="String" label="Radio Group 2 (ไม่ใช้)" description="ไม่ได้ใช้งานในหน้านี้"/>
+            <property name="textareaGeneralValue2" type="String" label="Reason 2 (ไม่ใช้)" description="ไม่ได้ใช้งานในหน้านี้"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

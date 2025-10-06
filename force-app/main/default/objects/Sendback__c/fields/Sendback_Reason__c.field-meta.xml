@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sendback_Reason__c</fullName>
+    <label>Sendback Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ไม่มี Pin Map หรือ แผนที่</fullName>
+                <default>false</default>
+                <label>ไม่มี Pin Map หรือ แผนที่</label>
+            </value>
+            <value>
+                <fullName>ข้อมูลที่อยู่ไม่ถูกต้อง</fullName>
+                <default>false</default>
+                <label>ข้อมูลที่อยู่ไม่ถูกต้อง</label>
+            </value>
+            <value>
+                <fullName>MO Rating ไม่ถูกต้อง</fullName>
+                <default>false</default>
+                <label>MO Rating ไม่ถูกต้อง</label>
+            </value>
+            <value>
+                <fullName>อื่นๆ</fullName>
+                <default>false</default>
+                <label>อื่นๆ</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AMLO_Risk__c</fullName>
+    <label>AMLO Risk</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Risk 1</fullName>
+                <default>false</default>
+                <label>Risk 1</label>
+            </value>
+            <value>
+                <fullName>Risk 2</fullName>
+                <default>false</default>
+                <label>Risk 2</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

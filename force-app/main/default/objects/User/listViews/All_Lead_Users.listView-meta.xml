@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Lead_Users</fullName>
+    <columns>CORE.USERS.FIRST_NAME</columns>
+    <columns>CORE.USERS.LAST_NAME</columns>
+    <columns>CORE.USERS.USERNAME</columns>
+    <columns>CORE.PROFILE.NAME</columns>
+    <columns>CORE.USERS.ACTIVE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Lead_Current_Capacity__c</columns>
+    <columns>Lead_Max_Capacity__c</columns>
+    <columns>Lead_Sequence__c</columns>
+    <columns>Free_Capacity__c</columns>
+    <columns>Last_Assigned_Datetime__c</columns>
+    <columns>IS_FROZEN</columns>
+    <columns>Current_Leads_Per_Day__c</columns>
+    <columns>Max_Leads_Per_Day__c</columns>
+    <columns>Free_Leads_Per_Day__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CORE.USER_ROLE.NAME</field>
+        <operation>contains</operation>
+        <value>Marketing Officer,Team Lead</value>
+    </filters>
+    <label>All Lead Users</label>
+    <language>en_US</language>
+</ListView>

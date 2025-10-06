@@ -1,0 +1,59 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,force:hasRecordId">
+    <aura:attribute name="vfPageUrl" type="String" default="/apex/MapDisplayPage3"/>
+    
+    <!-- Legend Section at the top -->
+    <div class="slds-card slds-m-bottom_small">
+        <div class="slds-card__header slds-border_bottom">
+            <div class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <span class="slds-text-heading_small">ตำแหน่งบนแผนที่</span>
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <div class="slds-grid slds-wrap slds-gutters_small">
+                <!-- Original Location -->
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="slds-media slds-media_center">
+                        <div class="slds-media__figure">
+                            <span class="slds-icon_container" style="background-color: #5784F7; width: 16px; height: 16px; border-radius: 50%;"></span>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-text-body_small slds-text-color_default">
+                                <strong>Original</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="slds-media slds-media_center">
+                        <div class="slds-media__figure">
+                            <span class="slds-icon_container" style="background-color: #EA4335; width: 16px; height: 16px; border-radius: 50%;"></span>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-text-body_small slds-text-color_default">
+                                <strong>New</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+               
+            </div>
+        </div>
+    </div>
+    
+    <!-- Map iframe -->
+    <div class="slds-card">
+        <div class="slds-card__body slds-card__body_inner" style="padding: 0;">
+            <iframe src="{!v.vfPageUrl + '?id=' + v.recordId}" 
+                    width="100%" 
+                    height="600px" 
+                    frameBorder="0"
+                    style="border-radius: 0.25rem;"/>
+        </div>
+    </div>
+</aura:component>

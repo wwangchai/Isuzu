@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Case</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Application</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Sub_Status__c</fieldNames>
+        <info>&lt;p&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;Waiting for Credit Team Investigation&lt;/span&gt;&lt;/p&gt;</info>
+        <picklistValueName>Credit Evaluation</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Sub_Status__c</fieldNames>
+        <info>&lt;p&gt;Waiting for CO or CVO Investigation&lt;/p&gt;</info>
+        <picklistValueName>Investigation</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Sub_Status__c</fieldNames>
+        <picklistValueName>More Condition</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Sub_Status__c</fieldNames>
+        <picklistValueName>QMD Verification</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Sub_Status__c</fieldNames>
+        <picklistValueName>Send Back</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

@@ -1,0 +1,7 @@
+<!-- Inside your Aura Component's .cmp file -->
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes">
+    <aura:attribute name="vfPageUrl" type="String" default="c:MapDisplayPage"/>
+
+    <iframe src="{!'/' + v.vfPageUrl + '?recordId=' + v.recordId}" width="100%" height="600px" frameBorder="0"/>
+
+</aura:component>

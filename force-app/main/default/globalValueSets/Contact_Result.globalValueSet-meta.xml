@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Cannot Contact</fullName>
+        <default>false</default>
+        <label>Cannot Contact</label>
+    </customValue>
+    <customValue>
+        <fullName>Not Interested in Personal Loan</fullName>
+        <default>false</default>
+        <label>Not Interested in Personal Loan</label>
+    </customValue>
+    <customValue>
+        <fullName>Not Interested in Refinance</fullName>
+        <default>false</default>
+        <label>Not Interested in Refinance</label>
+    </customValue>
+    <customValue>
+        <fullName>Interested in Personal Loan</fullName>
+        <default>false</default>
+        <label>Interested in Personal Loan</label>
+    </customValue>
+    <customValue>
+        <fullName>Interested in Refinance</fullName>
+        <default>false</default>
+        <label>Interested in Refinance</label>
+    </customValue>
+    <customValue>
+        <fullName>Already Processed</fullName>
+        <default>false</default>
+        <label>Already Processed</label>
+    </customValue>
+    <customValue>
+        <fullName>Others</fullName>
+        <default>false</default>
+        <label>Others</label>
+    </customValue>
+    <masterLabel>Contact Result</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

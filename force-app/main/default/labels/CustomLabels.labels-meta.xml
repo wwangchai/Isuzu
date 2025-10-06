@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>AMLO_Reason</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AMLO Reason field</shortDescription>
+        <value>AMLO Reason</value>
+    </labels>
+    <labels>
+        <fullName>AMLO_Risk</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AMLO Risk field</shortDescription>
+        <value>AMLO Risk</value>
+    </labels>
+    <labels>
+        <fullName>Application_Number</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application number header</shortDescription>
+        <value>เลขที่แอปพลิเคชัน</value>
+    </labels>
+    <labels>
+        <fullName>Application_Type</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type header</shortDescription>
+        <value>ประเภทลูกค้า (Applicant Type) :</value>
+    </labels>
+    <labels>
+        <fullName>Auto_Retrieve_FA</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FA retrieve message</shortDescription>
+        <value>Auto retrive from FA (Read Only)</value>
+    </labels>
+    <labels>
+        <fullName>Auto_Retrieve_System</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>System retrieve message</shortDescription>
+        <value>Auto retrive from System (Read Only)</value>
+    </labels>
+    <labels>
+        <fullName>Backup_Phone</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Backup phone field</shortDescription>
+        <value>เบอร์โทรศัพท์สำรอง</value>
+    </labels>
+    <labels>
+        <fullName>CO_FILE_UPLOAD_CATEGORY_NOT_FOUND</fullName>
+        <categories>CO_PhotoUpload</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CO_FILE_UPLOAD_CATEGORY_NOT_FOUND</shortDescription>
+        <value>Document category not found for this work order.</value>
+    </labels>
+    <labels>
+        <fullName>CO_FILE_UPLOAD_ERROR</fullName>
+        <categories>CO_PhotoUpload</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CO_FILE_UPLOAD_ERROR</shortDescription>
+        <value>There was an error during syncing files. To continue, please click next.</value>
+    </labels>
+    <labels>
+        <fullName>CO_FILE_UPLOAD_IN_PROGRESS</fullName>
+        <categories>CO_PhotoUpload</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CO_FILE_UPLOAD_IN_PROGRESS</shortDescription>
+        <value>File sync is currently in progress.</value>
+    </labels>
+    <labels>
+        <fullName>CO_FILE_UPLOAD_SUCCESS</fullName>
+        <categories>CO_PhotoUpload</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CO_FILE_UPLOAD_SUCCESS</shortDescription>
+        <value>Files have been synced successfully.</value>
+    </labels>
+    <labels>
+        <fullName>CO_POPUP_CONFIRM_MESSAGE</fullName>
+        <categories>CO_MasterCategoryDocs</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CO_POPUP_CONFIRM_MESSAGE</shortDescription>
+        <value>Are you sure you want to sync master category documents as of today?</value>
+    </labels>
+    <labels>
+        <fullName>CO_POPUP_NO_UPDATE_MESSAGE</fullName>
+        <categories>CO_MasterCategoryDocs</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CO_POPUP_NO_UPDATE_MESSAGE</shortDescription>
+        <value>No update found.</value>
+    </labels>
+    <labels>
+        <fullName>CO_POPUP_SUCCESS_MESSAGE</fullName>
+        <categories>CO_MasterCategoryDocs</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CO_POPUP_SUCCESS_MESSAGE</shortDescription>
+        <value>You have done retrieving updates of master category document.</value>
+    </labels>
+    <labels>
+        <fullName>Can_be_checked</fullName>
+        <categories>Co_CarUsage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Can be checked</shortDescription>
+        <value>ไม่สามารถตรวจสอบได้</value>
+    </labels>
+    <labels>
+        <fullName>Car_Model</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Car model field</shortDescription>
+        <value>รุ่นรถที่เช่าซื้อ</value>
+    </labels>
+    <labels>
+        <fullName>Car_Usage_Information</fullName>
+        <categories>Co_CarUsage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Car Usage Information Header</shortDescription>
+        <value>ข้อมูลการใช้รถ</value>
+    </labels>
+    <labels>
+        <fullName>Customer_Name</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Customer name field</shortDescription>
+        <value>ชื่อลูกค้า</value>
+    </labels>
+    <labels>
+        <fullName>Customer_Nickname</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Customer nickname field</shortDescription>
+        <value>ชื่อเล่นลูกค้า</value>
+    </labels>
+    <labels>
+        <fullName>Down_Payment_Amount</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Down payment amount</shortDescription>
+        <value>จำนวนเงินดาวน์</value>
+    </labels>
+    <labels>
+        <fullName>Down_Payment_Percent</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Down payment percentage</shortDescription>
+        <value>เปอร์เซ็นต์เงินดาวน์</value>
+    </labels>
+    <labels>
+        <fullName>Found</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Found status</shortDescription>
+        <value>พบ (found)</value>
+    </labels>
+    <labels>
+        <fullName>Found_Customer</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Found customer question</shortDescription>
+        <value>พบเห็นลูกค้าหรือไม่ (Found customer)</value>
+    </labels>
+    <labels>
+        <fullName>General_Information</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Header text for General Information section</shortDescription>
+        <value>ข้อมูลทั่วไป</value>
+    </labels>
+    <labels>
+        <fullName>Inspection_Address</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Inspection address field</shortDescription>
+        <value>ที่อยู่ที่ต้องไปตรวจสอบ</value>
+    </labels>
+    <labels>
+        <fullName>Inspection_Location_Type</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Location type field</shortDescription>
+        <value>ประเภทสถานที่ตรวจสอบ</value>
+    </labels>
+    <labels>
+        <fullName>Installment_Amount</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Installment amount</shortDescription>
+        <value>จำนวนงวด</value>
+    </labels>
+    <labels>
+        <fullName>Investigation_Checklist</fullName>
+        <categories>Co_CarUsage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Investigation Checklist</shortDescription>
+        <value>รายการการตรวจสอบ (Investigation Checklist)</value>
+    </labels>
+    <labels>
+        <fullName>Investigation_Result</fullName>
+        <categories>Co_CarUsage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Investigation Result</shortDescription>
+        <value>ผลการตรวจสอบ (Investigation Result)</value>
+    </labels>
+    <labels>
+        <fullName>Mobile_Phone</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mobile phone field</shortDescription>
+        <value>เบอร์โทรศัพท์มือถือ</value>
+    </labels>
+    <labels>
+        <fullName>Next_Button</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Next button text</shortDescription>
+        <value>ต่อไป</value>
+    </labels>
+    <labels>
+        <fullName>No</fullName>
+        <categories>Co_CarUsage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No</shortDescription>
+        <value>ไม่ใช่</value>
+    </labels>
+    <labels>
+        <fullName>Not_Found</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Not found status</shortDescription>
+        <value>ไม่พบ (not found)</value>
+    </labels>
+    <labels>
+        <fullName>Objective_of_HP</fullName>
+        <categories>Co_CarUsage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Objective of HP</shortDescription>
+        <value>วัตถุประสงค์ในการเช่าซื้อ (Objective of HP)</value>
+    </labels>
+    <labels>
+        <fullName>Officer_Name</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Officer name field</shortDescription>
+        <value>ชื่อเจ้าหน้าที่ที่ตรวจสอบ</value>
+    </labels>
+    <labels>
+        <fullName>Reason_Not_Found_Customer</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason field label</shortDescription>
+        <value>เหตุผลที่ไม่พบลูกค้า (Reason for not found customer)</value>
+    </labels>
+    <labels>
+        <fullName>Reason_Placeholder</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Placeholder text</shortDescription>
+        <value>กรอกเหตุผลที่ไม่พบลูกค้า...</value>
+    </labels>
+    <labels>
+        <fullName>Result</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toggle result label</shortDescription>
+        <value>Result</value>
+    </labels>
+    <labels>
+        <fullName>Retrieve_From_API</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>API retrieve message</shortDescription>
+        <value>Retrive From API (Read Only)</value>
+    </labels>
+    <labels>
+        <fullName>URL_Google_Drive</fullName>
+        <categories>CO_GeneralInfo</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Google Drive URL field</shortDescription>
+        <value>URL Google Drive</value>
+    </labels>
+    <labels>
+        <fullName>Yes</fullName>
+        <categories>Co_CarUsage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Yes</shortDescription>
+        <value>ใช่</value>
+    </labels>
+</CustomLabels>

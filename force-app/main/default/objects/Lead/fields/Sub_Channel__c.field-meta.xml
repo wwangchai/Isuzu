@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Channel__c</fullName>
+    <label>Sub Channel</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Channel__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Branch</fullName>
+                <default>false</default>
+                <label>Branch</label>
+            </value>
+            <value>
+                <fullName>Employees</fullName>
+                <default>false</default>
+                <label>Employees</label>
+            </value>
+            <value>
+                <fullName>Facebook</fullName>
+                <default>false</default>
+                <label>Facebook</label>
+            </value>
+            <value>
+                <fullName>FGF</fullName>
+                <default>false</default>
+                <label>FGF</label>
+            </value>
+            <value>
+                <fullName>Line</fullName>
+                <default>false</default>
+                <label>Line</label>
+            </value>
+            <value>
+                <fullName>OMO</fullName>
+                <default>false</default>
+                <label>OMO</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Website</fullName>
+                <default>false</default>
+                <label>Website</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Campaign Links</controllingFieldValue>
+            <valueName>FGF</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Campaign Links</controllingFieldValue>
+            <controllingFieldValue>Manual / Offline</controllingFieldValue>
+            <valueName>Others</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manual / Offline</controllingFieldValue>
+            <valueName>Branch</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manual / Offline</controllingFieldValue>
+            <valueName>Employees</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manual / Offline</controllingFieldValue>
+            <valueName>Facebook</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manual / Offline</controllingFieldValue>
+            <valueName>Line</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Isuzu Dealer</controllingFieldValue>
+            <valueName>OMO</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Isuzu Dealer</controllingFieldValue>
+            <valueName>Website</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>
